@@ -13,6 +13,5 @@ category: archive
 order: 2
 ---
 
-## Research Experience
 
-Analyzed two gene families within the genus <i class='taxon'>Streptomyces</i>. Combined herelogous expression with phylogenetics.
+Analyzed two gene families within the genus <i class='taxon'>Streptomyces</i>. Combined heterologous expression with phylogenetics.
