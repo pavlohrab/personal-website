@@ -7,22 +7,34 @@
    PAGE STRUCTURE
    ============================================ */
 
+/* Page content shares the page header's left edge: inside the .stack flex
+   column, an auto-margined main would otherwise shrink and center. */
+.wrapper > main {
+	width: 100%;
+}
+
 .page-header {
-	padding-block: 2.5rem;
-	text-align: center;
-	max-width: 50rem;
+	padding-block: 1rem 3rem;
+	text-align: left;
+	width: 100%;
+	max-width: var(--width-content);
 	margin-inline: auto;
 }
 
 .page-title {
-	font-size: var(--text-4xl);
-	color: var(--gray-0);
-	margin: 0 0 0.5rem;
+	font-size: var(--fs-title);
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--blue);
+	margin: 0 0 1rem;
+	overflow-wrap: normal;
+	text-wrap: balance;
 }
 
 .page-subtitle {
-	font-size: var(--text-lg);
-	color: var(--gray-300);
+	font-size: var(--fs-body);
+	color: var(--mute);
+	max-width: 62ch;
 	margin: 0;
 }
 
@@ -30,36 +42,47 @@
 .page-header.with-action {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
 	gap: 1.5rem;
 }
 
 .back-link {
 	display: inline-block;
-	color: var(--accent-regular);
+	color: var(--blue);
 	text-decoration: none;
-	font-size: var(--text-sm);
-	font-weight: 500;
+	font-size: var(--fs-small);
+	font-weight: 700;
 	margin-bottom: 1.5rem;
-	transition:
-		color var(--theme-transition),
-		background-size var(--sweep);
 }
 
 .back-link:hover {
-	color: var(--accent-dark);
+	text-decoration: underline;
+	text-decoration-color: var(--orange);
+	text-underline-offset: 4px;
 }
 
 /* ============================================
    SECTION HEADERS
    ============================================ */
 
+.section-title::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 14px;
+	background:
+		linear-gradient(var(--blue), var(--blue)) top / 100% 2px no-repeat,
+		repeating-linear-gradient(90deg, var(--blue) 0 2px, transparent 2px 40px) top / 100% 14px no-repeat,
+		repeating-linear-gradient(90deg, var(--blue) 0 1px, transparent 1px 8px) top / 100% 7px no-repeat;
+}
+
 .section-title {
-	font-size: var(--text-2xl);
-	color: var(--gray-0);
-	margin: 0 0 1.5rem;
-	padding-bottom: 0.5rem;
-	border-bottom: 2px solid var(--accent-regular);
+	position: relative;
+	font-size: var(--fs-section-sm);
+	line-height: 1.05;
+	color: var(--blue);
+	margin: 0 0 1.75rem;
+	padding-top: 2.5rem;
 }
 
 .section-header-with-link {
@@ -75,19 +98,20 @@
 }
 
 .view-all-link {
-	font-size: var(--text-base);
-	color: var(--accent-regular);
-	text-decoration: none;
-	font-weight: 600;
-	transition:
-		color var(--theme-transition),
-		background-size var(--sweep);
+	font-size: var(--fs-small);
+	color: var(--blue);
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-color: var(--orange);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 5px;
+	background-image: none;
 	white-space: nowrap;
 	margin-left: 1rem;
 }
 
 .view-all-link:hover {
-	color: var(--accent-dark);
+	color: var(--ink);
 }
 
 /* ============================================
@@ -176,12 +200,9 @@
    =================================================================== */
 
 .surface {
-	background: var(--gray-999);
-	border-radius: var(--radius-surface);
-	box-shadow: var(--shadow-sm);
-	transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition);
+	background-color: var(--paper);
+	border-radius: 0;
+	transition: background-color 0.15s;
 }
 
 .surface-grid {
@@ -194,8 +215,7 @@
 
 .surface-lift:hover,
 a:hover > .surface-lift {
-	transform: translateY(var(--lift));
-	box-shadow: var(--shadow-md);
+	background-color: var(--paper-2);
 }
 
 .projects-content {
@@ -226,14 +246,10 @@ a:hover > .surface-lift {
 .project-card {
 	display: flex;
 	flex-direction: column;
-	padding: 2rem;
-	background: var(--gray-999);
-	border-radius: var(--radius-surface);
+	padding: 18px 20px 20px;
+	background-color: var(--paper);
 	border: 2px solid var(--blue);
-	box-shadow: var(--shadow-sm);
-	transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition);
+	text-align: left;
 }
 
 .project-card.featured {
@@ -241,16 +257,18 @@ a:hover > .surface-lift {
 }
 
 .project-card.compact {
-	padding: 1.5rem;
+	padding: 16px 18px;
 }
 
 .project-card:hover,
 .project-card-link:hover .project-card {
-	transform: translateY(var(--lift));
-	box-shadow: var(--shadow-md);
+	background-color: var(--paper-2);
 }
 
 .project-card .project-header {
+	max-width: none;
+	margin-inline: 0;
+	padding-block: 0;
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
@@ -259,8 +277,8 @@ a:hover > .surface-lift {
 }
 
 .project-card h3.project-title {
-	font-size: var(--text-lg) !important;
-	color: var(--gray-0);
+	font-size: var(--fs-item-sm) !important;
+	color: var(--blue);
 	margin: 0;
 	flex: 1;
 	line-height: 1.3;
@@ -292,17 +310,16 @@ a:hover > .surface-lift {
 }
 
 .project-meta {
-	font-size: var(--text-sm);
-	color: var(--gray-400);
+	font-size: var(--fs-label);
+	color: var(--mute);
 	margin: 0 0 1rem;
 }
 
 .project-description {
-	font-size: var(--text-base);
-	color: var(--gray-300);
-	line-height: 1.6;
-	margin: 0 0 1.25rem;
-	flex-grow: 1;
+	font-size: var(--fs-small);
+	color: var(--mute);
+	line-height: 1.5;
+	margin: 0 0 14px;
 }
 
 .project-tags {
@@ -315,12 +332,14 @@ a:hover > .surface-lift {
 
 .tag {
 	display: inline-block;
-	padding: 0.25rem 0.75rem;
-	background: var(--gray-800);
-	color: var(--gray-200);
-	border-radius: var(--radius-tag);
-	font-size: var(--text-sm);
-	font-weight: 500;
+	padding: 2px 8px;
+	border: 1.5px solid var(--blue);
+	border-radius: 0;
+	background: none;
+	color: var(--blue);
+	font-size: var(--fs-label);
+	font-weight: 400;
+	line-height: 1.4;
 }
 
 .project-links {
@@ -333,26 +352,22 @@ a:hover > .surface-lift {
 /* Deprecated: use .btn .btn-outline .btn-sm. Kept so old markup still renders. */
 .project-link {
 	display: inline-block;
-	padding: 0.5rem 1rem;
-	border: 1px solid var(--accent-regular);
-	border-radius: var(--radius-control);
-	background: transparent;
-	color: var(--accent-regular);
+	padding: 9px 14px;
+	border: 2px solid var(--blue);
+	border-radius: 0;
+	background-color: transparent;
+	color: var(--blue);
 	text-decoration: none;
-	font-size: var(--text-sm);
-	font-weight: 500;
-	transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
+	background-image: none;
+	font-size: var(--fs-small);
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.15s, color 0.15s;
 }
 
 .project-link:hover {
-	background: var(--accent-regular);
-	color: var(--accent-text-over);
-	transform: translateY(var(--lift));
-	box-shadow: var(--shadow-md);
+	background-color: var(--blue);
+	color: var(--on-blue);
 }
 
 /* The clickable-surface cue. Present on every card/row that navigates,
@@ -360,11 +375,10 @@ a:hover > .surface-lift {
    markup stays "Read more" and screen readers don't announce an arrow. */
 .read-more {
 	display: inline-block;
-	font-size: var(--text-sm);
-	color: var(--accent-regular);
-	font-weight: 600;
+	font-size: var(--fs-label);
+	color: var(--blue);
+	font-weight: 700;
 	margin-top: 0.75rem;
-	transition: color var(--theme-transition);
 }
 
 .read-more::after {

@@ -17,147 +17,104 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout
-	title={entry.data.title}
-	description={entry.data.description}
->
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="news-header">
-				<a href={`${import.meta.env.BASE_URL}news/`} class="back-link">← All News</a>
-				<h1 class="news-title">{entry.data.title}</h1>
-				<time class="news-date">{entry.data.date}</time>
-			</header>
-
-			<main class="news-content">
-				<div class="content-body">
-					<Content />
-				</div>
-			</main>
-		</div>
-	</div>
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+	<main class="post">
+		<header class="post-head">
+			<a href={`${import.meta.env.BASE_URL}news/`} class="back-link">← News</a>
+			<time>{entry.data.date}</time>
+			<h1>{entry.data.title}</h1>
+		</header>
+		<article class="prose">
+			<Content />
+		</article>
+	</main>
 </BaseLayout>
 
 <style>
-	.news-header {
-		padding-block: 2.5rem;
-		text-align: center;
-		max-width: 50rem;
-		margin-inline: auto;
+	.post {
+		width: 100%;
+		max-width: calc(1200px + 4rem);
+		margin: 0 auto 5rem;
+		padding: 0 2rem;
 	}
-
+	.post-head {
+		padding: 16px 0 40px;
+		max-width: 42.5rem;
+		margin: 0 auto;
+	}
 	.back-link {
-		display: inline-block;
-		margin-bottom: 1.5rem;
-		color: var(--accent-regular);
-		text-decoration: none;
-		font-size: var(--text-sm);
-		transition:
-			color var(--theme-transition),
-			background-size var(--sweep);
-	}
-
-	.back-link:hover {
-		color: var(--accent-dark);
-	}
-
-	.news-title {
-		font-size: var(--text-4xl);
-		color: var(--gray-0);
-		margin: 0 0 1rem;
-		line-height: 1.2;
-	}
-
-	.news-date {
 		display: block;
-		font-size: var(--text-base);
-		color: var(--accent-regular);
-		font-weight: 600;
+		width: max-content;
 	}
-
-	.news-content {
-		max-width: var(--width-reading);
-		margin-inline: auto;
+	time {
+		display: block;
+		font-size: var(--fs-small);
+		color: var(--mute);
 	}
-
-	.content-body {
-		padding: 2rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
+	h1 {
+		margin-top: 8px;
+		font-size: var(--fs-title);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	.prose {
+		max-width: 42.5rem;
+		margin: 0 auto;
+	}
+	.prose :global(h2) {
+		margin: 40px 0 12px;
+		font-size: var(--fs-prose-h2);
+	}
+	.prose :global(h3) {
+		margin: 28px 0 8px;
+		font-size: var(--fs-item);
+	}
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin-bottom: 16px;
+	}
+	.prose :global(ul),
+	.prose :global(ol) {
+		padding-left: 1.25rem;
+	}
+	.prose :global(figure) {
+		margin: 28px 0;
+	}
+	.prose :global(figure img),
+	.prose :global(img) {
+		display: block;
+		width: 100%;
 		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-md);
-		color: var(--gray-200);
-		line-height: 1.7;
 	}
-
-	.content-body :global(h2) {
-		color: var(--gray-0);
-		font-size: var(--text-2xl);
-		margin-top: 2rem;
-		margin-bottom: 1rem;
+	.prose :global(figcaption) {
+		margin-top: 8px;
+		font-size: var(--fs-small);
+		color: var(--mute);
 	}
-
-	.content-body :global(h3) {
-		color: var(--gray-0);
-		font-size: var(--text-xl);
-		margin-top: 1.5rem;
-		margin-bottom: 0.75rem;
+	.prose :global(figcaption b) {
+		color: var(--ink);
 	}
-
-	.content-body :global(p) {
-		margin-bottom: 1rem;
+	.prose :global(blockquote) {
+		margin: 20px 0;
+		padding: 14px 18px;
+		border: 2px solid var(--orange);
 	}
-
-	.content-body :global(a) {
-		color: var(--accent-regular);
-		text-decoration: underline;
-	}
-
-	.content-body :global(a:hover) {
-		color: var(--accent-dark);
-	}
-
-	.content-body :global(img) {
-		display: block;
-		max-width: 100%;
-		height: auto;
-		margin: 1.5rem auto;
-		border-radius: var(--radius-surface);
-		box-shadow: var(--shadow-sm);
-	}
-
-	.content-body :global(ul),
-	.content-body :global(ol) {
-		margin-bottom: 1rem;
-		padding-left: 1.5rem;
-	}
-
-	.content-body :global(li) {
-		margin-bottom: 0.5rem;
-	}
-
-	.content-body :global(code) {
-		background: var(--gray-800);
-		padding: 0.2rem 0.4rem;
-		border-radius: var(--radius-tag);
+	.prose :global(code) {
+		background: var(--paper-2);
+		padding: 1px 5px;
 		font-size: 0.9em;
 	}
-
-	.content-body :global(pre) {
-		background: var(--gray-800);
+	.prose :global(pre) {
+		background: var(--paper-2);
 		padding: 1rem;
-		border-radius: var(--radius-surface);
 		overflow-x: auto;
-		margin-bottom: 1rem;
+		margin-bottom: 16px;
 	}
-
-	@media (max-width: 50em) {
-		.news-title {
-			font-size: var(--text-3xl);
-		}
-
-		.content-body {
-			padding: 1.5rem;
+	@media (max-width: 640px) {
+		.post {
+			padding: 0 1.25rem;
 		}
 	}
 </style>

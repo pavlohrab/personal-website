@@ -25,8 +25,8 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 ---
 
 <BaseLayout title="Outreach & Engagement" description="Talks, workshops, hackathons, and educational activities">
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
+	<div>
+		<div class="wrapper">
 			<header class="page-header">
 				<h1 class="page-title">Talks & Teaching</h1>
 				<p class="page-subtitle">Talks, workshops, hackathons, courses, and community engagement</p>
@@ -35,9 +35,9 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 			<main class="outreach-content">
 				<!-- Filter Component -->
 				<div class="filter-wrapper">
-					<label class="filter-label">Filter by</label>
+					<span class="filter-label" id="filter-label">Filter by</span>
 					<div class="custom-select">
-						<button class="select-button" id="filter-button" aria-haspopup="listbox" aria-expanded="false">
+						<button class="select-button" id="filter-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="filter-label filter-button">
 							<span class="select-text">All Events</span>
 							<svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
 								<path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -52,7 +52,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 							<li class="select-option" data-value="hackathon" role="option">Hackathons</li>
 							<li class="select-option" data-value="course" role="option">Courses</li>
 							<li class="select-option" data-value="volunteering" role="option">Volunteering</li>
-							<li class="select-option" data-value="PhD trip" role="option">PhD Trips</li>
+							<li class="select-option" data-value="PhD-trip" role="option">PhD Trips</li>
 							<li class="select-option" data-value="writing" role="option">Science Writing</li>
 						</ul>
 					</div>
@@ -65,11 +65,11 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 								<span class="year">{year}</span>
 							</div>
 
-							<div class="events-group stack gap-6">
+							<div class="events-group">
 								{eventsByYear[year].map((event) => (
 									<article class="event-card">
-										<div class="event-header">
-											<h3 class="event-title">{event.data.title}</h3>
+										<time class="event-date">{event.data.date}</time>
+										<div class="event-body">
 											<span class={`event-type ${event.data.type.replace(' ', '-')}`}>
 												{event.data.type === 'invited' ? 'Invited Talk' :
 												 event.data.type === 'conference' ? 'Conference Talk' :
@@ -81,22 +81,21 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 												 event.data.type === 'PhD trip' ? 'PhD Trip' :
 												 event.data.type === 'writing' ? 'Science Writing' : event.data.type}
 											</span>
+											<h3 class="event-title">{event.data.title}</h3>
+											{event.data.authors && (
+												<p class="event-authors" set:html={event.data.authors}></p>
+											)}
+											<p class="event-venue">{event.data.venue}</p>
+											<p class="event-location">{event.data.location}</p>
+											<p class="event-description">{event.data.description}</p>
+											{event.data.links && event.data.links.length > 0 && (
+												<div class="event-links">
+													{event.data.links.map((link) => (
+														<a href={link.href} class="btn btn-outline btn-sm">{link.label}</a>
+													))}
+												</div>
+											)}
 										</div>
-										{event.data.authors && (
-											<p class="event-authors" set:html={event.data.authors}></p>
-										)}
-										<p class="event-venue">{event.data.venue}</p>
-										<p class="event-location">{event.data.location} • {event.data.date}</p>
-										<p class="event-description">
-											{event.data.description}
-										</p>
-										{event.data.links && event.data.links.length > 0 && (
-											<div class="event-links">
-												{event.data.links.map((link) => (
-													<a href={link.href} class="event-link">{link.label}</a>
-												))}
-											</div>
-										)}
 									</article>
 								))}
 							</div>
@@ -244,363 +243,262 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 
 <style>
 	.outreach-content {
-		max-width: var(--width-reading);
-		margin-inline: auto;
+		max-width: var(--width-content);
+		margin: 0 auto 5rem;
 	}
 
-	/* Filter Component */
+	/* Filter */
 	.filter-wrapper {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: 2rem;
-		padding-left: 2rem;
+		gap: 12px;
+		margin-bottom: 2.5rem;
 	}
-
 	.filter-label {
-		font-size: var(--text-sm);
-		color: var(--gray-400);
-		font-weight: 500;
+		font-size: var(--fs-label);
+		font-weight: 700;
+		color: var(--mute);
 	}
-
 	.custom-select {
 		position: relative;
-		min-width: 180px;
 	}
-
 	.select-button {
-		width: 100%;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.5rem 0.875rem;
-		font-size: var(--text-sm);
-		font-family: var(--font-brand);
-		font-weight: 500;
-		color: var(--gray-300);
-		background-color: var(--gray-999);
-		border: 1px solid var(--gray-700);
-		border-radius: 0;
+		gap: 12px;
+		padding: 9px 14px;
+		border: 2px solid var(--blue);
+		background-color: var(--paper);
+		color: var(--blue);
+		font: inherit;
+		font-size: var(--fs-small);
+		font-weight: 700;
 		cursor: pointer;
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-		text-align: left;
 	}
-
 	.select-button:hover {
-		border-color: var(--accent-regular);
+		background-color: var(--paper-2);
 	}
-
 	.select-arrow {
-		flex-shrink: 0;
-		color: var(--gray-400);
-		transition: transform var(--theme-transition);
+		transition: transform 0.15s;
 	}
-
-	.select-button[aria-expanded="true"] .select-arrow {
+	.select-button[aria-expanded='true'] .select-arrow {
 		transform: rotate(180deg);
 	}
-
 	.select-dropdown {
 		position: absolute;
-		top: calc(100% + 0.25rem);
+		top: calc(100% + 4px);
 		left: 0;
-		right: 0;
+		z-index: 20;
+		min-width: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		background: var(--gray-999);
-		border: 1px solid var(--gray-700);
-		border-radius: 0;
-		box-shadow: var(--shadow-md);
-		z-index: 100;
-		max-height: 300px;
-		overflow-y: auto;
+		border: 2px solid var(--blue);
+		background-color: var(--paper);
+		white-space: nowrap;
 	}
-
 	.select-option {
-		padding: 0.625rem 0.875rem;
-		font-size: var(--text-sm);
-		font-family: var(--font-brand);
-		font-weight: 500;
-		color: var(--gray-300);
+		padding: 9px 14px;
+		font-size: var(--fs-small);
 		cursor: pointer;
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
+		border-top: 1px solid var(--rule);
 	}
-
+	.select-option:first-child {
+		border-top: none;
+	}
 	.select-option:hover {
-		background: var(--gray-800);
-		color: var(--gray-0);
+		background-color: var(--paper-2);
 	}
-
 	.select-option.active {
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
+		color: var(--blue);
+		font-weight: 700;
 	}
 
+	/* Timeline: a vertical ruler with nodes (DESIGN.md "Timeline") */
 	.timeline {
 		position: relative;
-		padding-left: 2rem;
+		padding-left: 44px;
+		max-width: 52rem;
 	}
-
 	.timeline::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		width: 3px;
-		background: linear-gradient(180deg, var(--accent-regular), var(--accent-dark));
+		left: 14px;
+		top: 6px;
+		bottom: 6px;
+		width: 14px;
+		background:
+			linear-gradient(var(--blue), var(--blue)) left / 2px 100% no-repeat,
+			repeating-linear-gradient(180deg, var(--blue) 0 2px, transparent 2px 40px) left / 14px 100% no-repeat,
+			repeating-linear-gradient(180deg, var(--blue) 0 1px, transparent 1px 8px) left / 7px 100% no-repeat;
 	}
-
-	.timeline-section {
-		position: relative;
-		margin-bottom: 3rem;
+	.timeline-section + .timeline-section {
+		margin-top: 2.5rem;
 	}
-
 	.year-marker {
-		position: sticky;
-		top: 1rem;
-		z-index: 10;
-		margin-bottom: 2rem;
-	}
-
-	.year {
-		display: inline-block;
-		font-size: var(--text-2xl);
-		font-weight: 700;
-		color: var(--gray-0);
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
-		padding: 0.5rem 1.5rem;
-		border-radius: 2rem;
-		box-shadow: var(--shadow-md);
 		position: relative;
-		left: -2.5rem;
+		margin: 0 0 6px -44px;
+		padding-left: 44px;
 	}
-
-	.events-group {
-		padding-left: 1rem;
+	.year-marker::before {
+		content: '';
+		position: absolute;
+		left: 8px;
+		top: 50%;
+		width: 26px;
+		height: 26px;
+		margin-top: -13px;
+		border-radius: 50%;
+		background: var(--orange);
+		mix-blend-mode: var(--blend);
 	}
-
+	.year {
+		font-size: var(--fs-year);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: var(--blue);
+		font-variant-numeric: tabular-nums;
+	}
 	.event-card {
 		position: relative;
-		padding: 1.75rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
-		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: 20px;
+		padding: 20px 0;
 	}
-
 	.event-card::before {
 		content: '';
 		position: absolute;
-		left: -2.5rem;
-		top: 2rem;
-		width: 1rem;
-		height: 1rem;
-		background: var(--accent-regular);
+		left: -37px;
+		top: 23px;
+		width: 16px;
+		height: 16px;
 		border-radius: 50%;
-		border: 3px solid var(--gray-999);
-		box-shadow: 0 0 0 3px var(--accent-regular);
+		background: var(--paper);
+		border: 2px solid var(--blue);
 	}
-
-	.event-card:hover {
-		box-shadow: var(--shadow-sm);
+	.event-card::after {
+		content: '';
+		position: absolute;
+		left: -21px;
+		top: 30px;
+		width: 12px;
+		height: 2px;
+		background: var(--blue);
 	}
-
-	.event-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-		gap: 1rem;
-		margin-bottom: 0.75rem;
-		flex-wrap: wrap;
+	.event-card + .event-card {
+		border-top: 1px solid var(--rule);
 	}
-
+	.event-date {
+		padding-top: 2px;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
 	.event-title {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
-		margin: 0;
-		flex: 1;
-		min-width: 200px;
+		margin: 8px 0 4px;
+		font-size: var(--fs-item-sm);
+		line-height: 1.3;
+	}
+	.event-authors {
+		font-size: var(--fs-label);
+		color: var(--mute);
+		margin-bottom: 6px;
+	}
+	.event-venue {
+		font-size: var(--fs-small);
+		font-weight: 700;
+	}
+	.event-location {
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	.event-description {
+		margin-top: 10px;
+		font-size: var(--fs-small);
+		max-width: 62ch;
+	}
+	.event-links {
+		margin-top: 12px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
 	}
 
+	/* Talk types: the two inks only, told apart by fill and border style */
 	.event-type {
 		display: inline-block;
-		padding: 0.25rem 0.75rem;
-		border-radius: var(--radius-tag);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		white-space: nowrap;
+		padding: 3px 10px;
+		border: 2px solid var(--blue);
+		font-size: var(--fs-caption);
+		font-weight: 700;
+		line-height: 1.3;
+		color: var(--blue);
 	}
-
 	.event-type.invited {
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
+		background-color: var(--blue);
+		color: var(--on-blue);
 	}
-
-	.event-type.conference {
-		background: #7b9db5;
-		color: var(--gray-999);
-	}
-
-	.event-type.workshop {
-		background: var(--gray-600);
-		color: var(--gray-999);
-	}
-
 	.event-type.poster {
-		background: #d4a574;
-		color: var(--gray-999);
+		background-color: var(--orange);
+		border-color: var(--orange);
+		color: #1d2a35;
 	}
-
-	.event-type.hackathon {
-		background: #8b5cf6;
-		color: var(--gray-999);
+	.event-type.workshop {
+		border-color: var(--orange);
+		color: var(--ink);
 	}
-
 	.event-type.course {
-		background: #06b6d4;
-		color: var(--gray-999);
+		border-style: dashed;
 	}
-
-	.event-type.volunteering {
-		background: #10b981;
-		color: var(--gray-999);
+	.event-type.hackathon {
+		border-style: dashed;
+		border-color: var(--orange);
+		color: var(--ink);
 	}
-
 	.event-type.writing {
-		background: #fb923c;
-		color: var(--gray-999);
+		border-style: dotted;
 	}
-
+	.event-type.volunteering,
 	.event-type.PhD-trip {
-		background: var(--gray-500);
-		color: var(--gray-999);
-	}
-
-	.event-authors {
-		font-size: var(--text-sm);
-		color: var(--gray-300);
-		margin: 0.5rem 0 0.75rem;
-		font-style: italic;
-	}
-
-	.event-venue {
-		font-size: var(--text-base);
-		color: var(--gray-100);
-		margin: 0 0 0.25rem;
-		font-weight: 500;
-	}
-
-	.event-location {
-		font-size: var(--text-sm);
-		color: var(--gray-400);
-		margin: 0 0 1rem;
-	}
-
-	.event-description {
-		font-size: var(--text-base);
-		color: var(--gray-300);
-		line-height: 1.6;
-		margin: 0 0 1.25rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--gray-800);
-	}
-
-	.event-links {
-		display: flex;
-		gap: 0.75rem;
-		flex-wrap: wrap;
-	}
-
-	.event-link {
-		display: inline-block;
-		padding: 0.4rem 1rem;
-		background: transparent;
-		color: var(--accent-regular);
-		text-decoration: none;
-		border: 1px solid var(--accent-regular);
-		border-radius: 0;
-		font-size: var(--text-sm);
-		font-weight: 500;
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-	}
-
-	.event-link:hover {
-		background: var(--accent-regular);
-		color: var(--gray-999);
+		border-style: dotted;
+		border-color: var(--orange);
+		color: var(--ink);
 	}
 
 	@media (max-width: 50em) {
 		.timeline {
-			padding-left: 1.5rem;
+			padding-left: 36px;
 		}
-
 		.timeline::before {
-			width: 2px;
+			left: 8px;
 		}
-
+		.year-marker {
+			margin-left: -36px;
+			padding-left: 36px;
+		}
+		.year-marker::before {
+			left: 2px;
+		}
 		.year {
-			font-size: var(--text-xl);
-			padding: 0.4rem 1rem;
-			left: -2rem;
+			font-size: var(--fs-section-sm);
 		}
-
+		.event-card {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
 		.event-card::before {
-			left: -2rem;
-			width: 0.75rem;
-			height: 0.75rem;
+			left: -35px;
 		}
-
-				.event-card {
-			padding: 1.5rem;
+		.event-card::after {
+			left: -19px;
+			width: 10px;
 		}
-
-		.event-header {
-			flex-direction: column;
-			align-items: flex-start;
-		}
-
-		.filter-wrapper {
-			padding-left: 1.5rem;
-		}
-
-		.filter-label {
-			font-size: var(--text-xs);
-		}
-
-		.filter-select {
-			font-size: var(--text-xs);
-			padding: 0.4rem 0.7rem;
-		}
-
-		/* Hide event descriptions on mobile by default */
 		.event-description {
 			display: none;
 		}
-
 		.event-description.expanded {
 			display: block;
 		}
 	}
 </style>
-

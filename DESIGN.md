@@ -35,6 +35,17 @@ typography:
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.02em"
+  year:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "3.5rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  prose-h2:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "1.875rem"
+    fontWeight: 700
+    lineHeight: 1.1
   section-sm:
     fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
     fontSize: "2.125rem"
@@ -50,6 +61,11 @@ typography:
     fontSize: "1.375rem"
     fontWeight: 700
     lineHeight: 1.25
+  item-title-sm:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
     fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
     fontSize: "1.125rem"
@@ -65,6 +81,11 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 700
     lineHeight: 1.3
+  caption:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
   code:
     fontFamily: "ui-monospace, Menlo, monospace"
     fontSize: "0.9em"

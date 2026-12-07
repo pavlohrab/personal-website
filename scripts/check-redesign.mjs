@@ -84,6 +84,24 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	}
 }
 
+// --- Task 6: remaining pages ---------------------------------------------
+{
+	const nf = read(join(DIST, '404.html'));
+	check(/class="n"[\s\S]*404/.test(nf) && /href="\/"[^>]*>Go to the homepage/.test(nf), '404 page: overprinted 404 and homepage button missing');
+	const pubs = page('publications');
+	check(/<ol class="pubs/.test(pubs) && !/publication-card/.test(pubs), 'publications: numbered reference list missing');
+	const news = page('news');
+	check(/<ul class="rows/.test(news) && !/news-card/.test(news), 'news: date rows missing');
+	check(/<figure class="md-figure"><img[^>]*><figcaption><b>Figure\.<\/b>/.test(page('news/2026-phd-defense')), 'news post: images lack Figure captions');
+	const talks = page('outreach');
+	check(/class="year-marker"/.test(talks) && /class="event-date"/.test(talks), 'talks: timeline with dates missing');
+	check(!/#5da3d5|#6bb8a7|#fb923c/i.test(allCss), 'off-palette consortium or talk-type colors still in CSS');
+	check(/\.search-dialog\s*\{[^}]*border:\s*2px solid var\(--blue\)/.test(allCss), 'search palette not framed in blue');
+	check(!/backdrop-filter:\s*blur/.test(allCss), 'glass blur still used');
+}
+
+check(!/(^|[},\s])li a\s*[,{]/.test(css), 'global "li a" prose rule leaks into nav and search results');
+
 // --- Craft floor: no one-sided accent bars -----------------------------
 check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
 

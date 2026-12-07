@@ -58,11 +58,15 @@
 	--fs-title: clamp(2.6rem, 5.4vw, 4.6rem);
 	--fs-section: 2.75rem;
 	--fs-section-sm: 2.125rem; /* section headings below 900px */
+	--fs-year: 3.5rem; /* timeline year */
+	--fs-prose-h2: 1.875rem; /* subheadings inside articles */
 	--fs-role: 1.5rem;
 	--fs-item: 1.375rem;
+	--fs-item-sm: 1.25rem; /* entry and card titles */
 	--fs-body: 1.125rem;
 	--fs-small: 0.97rem;
 	--fs-label: 0.875rem;
+	--fs-caption: 0.8125rem; /* captions, badges, key hints */
 
 	/* Text Sizes */
 	--text-sm: 0.875rem;
@@ -247,12 +251,8 @@ a:focus-visible {
 }
 
 /* Inline links inside prose: blue bold, orange underline always on. */
-p a,
-li a,
-dd a,
-td a,
-figcaption a,
-blockquote a {
+:where(p, dd, td, figcaption, blockquote) a,
+:where(.prose, .content-section, .entry-list, .lede) :where(li) a {
 	font-weight: 700;
 	text-decoration: underline;
 	text-decoration-color: var(--orange);

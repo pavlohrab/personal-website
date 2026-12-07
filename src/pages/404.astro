@@ -1,8 +1,62 @@
 ---
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Not found" description="This page was not found.">
+	<main class="nf">
+		<p class="n" aria-hidden="true"><span class="disc"></span><span>404</span></p>
+		<div>
+			<h1>This page is not here</h1>
+			<p class="lede">It may have moved when the site changed.</p>
+			<a class="btn btn-primary" href={import.meta.env.BASE_URL}>Go to the homepage</a>
+		</div>
+	</main>
 </BaseLayout>
+
+<style>
+	.nf {
+		width: 100%;
+		max-width: calc(1200px + 4rem);
+		margin: 0 auto;
+		padding: 2rem 2rem 6rem;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 48px;
+		align-items: center;
+	}
+	.n {
+		position: relative;
+		isolation: isolate;
+		font-size: var(--fs-name);
+		font-weight: 700;
+		line-height: 0.85;
+		letter-spacing: -0.04em;
+		color: var(--blue);
+	}
+	.n span:last-child {
+		mix-blend-mode: var(--blend);
+	}
+	.disc {
+		position: absolute;
+		z-index: -1;
+		left: 0.9em;
+		top: 0.16em;
+		width: 0.6em;
+		height: 0.6em;
+		border-radius: 50%;
+		background: var(--orange);
+	}
+	h1 {
+		font-size: var(--fs-section-sm);
+		line-height: 1.1;
+	}
+	.lede {
+		margin: 12px 0 24px;
+	}
+	@media (max-width: 640px) {
+		.nf {
+			grid-template-columns: 1fr;
+			padding: 1rem 1.25rem 4rem;
+		}
+	}
+</style>

@@ -684,21 +684,15 @@ function relatedFor(key: string) {
 	}
 
 	.toc-nav {
-		/* Sticky, not fixed. A fixed element with no `left` falls back to its
-		   static position until JS sets one — which is why the sidebar used to
-		   render centred and then jump left once the script ran. */
 		position: sticky;
 		top: 2rem;
 		width: 250px;
-		padding: 1.5rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
+		padding: 1.25rem;
+		background-color: var(--paper);
 		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
 		max-height: calc(100vh - 4rem);
 		overflow-y: auto;
 		z-index: 10;
-		/* No transition - instant response to scroll */
 	}
 
 	.cv-content {
@@ -706,11 +700,9 @@ function relatedFor(key: string) {
 	}
 
 	.toc-title {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
-		margin: 0 0 1rem;
-		padding-bottom: 0.75rem;
-		border-bottom: 1px solid var(--gray-800);
+		font-size: var(--fs-label);
+		color: var(--mute);
+		margin: 0 0 0.75rem;
 	}
 
 	.toc-list {
@@ -719,37 +711,32 @@ function relatedFor(key: string) {
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
 	}
 
 	.toc-link {
 		display: block;
-		padding: 0.5rem 0.75rem;
-		color: var(--gray-300);
+		padding: 0.4rem 0;
+		color: var(--ink);
 		text-decoration: none;
-		font-size: var(--text-sm);
-		border-radius: var(--radius-tag);
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-		border-left: 2px solid transparent;
+		background-image: none;
+		font-size: var(--fs-small);
 	}
 
 	.toc-link:hover {
-		color: var(--gray-0);
-		background: var(--gray-800);
-		border-left-color: var(--accent-regular);
-		padding-left: 1rem;
+		color: var(--blue);
+		text-decoration: underline;
+		text-decoration-color: var(--orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
 	}
 
 	.toc-link.active {
-		color: var(--accent-regular);
-		background: var(--gray-800);
-		border-left-color: var(--accent-regular);
-		font-weight: 600;
-		padding-left: 1rem;
+		color: var(--blue);
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-color: var(--orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
 	}
 
 	.cv-section {
@@ -760,41 +747,37 @@ function relatedFor(key: string) {
 	   payoff, and it is one line. Hiding it behind "Read more" would bury the
 	   whole point. */
 	.entry-related {
-		font-size: var(--text-sm);
-		color: var(--gray-400);
-		margin-top: 0.85rem;
+		font-size: var(--fs-label);
+		color: var(--mute);
+		margin-top: 0.75rem;
 		line-height: 1.7;
 	}
 
 	.related-label {
-		font-family: var(--font-brand);
-		font-size: var(--text-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--gray-400);
-		margin-right: 0.5rem;
+		color: var(--mute);
+		margin-right: 0.25rem;
 	}
 
 	.entry-related a {
-		color: var(--gray-200);
+		color: var(--blue);
 	}
 
 	.related-sep {
-		color: var(--gray-500);
+		color: var(--mute);
 	}
 
 	.availability {
-		font-family: var(--font-brand);
-		font-size: var(--text-sm);
-		color: var(--accent-regular);
+		font-size: var(--fs-small);
+		font-weight: 700;
+		color: var(--blue);
 		margin-top: 0.75rem;
 	}
 
 	/* Selected Software */
 	.section-intro {
-		font-size: var(--text-base);
-		color: var(--gray-400);
-		margin: -0.75rem 0 1.5rem;
+		font-size: var(--fs-small);
+		color: var(--mute);
+		margin: 0 0 1.5rem;
 	}
 
 	.section-intro a {
@@ -802,8 +785,8 @@ function relatedFor(key: string) {
 	}
 
 	.subsection-title {
-		font-size: var(--text-md);
-		color: var(--gray-0);
+		font-size: var(--fs-item);
+		color: var(--ink);
 		margin: 2rem 0 0.75rem;
 	}
 
@@ -814,32 +797,29 @@ function relatedFor(key: string) {
 
 	.software-entry {
 		padding: 1.25rem 1.5rem;
-		background: var(--gray-999);
+		background-color: var(--paper);
 		border: 2px solid var(--blue);
-		border-radius: var(--radius-surface);
-		box-shadow: var(--shadow-sm);
 	}
 
 	.mono {
-		font-family: var(--font-brand);
+		font-family: var(--font-mono);
 	}
 
 	.software-meta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1rem;
-		font-size: var(--text-sm);
+		font-size: var(--fs-label);
 		margin: 0.5rem 0 0.75rem;
 	}
 
 	.software-stack {
-		font-family: var(--font-brand);
-		color: var(--gray-400);
+		color: var(--mute);
 	}
 
 	.software-signals {
-		color: var(--accent-regular);
-		font-weight: 600;
+		color: var(--blue);
+		font-weight: 700;
 	}
 
 	.software-links {
@@ -863,38 +843,46 @@ function relatedFor(key: string) {
 
 	.timeline {
 		position: relative;
-		padding-left: 2rem;
+		padding-left: 44px;
 	}
 
 	.timeline::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		width: 2px;
-		background: var(--accent-regular);
+		left: 14px;
+		top: 6px;
+		bottom: 6px;
+		width: 14px;
+		background:
+			linear-gradient(var(--blue), var(--blue)) left / 2px 100% no-repeat,
+			repeating-linear-gradient(180deg, var(--blue) 0 2px, transparent 2px 40px) left / 14px 100% no-repeat,
+			repeating-linear-gradient(180deg, var(--blue) 0 1px, transparent 1px 8px) left / 7px 100% no-repeat;
 	}
 
 	.cv-entry {
 		position: relative;
-		padding: 1.5rem;
-		margin-bottom: 1.5rem;
-		background: var(--gray-999);
-		border-left: 1px solid var(--accent-regular);
-		border-radius: 0;
+		padding: 18px 0;
+	}
+
+	.timeline .cv-entry + .cv-entry {
+		border-top: 1px solid var(--rule);
 	}
 
 	.cv-entry::before {
 		content: '';
 		position: absolute;
-		left: -2.5rem;
-		top: 1.5rem;
-		width: 0.75rem;
-		height: 0.75rem;
-		background: var(--accent-regular);
+		left: -37px;
+		top: 22px;
+		width: 16px;
+		height: 16px;
 		border-radius: 50%;
-		border: 2px solid var(--gray-999);
+		background: var(--paper);
+		border: 2px solid var(--blue);
+	}
+
+	/* The most recent entry of each timeline is the filled node. */
+	.timeline .cv-entry:first-child::before {
+		background: var(--blue);
 	}
 
 	.awards-list {
@@ -903,7 +891,7 @@ function relatedFor(key: string) {
 
 	.awards-list .cv-entry {
 		position: static;
-		padding: 1rem 1.5rem;
+		padding: 1rem 1.25rem;
 		border: 2px solid var(--blue);
 	}
 
@@ -921,35 +909,34 @@ function relatedFor(key: string) {
 	}
 
 	.entry-title {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
+		font-size: var(--fs-item-sm);
+		color: var(--ink);
 		margin: 0;
 	}
 
 	.entry-date {
-		font-size: var(--text-sm);
-		color: var(--accent-regular);
-		font-weight: 600;
+		font-size: var(--fs-small);
+		color: var(--mute);
 		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.entry-location {
-		font-size: var(--text-base);
-		color: var(--gray-300);
+		font-size: var(--fs-small);
+		font-weight: 700;
+		color: var(--blue);
 		margin-bottom: 0.5rem;
-		font-style: italic;
 	}
 
 	.entry-description {
-		font-size: var(--text-base);
-		color: var(--gray-200);
+		font-size: 1rem;
 		line-height: 1.6;
 	}
 
 	.entry-list {
-		margin-top: 0.75rem;
+		margin-top: 0.5rem;
 		margin-left: 1.25rem;
-		color: var(--gray-200);
+		font-size: 1rem;
 		line-height: 1.6;
 	}
 
@@ -968,54 +955,30 @@ function relatedFor(key: string) {
 	}
 
 	.badge-label {
-		font-size: var(--text-sm);
-		color: var(--gray-400);
-		font-weight: 500;
+		font-size: var(--fs-label);
+		color: var(--mute);
 	}
 
 	.consortium-link {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.35rem 0.9rem;
-		font-size: var(--text-sm);
-		font-weight: 600;
+		padding: 2px 8px;
+		font-size: var(--fs-label);
+		font-weight: 700;
 		text-decoration: none;
-		border-radius: var(--radius-tag);
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-		border: 1.5px solid;
-		position: relative;
+		background-image: none;
+		border: 1.5px solid var(--blue);
+		color: var(--blue);
 	}
 
-	/* MARBLES styling - inspired by their blue/cyan palette */
-	.consortium-link.marbles {
-		color: #5da3d5;
-		border-color: #5da3d5;
-		background: rgba(93, 163, 213, 0.1);
-	}
+	
 
-	.consortium-link.marbles:hover {
-		background: rgba(93, 163, 213, 0.2);
-		border-color: #7ab8dd;
-		transform: translateY(var(--lift));
-		box-shadow: 0 2px 8px rgba(93, 163, 213, 0.3);
-	}
 
-	/* COMBO styling - clean professional look */
-	.consortium-link.combo {
-		color: #6bb8a7;
-		border-color: #6bb8a7;
-		background: rgba(107, 184, 167, 0.1);
-	}
+
+	
 
 	.consortium-link.combo:hover {
-		background: rgba(107, 184, 167, 0.2);
-		border-color: #82c5b4;
-		transform: translateY(var(--lift));
-		box-shadow: 0 2px 8px rgba(107, 184, 167, 0.3);
+		background-color: var(--paper-2);
 	}
 
 	.skills-grid {
@@ -1027,16 +990,14 @@ function relatedFor(key: string) {
 
 	.skill-category {
 		padding: 1.25rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
+		background-color: var(--paper);
 		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
 	}
 
 	.skill-category-title {
-		font-size: var(--text-md);
-		color: var(--gray-0);
-		margin-bottom: 0.75rem;
+		font-size: 1.125rem;
+		color: var(--blue);
+		margin-bottom: 0.5rem;
 	}
 
 	.skill-items {

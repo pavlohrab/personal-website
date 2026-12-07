@@ -30,7 +30,7 @@ for (const tool of allTools) {
 			<header class="page-header">
 				<h1 class="page-title">Tools</h1>
 				<p class="page-subtitle">
-					Open-source software I have built for microbial genomics — pipelines, packages, and apps.
+					Open-source software I have built for microbial genomics: pipelines, packages and apps.
 					Everything here is on GitHub and documented.
 				</p>
 			</header>
@@ -52,7 +52,7 @@ for (const tool of allTools) {
 								)}
 
 								<div class="project-header">
-									<h3 class="project-title mono">{tool.data.title}</h3>
+									<h3 class="project-title">{tool.data.title}</h3>
 									<span class="project-meta tool-year">{tool.data.year}</span>
 								</div>
 
@@ -61,7 +61,7 @@ for (const tool of allTools) {
 								{tool.data.signals.length > 0 && (
 									<div class="tool-signals">
 										{tool.data.signals.map(signal => (
-											<span class="signal">{signal}</span>
+											<span class="tag">{signal}</span>
 										))}
 									</div>
 								)}
@@ -96,7 +96,7 @@ for (const tool of allTools) {
 							{contributed.map(tool => (
 								<article class="project-card compact tool-card contribution" id={tool.id}>
 									<div class="project-header">
-										<h3 class="project-title mono">{tool.data.title}</h3>
+										<h3 class="project-title">{tool.data.title}</h3>
 										<span class="project-meta tool-year">{tool.data.year}</span>
 									</div>
 									<p class="project-description">{tool.data.description}</p>
@@ -119,36 +119,18 @@ for (const tool of allTools) {
 </BaseLayout>
 
 <style>
-	/* Tool cards reuse the project-card chrome; these are the tool-only additions. */
-	.tool-card :global(.project-title.mono) {
-		font-family: var(--font-brand);
-	}
-
-	/* Tool cards are static: the links inside them are the interactive part.
-	   Per the site rule, a surface that does not navigate does not lift. */
-	.tool-card:hover {
-		transform: none;
-		box-shadow: var(--shadow-sm);
-	}
-
-	/* Deep-link target: the CV links to /tools/#ashelper etc. Keep the card
-	   clear of the top edge when jumped to. */
+	/* Deep-link target: the CV links to /tools/#ashelper etc. */
 	.tool-card {
 		scroll-margin-top: 2rem;
 	}
-
 	.tool-card.contribution {
-		border-top-color: var(--gray-600);
+		border-color: var(--rule);
 	}
-
 	.tool-figure {
-		margin: -2rem -2rem 1.5rem;
-		border-radius: var(--radius-surface) var(--radius-surface) 0 0;
-		overflow: hidden;
-		background: var(--gray-900);
-		border-bottom: 1px solid var(--gray-800);
+		margin: -18px -20px 16px;
+		background-color: var(--paper-2);
+		border-bottom: 2px solid var(--blue);
 	}
-
 	.tool-figure img {
 		display: block;
 		width: 100%;
@@ -156,45 +138,27 @@ for (const tool of allTools) {
 		object-fit: cover;
 		object-position: center top;
 	}
-
 	.tool-signals {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-bottom: 1rem;
+		gap: 6px;
+		margin-bottom: 12px;
 	}
-
-	.signal {
-		display: inline-block;
-		padding: 0.2rem 0.6rem;
-		border-radius: var(--radius-pill);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		letter-spacing: 0.02em;
-		color: var(--accent-text-over);
-		background: var(--accent-regular);
-	}
-
 	.tool-year {
 		margin: 0;
 		white-space: nowrap;
+		font-size: var(--fs-label);
+		color: var(--mute);
 	}
-
 	.tool-stack {
-		font-family: var(--font-brand);
-		font-size: var(--text-xs);
-		color: var(--gray-400);
-		margin: 0 0 1.25rem;
+		font-size: var(--fs-label);
+		color: var(--mute);
+		margin: 0 0 12px;
 		line-height: 1.5;
 	}
-
 	.tool-origin {
-		font-size: var(--text-sm);
-		color: var(--gray-400);
-		margin: 0 0 1.25rem;
-	}
-
-	.tool-origin a {
-		color: var(--gray-300);
+		font-size: var(--fs-label);
+		color: var(--mute);
+		margin: 0 0 16px;
 	}
 </style>
