@@ -42,7 +42,7 @@ the CV. The site has a Pagefind search with an "Ask" mode backed by a Cloudflare
 ## Brand Commitments
 - All copy in Pavlo's plain voice (`writing-voice` skill): no em-dashes, no triads, no "not X
   but Y", no slogans, American spelling, "I" on this personal site.
-- Name: Pavlo Hrab. Domain pavlohrab.com. Photo `public/pavlo-hero.jpg`.
+- Name: Pavlo Hrab. Domain pavlohrab.com. Photo `public/portrait.webp` (natural-color circle crop of the 2025 WUR portrait).
 
 ## Evidence on Hand
 - Papers: Microbial Genomics 2026 (first author, Acidobacteriota), Microbial Genomics 2026
