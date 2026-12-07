@@ -418,13 +418,15 @@ const news = (await getCollection('news'))
 		}
 		.hero {
 			grid-template-columns: 1fr;
-			gap: 56px;
+			gap: 32px;
 			padding-bottom: 64px;
 		}
+		/* Phones: the portrait comes first, above the name. */
 		.portrait {
+			order: -1;
 			width: 100%;
-			max-width: 260px;
-			margin: 8px auto 0;
+			max-width: 240px;
+			margin: 0 auto;
 		}
 		.research,
 		.more {

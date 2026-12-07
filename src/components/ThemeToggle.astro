@@ -34,7 +34,8 @@ import Icon from './Icon.astro';
 			/** Set the theme to dark/light mode. */
 			const setTheme = (dark: boolean) => {
 				document.documentElement.classList[dark ? 'add' : 'remove']('theme-dark');
-				button.setAttribute('aria-pressed', String(dark));
+				// There are two toggles (phone bar, desktop menu): keep both in step.
+				document.querySelectorAll('theme-toggle button').forEach((b) => b.setAttribute('aria-pressed', String(dark)));
 				// Save preference to localStorage
 				if (typeof localStorage !== 'undefined') {
 					localStorage.setItem('theme', dark ? 'dark' : 'light');

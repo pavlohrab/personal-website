@@ -28,6 +28,9 @@ const cvCurrent = isCurrentPage(`${base}cv/`);
 <nav data-pagefind-ignore>
 	<div class="menu-header">
 		<a href={base} class="site-title">Pavlo Hrab</a>
+		<div class="header-actions">
+		<!-- Phones: the theme toggle sits in the bar, not behind the menu. -->
+		<div class="theme-bar"><ThemeToggle /></div>
 		<menu-button>
 			<template>
 				<button class="icon-btn menu-button" aria-expanded="false" aria-controls="menu-content">
@@ -36,6 +39,7 @@ const cvCurrent = isCurrentPage(`${base}cv/`);
 				</button>
 			</template>
 		</menu-button>
+		</div>
 	</div>
 	<noscript>
 		<ul class="nav-items">
@@ -55,7 +59,7 @@ const cvCurrent = isCurrentPage(`${base}cv/`);
 			<button type="button" class="icon-btn search-trigger" data-search-open aria-label="Search (Ctrl K)" aria-keyshortcuts="Meta+K Control+K">
 				<Icon icon="search" />
 			</button>
-			<ThemeToggle />
+			<div class="theme-menu"><ThemeToggle /></div>
 			<a class="btn btn-primary btn-sm cv-btn" href={`${base}cv/`} aria-current={cvCurrent ? 'page' : null}>CV</a>
 		</div>
 	</div>
@@ -156,6 +160,16 @@ const cvCurrent = isCurrentPage(`${base}cv/`);
 		font-weight: 700;
 	}
 
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.theme-menu {
+		display: none;
+	}
+
 	.menu-footer {
 		display: flex;
 		align-items: center;
@@ -246,6 +260,14 @@ const cvCurrent = isCurrentPage(`${base}cv/`);
 
 		:global(.menu-content) .menu-footer {
 			margin-top: 0;
+		}
+
+		.theme-bar {
+			display: none;
+		}
+
+		.theme-menu {
+			display: block;
 		}
 	}
 
