@@ -230,7 +230,7 @@ function relatedFor(key: string) {
 							<p class="entry-location">Ivan Franko National University of Lviv</p>
 							<ul class="entry-list">
 								<li>Sequenced, assembled and annotated the complete genome of <em>Streptomyces cyanogenus</em> S136, producer of the anticancer angucycline landomycin A (published in <em>3 Biotech</em>)</li>
-								<li>Wrote two open-source tools during this period — rRNADif and BGCViz — and carried out the phylogenetics and BGC mining behind them</li>
+								<li>Wrote two open-source tools during this period, rRNADif and BGCViz, and carried out the phylogenetics and BGC mining behind them</li>
 							</ul>
 						{relatedFor('labtech').length > 0 && (
 							<p class="entry-related">
@@ -284,7 +284,7 @@ function relatedFor(key: string) {
 							<h3 class="subsection-title">Contributions to other projects</h3>
 							{contributions.map(tool => (
 								<p class="entry-description">
-									<strong class="mono">{tool.data.title}</strong> — {tool.data.description}{' '}
+									<strong class="mono">{tool.data.title}</strong>: {tool.data.description}{' '}
 									{tool.data.links.map(link => (
 										<a href={link.href} target="_blank" rel="noopener">{link.label}</a>
 									))}
@@ -672,7 +672,7 @@ function relatedFor(key: string) {
 	/* CV Layout with TOC Sidebar */
 	.cv-layout {
 		max-width: var(--width-wide);
-		margin-inline: auto;
+		margin-inline: 0;
 		display: grid;
 		grid-template-columns: 250px minmax(0, 1fr);
 		gap: 3rem;
@@ -688,16 +688,18 @@ function relatedFor(key: string) {
 		position: sticky;
 		top: 2rem;
 		width: 250px;
-		padding: 1.25rem;
+		padding: 0.25rem 0 0.25rem 1.25rem;
 		background-color: var(--paper);
-		border: 2px solid var(--blue);
+		border-left: 1px solid var(--rule);
 		max-height: calc(100vh - 4rem);
 		overflow-y: auto;
 		z-index: 10;
 	}
 
+	/* A readable measure: about 75 characters for the bullets, and the date
+	   stays within reach of the title it belongs to. */
 	.cv-content {
-		max-width: var(--width-reading);
+		max-width: 46rem;
 	}
 
 	.toc-title {
@@ -770,8 +772,18 @@ function relatedFor(key: string) {
 		margin-right: 0.25rem;
 	}
 
-	.entry-related a {
+	.cv-content .entry-related a {
 		color: var(--blue);
+		font-weight: 400;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--blue) 35%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		background-image: none;
+	}
+
+	.cv-content .entry-related a:hover {
+		text-decoration-color: var(--orange);
 	}
 
 	.related-sep {
@@ -807,10 +819,17 @@ function relatedFor(key: string) {
 		gap: 1.25rem;
 	}
 
+	.software-list {
+		gap: 0;
+	}
+
 	.software-entry {
-		padding: 1.25rem 1.5rem;
-		background-color: var(--paper);
-		border: 2px solid var(--blue);
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.software-entry:last-child {
+		border-bottom: 1px solid var(--rule);
 	}
 
 	.mono {
@@ -830,8 +849,7 @@ function relatedFor(key: string) {
 	}
 
 	.software-signals {
-		color: var(--blue);
-		font-weight: 700;
+		color: var(--mute);
 	}
 
 	.software-links {
@@ -847,6 +865,18 @@ function relatedFor(key: string) {
 		font-size: var(--text-sm);
 		font-weight: 600;
 		color: var(--accent-regular);
+	}
+
+	.cv-content .software-contributions a {
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--blue) 35%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.cv-content .software-contributions a:hover {
+		text-decoration-color: var(--orange);
 	}
 
 	.software-contributions a + a {
@@ -900,8 +930,11 @@ function relatedFor(key: string) {
 
 	.awards-list .cv-entry {
 		position: static;
-		padding: 1rem 1.25rem;
-		border: 2px solid var(--blue);
+		padding: 1rem 0;
+	}
+
+	.awards-list .cv-entry + .cv-entry {
+		border-top: 1px solid var(--rule);
 	}
 
 	.awards-list .cv-entry::before {
@@ -932,8 +965,8 @@ function relatedFor(key: string) {
 
 	.entry-location {
 		font-size: var(--fs-small);
-		font-weight: 700;
-		color: var(--blue);
+		font-weight: 400;
+		color: var(--mute);
 		margin-bottom: 0.5rem;
 	}
 
@@ -971,12 +1004,8 @@ function relatedFor(key: string) {
 	.consortium-link {
 		display: inline-flex;
 		align-items: center;
-		padding: 2px 8px;
 		font-size: var(--fs-label);
 		font-weight: 700;
-		text-decoration: none;
-		background-image: none;
-		border: 1.5px solid var(--blue);
 		color: var(--blue);
 	}
 
@@ -993,25 +1022,23 @@ function relatedFor(key: string) {
 	.skills-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-		gap: 1.5rem;
-		padding: 1rem;
+		gap: 1.5rem 2rem;
 	}
 
 	.skill-category {
-		padding: 1.25rem;
-		background-color: var(--paper);
-		border: 2px solid var(--blue);
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--rule);
 	}
 
 	.skill-category-title {
 		font-size: 1.125rem;
-		color: var(--blue);
+		color: var(--ink);
 		margin-bottom: 0.5rem;
 	}
 
 	.skill-items {
 		font-size: var(--text-base);
-		color: var(--gray-300);
+		color: var(--mute);
 		line-height: 1.6;
 	}
 

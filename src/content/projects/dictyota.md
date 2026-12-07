@@ -1,7 +1,7 @@
 ---
 title: "Natural products of Dictyota"
-status: complete
-meta: "2026"
+status: ongoing
+meta: "2026 - Present"
 description: "Transcriptomics and genome mining of the Dictyota genome for natural products."
 tags: ["Genome mining", "Transcriptomics"]
 featured: false

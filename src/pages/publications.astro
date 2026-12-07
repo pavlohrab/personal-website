@@ -29,19 +29,18 @@ const groups = [
 							const href = pub.data.url ?? (pub.data.doi ? `https://doi.org/${pub.data.doi}` : undefined);
 							return (
 								<li>
+									<span class="pub-year">{pub.data.year}</span>
 									<div>
-										<p class="ref">
-											<span set:html={pub.data.authors} /> ({pub.data.year}).{' '}
-											{href ? <a href={href} target="_blank" rel="noopener">{pub.data.title}.</a> : <b>{pub.data.title}.</b>}{' '}
-											<i>{pub.data.venue}</i>.
+										<p class="pub-title">
+											{href ? <a href={href} target="_blank" rel="noopener">{pub.data.title}</a> : pub.data.title}
+										</p>
+										<p class="pub-authors" set:html={pub.data.authors} />
+										<p class="pub-venue">
+											<i>{pub.data.venue}</i>
+											{pub.data.doi && <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener">doi:{pub.data.doi}</a>}
+											{pub.data.links?.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
 										</p>
 										{pub.body && <p class="note">{pub.body}</p>}
-										{(pub.data.doi || pub.data.links) && (
-											<p class="extra">
-												{pub.data.doi && <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener">doi:{pub.data.doi}</a>}
-												{pub.data.links?.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-											</p>
-										)}
 									</div>
 								</li>
 							);
@@ -63,47 +62,88 @@ const groups = [
 	.pubs {
 		list-style: none;
 		padding: 0;
-		counter-reset: r;
 		max-width: 52rem;
 	}
+	/* The year is what a reader scans for, so it gets its own column. */
 	.pubs li {
-		counter-increment: r;
 		display: grid;
-		grid-template-columns: 48px 1fr;
-		padding: 18px 0;
+		grid-template-columns: 5rem 1fr;
+		padding: 1.5rem 0;
 		border-top: 1px solid var(--rule);
 	}
 	.pubs li:last-child {
 		border-bottom: 1px solid var(--rule);
 	}
-	.pubs li::before {
-		content: counter(r);
+	.pub-year {
 		font-size: var(--fs-item);
 		font-weight: 700;
-		color: var(--orange-text);
+		line-height: 1.3;
+		color: var(--blue);
 		font-variant-numeric: tabular-nums;
 	}
-	.ref a {
-		text-decoration: none;
-		background-image: none;
+	.pub-title {
+		font-size: var(--fs-body);
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--ink);
+		text-wrap: pretty;
 	}
-	.ref a:hover {
+	.pubs .pub-title a {
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.pubs .pub-title a:hover,
+	.pubs .pub-title a:focus-visible {
 		text-decoration: underline;
 		text-decoration-color: var(--orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
 	}
-	.ref i {
+	.pub-authors {
+		margin-top: 0.4rem;
+		font-size: var(--fs-small);
+		line-height: 1.55;
 		color: var(--mute);
+	}
+	/* My name: ink, bold, on a light blue marker. */
+	.pub-authors :global(strong) {
+		color: var(--ink);
+		font-weight: 700;
+		padding: 0 0.2em;
+		background-color: color-mix(in srgb, var(--blue) 16%, transparent);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	.pub-venue {
+		margin-top: 0.3rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 1rem;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	.pubs .pub-venue a {
+		font-size: var(--fs-label);
+		font-weight: 400;
+		color: var(--mute);
+		text-decoration-color: var(--rule);
+		text-decoration-thickness: 1px;
+	}
+	.pubs .pub-venue a:hover {
+		color: var(--blue);
+		text-decoration-color: var(--orange);
 	}
 	.note {
 		margin-top: 6px;
 		font-size: var(--fs-small);
 		color: var(--mute);
 	}
-	.extra {
-		margin-top: 6px;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px 18px;
-		font-size: var(--fs-label);
+	@media (max-width: 40em) {
+		.pubs li {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
 	}
 </style>
