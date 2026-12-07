@@ -48,8 +48,9 @@ const contributions = pick(SELECTED_CONTRIBUTIONS);
 // NOTE: `bgcviz` and `rrnadif` exist in BOTH collections, hence the split.
 // ---------------------------------------------------------------------------
 const RELATED: Record<string, { projects?: string[]; tools?: string[] }> = {
-	// Nothing published from the postdoc yet — add slugs here when there is.
-	postdoc: {},
+	postdoc: {
+		projects: ['dedenne', 'dictyota'],
+	},
 	// Projects only. The PhD's tools (MAG Cleaning Pipeline, ashelper,
 	// bigscape-pfam-explorer, pfam_tools) are already linked directly from the
 	// Selected Software section further down THIS page — repeating them here

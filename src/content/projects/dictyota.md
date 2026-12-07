@@ -1,0 +1,14 @@
+---
+title: "Natural products of Dictyota"
+status: complete
+meta: "2026"
+description: "Transcriptomics and genome mining of the Dictyota genome for natural products."
+tags: ["Genome mining", "Transcriptomics"]
+featured: false
+category: research
+order: 5
+---
+
+## What I did
+
+I did the transcriptomics and genome mining of the *Dictyota* genome, as part of the COMBO project.
