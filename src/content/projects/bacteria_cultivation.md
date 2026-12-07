@@ -30,12 +30,12 @@ We obtained 263 isolates from three phyla, <i class='taxon'>Actinomycetota</i>, 
 
 ## Imaging the plates
 
-Bacteria from marine sponges are mostly colorless and almost transparent, so they are very hard to see on a plate. They need light from the side. I put the plate in a cylinder of carton and lit it with a ring light made for TikTok streamers.
+Bacteria from marine sponges are mostly colorless and almost transparent, so they are very hard to see on a plate. They need light from the side. I put the plate in a cylinder of carton and lit it with a ring light made for TikTok streamers. The colors were just for fun. The bacteria had been in a fridge for a year, so at the end I made them a little party.
 
 <figure class="panels">
 <div class="panel"><span class="pl">a</span><img src="/images/cultivation/plate-by-hand.webp" alt="A plate held by hand under the room light" loading="lazy" /></div>
 <div class="panel"><span class="pl">b</span><img src="/images/cultivation/imaging-setup.webp" alt="Pavlo at the bench with the carton cylinder and the ring light" loading="lazy" /></div>
 <div class="panel"><span class="pl">c</span><img src="/images/cultivation/plate-imaged.webp" alt="A plate imaged in the setup, with the colonies visible" loading="lazy" /></div>
 <div class="panel"><span class="pl">d</span><video poster="/images/cultivation/plate-light.webp" autoplay muted loop playsinline aria-label="A plate under the ring light as it changes color"><source src="/images/cultivation/plate-light.webm" type="video/webm" /><source src="/images/cultivation/plate-light.mp4" type="video/mp4" /></video></div>
-<figcaption><b>Figure 2.</b> (a) A plate photographed by hand, with the colonies almost invisible. (b) The setup, a carton cylinder and a ring light. (c) A plate imaged in the setup. (d) The ring light can also change color.</figcaption>
+<figcaption><b>Figure 2.</b> (a) A plate photographed by hand, with the colonies almost invisible. (b) The setup, a carton cylinder and a ring light. (c) A plate imaged in the setup. (d) The party at the end.</figcaption>
 </figure>
