@@ -32,7 +32,7 @@ const groups = [
 									<span class="pub-year">{pub.data.year}</span>
 									<div>
 										<p class="pub-title">
-											{href ? <a href={href} target="_blank" rel="noopener">{pub.data.title}</a> : pub.data.title}
+											{href ? <a href={href} target="_blank" rel="noopener" set:html={pub.data.title} /> : <Fragment set:html={pub.data.title} />}
 										</p>
 										<p class="pub-authors authors" set:html={pub.data.authors} />
 										<p class="pub-venue">

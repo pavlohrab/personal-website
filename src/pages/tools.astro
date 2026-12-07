@@ -53,11 +53,11 @@ for (const tool of all) {
 									{tool.data.year}
 									{tool.data.signals.length > 0 && <span class="signals"> · {tool.data.signals.join(' · ')}</span>}
 								</p>
-								<p class="tool-desc">{tool.data.description}</p>
+								<p class="tool-desc" set:html={tool.data.description} />
 								<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
 								{tool.data.project && projectTitles.has(tool.data.project) && (
 									<p class="tool-origin">
-										Used in <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
+										Used in <a href={`/projects/${tool.data.project}/`} set:html={projectTitles.get(tool.data.project)} />
 									</p>
 								)}
 								<p class="tool-links">
@@ -78,7 +78,7 @@ for (const tool of all) {
 								<span class="tool-year">{tool.data.year}</span>
 								<a class="rest-name" href={tool.data.links[0]?.href} target="_blank" rel="noopener">{tool.data.title}</a>
 								<span class="rest-desc">
-									{tool.data.description}
+									<Fragment set:html={tool.data.description} />
 									{tool.data.role === 'contributor' && <em> (contribution)</em>}
 								</span>
 							</li>

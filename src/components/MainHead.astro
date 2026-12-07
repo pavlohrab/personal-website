@@ -9,9 +9,13 @@ interface Props {
 }
 
 const {
-	title = 'Pavlo Hrab',
-	description = 'Microbiome scientist (PhD) working on marine microbiomes and natural products. I build pipelines and open-source tools in Nextflow, Python and R.',
+	title: rawTitle = 'Pavlo Hrab',
+	description: rawDescription = 'Microbiome scientist (PhD) working on marine microbiomes and natural products. I build pipelines and open-source tools in Nextflow, Python and R.',
 } = Astro.props;
+// Content may carry markup such as <i class='taxon'>; head tags take plain text.
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
+const title = plain(rawTitle);
+const description = plain(rawDescription);
 ---
 
 <meta charset="UTF-8" />

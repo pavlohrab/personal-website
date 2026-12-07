@@ -14,6 +14,7 @@ links:
 year: "2020"
 order: 3
 featured: true
+tags: ["method:BGC mining", "method:visualization", "data:genomes"]
 ---
 
 BGCViz compares biosynthetic gene cluster annotations from antiSMASH, PRISM, SEMPI, DeepBGC, RRE-Finder and ARTS by their genomic coordinates, and renders the agreements and disagreements as an interactive BioCircos plot. Regions found by several tools and regions found by only one are both immediately visible.

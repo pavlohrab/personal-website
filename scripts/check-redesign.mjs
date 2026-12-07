@@ -222,6 +222,12 @@ check(/data-pagefind-ignore="all"/.test(read(join(DIST, '404.html'))), '404 is i
 	check(!existsSync(join(DIST, 'mock')), 'temporary mock pages are still built');
 }
 
+// Taxon markup from content renders as italics, never as escaped text, and
+// never leaks into <title>.
+check(!html.some((p) => /&lt;i class=/.test(read(p))), 'escaped taxon markup shows as text on a page');
+check(!html.some((p) => /<title>[^<]*<i/.test(read(p))), 'taxon markup inside <title>');
+check(/<i class=['"]taxon['"]>Acidobacteriota<\/i>/.test(page('projects/marine-acido-host')), 'taxa are not italic on project pages');
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

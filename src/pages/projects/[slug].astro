@@ -1,4 +1,5 @@
 ---
+import { tagValue, isTaxon } from '../../tags';
 import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -24,12 +25,12 @@ const backLabel = 'Projects';
 	<main class="project">
 		<header class="proj-head">
 			<a class="back" href={`${import.meta.env.BASE_URL}projects/`}><Icon icon="arrow-left" size="0.95em" /> {backLabel}</a>
-			<h1>{title}</h1>
-			<p class="sum">{description}</p>
+			<h1 set:html={title} />
+			<p class="sum" set:html={description} />
 			<div class="meta">
 				<span><b>{meta}</b></span>
 				<StatusMark status={status} label={statusLabel} />
-				{tags.length > 0 && <span>{tags.join(' · ')}</span>}
+				{tags.length > 0 && <span set:html={tags.map((t) => (isTaxon(t) ? `<i class="taxon">${tagValue(t)}</i>` : tagValue(t))).join(' · ')} />}
 			</div>
 			{links && links.length > 0 && (
 				<div class="links">
