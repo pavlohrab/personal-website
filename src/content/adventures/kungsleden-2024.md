@@ -14,4 +14,4 @@ images:
   - { src: "kungsleden-2024/lake-hut.webp", alt: "A hut by the lake" }
 ---
 
-Ten days with my tent on Kungsleden, starting in Abisko.
+Ten days on Kungsleden, starting in Abisko.
