@@ -206,6 +206,13 @@ for (const f of ['src/components/Nav.astro', 'src/pages/projects.astro', 'src/pa
 check(/\.cv-layout[^{]*\{[^}]*margin-bottom:\s*5rem/.test(allCss), 'CV has no bottom space before the footer');
 check(/data-pagefind-ignore="all"/.test(read(join(DIST, '404.html'))), '404 is indexed by search');
 
+// Nav label matches the page it opens.
+{
+	const home = page('');
+	const nav = home.slice(home.indexOf('<nav'), home.indexOf('</nav>'));
+	check(/>\s*Projects\s*</.test(nav) && !/>\s*Research\s*</.test(nav), 'nav still says Research for /projects/');
+}
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

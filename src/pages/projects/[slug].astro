@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, meta, status, statusLabel, tags, links, scheme, legend } = entry.data;
-const backLabel = entry.data.category === 'side' ? 'Side projects' : 'Research';
+const backLabel = 'Projects';
 ---
 
 <BaseLayout title={title} description={description}>
