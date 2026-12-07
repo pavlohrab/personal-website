@@ -53,6 +53,17 @@
 	--shadow-md: none;
 	--shadow-lg: none;
 
+	/* Type ramp (DESIGN.md typography). New components use these. */
+	--fs-name: clamp(4.5rem, 11vw, 9.4rem);
+	--fs-title: clamp(2.6rem, 5.4vw, 4.6rem);
+	--fs-section: 2.75rem;
+	--fs-section-sm: 2.125rem; /* section headings below 900px */
+	--fs-role: 1.5rem;
+	--fs-item: 1.375rem;
+	--fs-body: 1.125rem;
+	--fs-small: 0.97rem;
+	--fs-label: 0.875rem;
+
 	/* Text Sizes */
 	--text-sm: 0.875rem;
 	--text-base: 1rem;
@@ -171,6 +182,13 @@ body {
 
 html {
 	scrollbar-color: var(--blue) var(--paper-2);
+	caret-color: var(--orange);
+}
+
+time,
+td,
+.num {
+	font-variant-numeric: tabular-nums;
 }
 
 code,
@@ -178,22 +196,6 @@ kbd,
 pre,
 samp {
 	font-family: var(--font-mono);
-}
-
-/* Page transition fade */
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-body {
-	animation: fadeIn 0.3s ease-out;
 }
 
 *,

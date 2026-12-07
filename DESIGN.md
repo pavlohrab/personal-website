@@ -35,6 +35,16 @@ typography:
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.02em"
+  section-sm:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "2.125rem"
+    fontWeight: 700
+    lineHeight: 1.05
+  role:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.3
   item-title:
     fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
     fontSize: "1.375rem"

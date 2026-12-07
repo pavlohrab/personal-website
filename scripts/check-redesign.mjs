@@ -56,6 +56,20 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	check((pr.match(/role="img"/g) || []).length >= 6, 'schemes need role="img"');
 }
 
+// --- Task 4: homepage ---------------------------------------------------
+{
+	const home = page('');
+	check(/<h1[^>]*class="name"[^>]*>[\s\S]*Pavlo[\s\S]*Hrab[\s\S]*<\/h1>/.test(home), 'homepage h1 name missing');
+	for (const l of ['a', 'b', 'c']) check(home.includes(`Fig. 1${l}.`), `homepage legend Fig. 1${l}. missing`);
+	check((home.match(/<svg class="scheme"/g) || []).length === 3, 'homepage should have exactly three schemes');
+	check(home.includes('portrait.webp') && existsSync(join(DIST, 'portrait.webp')), 'portrait.webp missing');
+	for (const h of ['Tools', 'Side projects', 'Publications', 'News']) check(new RegExp(`<h2[^>]*>${h}</h2>`).test(home), `homepage section ${h} missing`);
+	check(!home.includes('pavlo-hero.jpg'), 'old hero photo still used');
+}
+
+// --- Craft floor: no one-sided accent bars -----------------------------
+check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

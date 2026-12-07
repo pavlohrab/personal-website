@@ -142,7 +142,7 @@
 /* Compact variant, for buttons inside a card or the nav */
 .btn-sm {
 	padding: 9px 14px;
-	font-size: 0.9375rem;
+	font-size: var(--fs-small);
 }
 
 /* Square icon button: search, theme, menu */
@@ -156,7 +156,7 @@
 	background: none;
 	color: var(--blue);
 	cursor: pointer;
-	font-size: 20px;
+	font-size: var(--fs-item);
 }
 
 .icon-btn[hidden] {
@@ -185,11 +185,11 @@
 }
 
 .surface-grid {
-	border-top: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 }
 
 .surface-row {
-	border-left: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 }
 
 .surface-lift:hover,
@@ -229,7 +229,7 @@ a:hover > .surface-lift {
 	padding: 2rem;
 	background: var(--gray-999);
 	border-radius: var(--radius-surface);
-	border-top: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 	box-shadow: var(--shadow-sm);
 	transition:
 		transform var(--theme-transition),
@@ -402,7 +402,7 @@ a:hover .read-more::after,
 	padding: 1.5rem;
 	background: var(--gray-999);
 	border-radius: var(--radius-surface);
-	border-left: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 	box-shadow: var(--shadow-sm);
 	transition:
 		transform var(--theme-transition),
@@ -475,7 +475,7 @@ a:hover .read-more::after,
 	padding: 1.5rem;
 	background: var(--gray-999);
 	border-radius: var(--radius-surface);
-	border-top: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 	box-shadow: var(--shadow-sm);
 	transition:
 		transform var(--theme-transition),
@@ -624,7 +624,7 @@ a:hover .read-more::after,
 	margin-bottom: 2rem;
 	padding: 1.5rem;
 	background: var(--gray-999);
-	border-left: var(--accent-bar) solid var(--accent-regular);
+	border: 2px solid var(--blue);
 	border-radius: var(--radius-tag);
 }
 
