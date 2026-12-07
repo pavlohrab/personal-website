@@ -2,7 +2,7 @@
 title: "AirPCR"
 status: ongoing
 meta: "Co-founder and CTO · 2026 - Present"
-description: "A side project in which we explored running PCR in a kitchen air fryer. It led to two popular science articles, and we are now writing a paper. More outcomes to come."
+description: "A side project in which we explored running PCR in a kitchen air fryer. It led to two popular science articles, and we are now writing a paper."
 tags: ["Hardware", "PCR", "Simulation"]
 links:
   - label: "airpcr.bio"
