@@ -60,7 +60,7 @@ const backLabel = entry.data.category === 'side' ? 'Side projects' : 'Research';
 		width: 100%;
 		max-width: calc(1200px + 4rem);
 		margin: 0 auto;
-		padding: 0 2rem;
+		padding: 0 var(--gutter);
 	}
 	.proj-head {
 		padding: 16px 0 56px;
@@ -156,7 +156,7 @@ const backLabel = entry.data.category === 'side' ? 'Side projects' : 'Research';
 	}
 	@media (max-width: 900px) {
 		.project {
-			padding: 0 1.25rem;
+			padding: 0 var(--gutter);
 		}
 	}
 </style>

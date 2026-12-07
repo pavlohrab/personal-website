@@ -36,7 +36,7 @@ const { Content } = await render(entry);
 		width: 100%;
 		max-width: calc(1200px + 4rem);
 		margin: 0 auto 5rem;
-		padding: 0 2rem;
+		padding: 0 var(--gutter);
 	}
 	.post-head {
 		padding: 16px 0 40px;
@@ -115,7 +115,7 @@ const { Content } = await render(entry);
 	}
 	@media (max-width: 640px) {
 		.post {
-			padding: 0 1.25rem;
+			padding: 0 var(--gutter);
 		}
 	}
 </style>

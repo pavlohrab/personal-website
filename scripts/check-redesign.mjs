@@ -199,6 +199,13 @@ check(!walk('src/content/projects', '.md').concat(walk('src/content/tools', '.md
 }
 check(/\.page-subtitle[^{]*\{[^}]*text-wrap:\s*pretty/.test(allCss), 'page subtitles have no text-wrap: pretty');
 
+// Final review fixes: one gutter everywhere, CV bottom space, 404 out of search.
+for (const f of ['src/components/Nav.astro', 'src/pages/projects.astro', 'src/pages/news/[slug].astro', 'src/pages/projects/[slug].astro', 'src/pages/index.astro', 'src/pages/404.astro']) {
+	check(!/padding:\s*(0|2rem)\s+(2rem|1\.25rem)(\s|;)/.test(readFileSync(f, 'utf8')), `${f} hardcodes the page gutter instead of var(--gutter)`);
+}
+check(/\.cv-layout[^{]*\{[^}]*margin-bottom:\s*5rem/.test(allCss), 'CV has no bottom space before the footer');
+check(/data-pagefind-ignore="all"/.test(read(join(DIST, '404.html'))), '404 is indexed by search');
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

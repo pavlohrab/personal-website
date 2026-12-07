@@ -162,7 +162,7 @@ const news = (await getCollection('news'))
 		width: 100%;
 		max-width: calc(1200px + 4rem);
 		margin: 0 auto;
-		padding: 0 2rem;
+		padding: 0 var(--gutter);
 	}
 
 	/* Hero */
@@ -408,7 +408,7 @@ const news = (await getCollection('news'))
 
 	@media (max-width: 900px) {
 		.home {
-			padding: 0 1.25rem;
+			padding: 0 var(--gutter);
 		}
 		.hero {
 			grid-template-columns: 1fr;

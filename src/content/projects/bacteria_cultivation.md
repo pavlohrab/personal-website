@@ -19,7 +19,7 @@ The interesting bacteria in a sponge are the ones nobody has grown. Standard mar
 
 I sequenced and analysed the *Geodia barretti* microbiome with metagenomics and metatranscriptomics, then used functional annotation of the target genomes to ask a concrete question: which carbon sources, nitrogen sources and cofactors do these organisms have the pathways for, and which are they actually transcribing? Those predictions become media composition.
 
-Then I ran the isolation experiments myself: a year-long, uninterrupted cultivation study under unconventional conditions: media preparation, long incubations for slow-growing organisms, screening and molecular identification of what came up. It surfaced new physiological properties in the isolates. 
+Then I ran the isolation experiments myself: a year-long, uninterrupted cultivation study under unconventional conditions (media preparation, long incubations for slow-growing organisms, screening and molecular identification of what came up). It surfaced new physiological properties in the isolates. 
 
 This is the project that most clearly needs both halves of my background. The prediction is worthless without someone willing to spend months at the bench, and the bench work is blind without the prediction.
 

@@ -51,7 +51,7 @@ const groups = [
 		width: 100%;
 		max-width: calc(1200px + 4rem);
 		margin: 0 auto;
-		padding: 0 2rem;
+		padding: 0 var(--gutter);
 	}
 	.sec {
 		padding: 64px 0 80px;
@@ -73,7 +73,7 @@ const groups = [
 	}
 	@media (max-width: 640px) {
 		.projects {
-			padding: 0 1.25rem;
+			padding: 0 var(--gutter);
 		}
 		.grid {
 			grid-template-columns: 1fr;
