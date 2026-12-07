@@ -1,6 +1,6 @@
 ---
 title: "efi-reheader"
-description: "Gives the sequences in a protein FASTA short UniProt-style IDs for EFI-EST and writes a table to map them back."
+description: "Gives the sequences in a protein FASTA short UniProt-style IDs for EFI-EST."
 role: author
 stack: ["Python", "Biopython", "EFI-EST"]
 signals: []

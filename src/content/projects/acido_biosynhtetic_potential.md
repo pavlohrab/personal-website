@@ -2,7 +2,7 @@
 title: "Global biosynthetic potential of <i class='taxon'>Acidobacteriota</i>"
 status: complete
 meta: "2023 - 2026"
-description: "I built a Nextflow pipeline to clean and dereplicate 19,720 public <i class='taxon'>Acidobacteriota</i> MAGs, and mined them for biosynthetic gene clusters across all biomes where the phylum lives."
+description: "I collected 19,720 public <i class='taxon'>Acidobacteriota</i> genomes and looked for the genes that make natural products. Some families, such as <i class='taxon'>Acanthopleuribacteraceae</i>, are as rich in these genes as well-known producers. Soil <i class='taxon'>Acidobacteriota</i> carry the most clusters, and those living in sponges and corals carry more clusters for halogenated compounds."
 focus: "<i class='taxon'>Acidobacteriota</i> · 19,720 MAGs"
 source: "public metagenomes, all biomes"
 stack: "Nextflow · CheckM2 · GUNC · dRep · GTDB-Tk · antiSMASH · BiG-SCAPE"
@@ -19,7 +19,7 @@ featured: true
 category: research
 order: 3
 scheme: acido
-legend: "Public genomes cleaned to species level, then mined for biosynthetic gene clusters (BGCs)."
+legend: "We collected public genomes of <i class='taxon'>Acidobacteriota</i> and looked for the genes that make natural products."
 statusLabel: "Published in Microbial Genomics, 2026"
 ---
 

@@ -46,7 +46,7 @@ const backLabel = 'Projects';
 		{scheme && (
 			<figure class="fig ruled">
 				<div class="fig-svg"><Scheme id={scheme} /></div>
-				{legend && <figcaption><b>Figure 1.</b> {legend}</figcaption>}
+				{legend && <figcaption><b>Figure 1.</b> <Fragment set:html={legend} /></figcaption>}
 			</figure>
 		)}
 

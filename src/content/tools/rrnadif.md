@@ -1,6 +1,6 @@
 ---
 title: "rRNADif"
-description: "Measures how much the 16S rRNA copies within one genome differ from each other. This variation can bias diversity estimates from amplicon data."
+description: "Genomes usually have multiple copies of the 16S rRNA gene, and they can differ. This tool measures how much they differ, which is important for diversity estimates."
 role: author
 stack: ["Python", "R", "Bash", "Maximum likelihood phylogenetics"]
 signals: ["DOI", "docs", "released"]

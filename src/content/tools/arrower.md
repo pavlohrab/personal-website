@@ -1,6 +1,6 @@
 ---
 title: "Arrower"
-description: "Draws arrow diagrams of gene clusters from a GenBank file as SVG. I ported the abandoned Python 2 script to Python 3, gave it a proper command line and added arrow coloring by category, with a legend."
+description: "Part of my <i class='taxon'>Acidobacteriota</i> work, used to draw arrow diagrams of gene clusters. I ported the abandoned Python 2 script to Python 3, gave it a proper command line and added arrow coloring by category."
 role: contributor
 stack: ["Python 3", "Biopython", "SVG"]
 signals: []

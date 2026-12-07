@@ -1,6 +1,6 @@
 ---
 title: "bigscape-pfam-explorer"
-description: "Takes a BiG-SCAPE database and a Pfam domain, and shows which other domains occur with it across BGC families."
+description: "A small analysis tool to see which domains co-occur within different gene cluster families from BiG-SCAPE."
 role: author
 stack: ["R", "Shiny", "SQLite", "BiG-SCAPE"]
 signals: []

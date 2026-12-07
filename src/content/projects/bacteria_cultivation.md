@@ -2,7 +2,7 @@
 title: "Targeted bacteria isolation from the deep-sea sponge <i class='taxon'>Geodia barretti</i>"
 status: preparation
 meta: "2022 - 2025"
-description: "I planned and led a year-long isolation study of bacteria from the sponge <i class='taxon'>Geodia barretti</i>. I used metagenomics and metatranscriptomics to predict what the uncultured lineages need, designed the media from these predictions and ran the cultivation myself."
+description: "We used the genomes of the sponge bacteria and the metabolites common in sponges to design media for host-associated bacteria. Twelve months of cultivation gave 263 isolates, including nine new species."
 focus: "<i class='taxon'>Geodia barretti</i> microbiome"
 source: "deep-sea sponge, metagenomes + metatranscriptomes"
 stack: "functional annotation · media design · bench cultivation"
@@ -12,7 +12,7 @@ featured: true
 category: research
 order: 1
 scheme: geodia
-legend: "Nutrients encoded in the metagenome and expressed in the metatranscriptome set the isolation media."
+legend: "We looked at the genes of the sponge bacteria and the compounds stored in the sponge to design media for the uncultured bacteria."
 ---
 
 ## The problem
@@ -21,7 +21,9 @@ Most bacteria in a sponge have never been grown in the lab. Standard marine medi
 
 ## What I did
 
-I sequenced and analyzed the <i class='taxon'>Geodia barretti</i> microbiome with metagenomics and metatranscriptomics. From the functional annotation of the target genomes I predicted which nutrients and cofactors these bacteria can use, and which of those pathways they actually express. These predictions set the media composition.
+I mined 43 MAGs from <i class='taxon'>Geodia barretti</i> for pathways that utilize compounds stored in the sponge tissue, such as taurine, carnitine and creatinine, and designed the media from these predictions.
 
-I then ran the isolation myself, as a year-long cultivation study with long incubations for slow-growing bacteria, followed by screening and molecular identification of what grew. Some of the isolates showed new physiological properties.
+I then ran the isolation myself, as a year-long cultivation study with long incubations for slow-growing bacteria, followed by screening and molecular identification of what grew.
+
+We obtained 263 isolates from three phyla, <i class='taxon'>Actinomycetota</i>, <i class='taxon'>Bacteroidota</i> and <i class='taxon'>Pseudomonadota</i>, and nine of them are previously undescribed species. Incubation time mattered more than the carbon source. The dominant symbionts, <i class='taxon'>Acidobacteriota</i> among them, did not grow. A metabolic model of one <i class='taxon'>Acidobacteriota</i> MAG suggests they need lysine, heme and pyrimidines.
 

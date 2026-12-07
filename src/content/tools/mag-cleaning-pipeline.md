@@ -1,6 +1,6 @@
 ---
 title: "MAG Cleaning Pipeline"
-description: "A Nextflow pipeline that turns a folder of metagenome-assembled genomes into a clean, dereplicated set with GTDB-Tk taxonomy."
+description: "Part of my <i class='taxon'>Acidobacteriota</i> work, a pipeline to clean and dereplicate MAGs."
 role: author
 stack: ["Nextflow", "CheckM2", "GUNC", "dRep"]
 signals: []

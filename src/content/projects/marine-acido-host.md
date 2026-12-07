@@ -2,7 +2,7 @@
 title: "Host adaptations of marine <i class='taxon'>Acidobacteriota</i>"
 status: preparation
 meta: "2024 - 2025"
-description: "I analyzed 488 marine <i class='taxon'>Acidobacteriota</i> genomes from 16 families to separate host adaptation from shared ancestry, using Pfam domain profiles, phylogenomics and machine learning."
+description: "I compared 488 marine <i class='taxon'>Acidobacteriota</i> genomes from 16 families. Host association evolved several times, and each family got there with different genes. A small set of genes, for defense and repair, nitrogen and energy metabolism and sensing, is shared by host-associated genomes across families."
 focus: "marine <i class='taxon'>Acidobacteriota</i> · 488 genomes, 16 families"
 source: "host-associated and free-living marine genomes"
 stack: "pyhmmer · Pfam-A · phylogenomics · random forest"
@@ -15,7 +15,7 @@ featured: true
 category: research
 order: 2
 scheme: host
-legend: "Domains enriched in host-associated lineages (orange) once phylogeny is accounted for."
+legend: "We found that bacteria in sponges and corals carry genes that adapt them to the host."
 ---
 
 ## The problem

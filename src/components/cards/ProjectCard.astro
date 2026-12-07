@@ -32,7 +32,7 @@ const Tag = href ? 'a' : 'article';
 	{scheme && <Scheme id={scheme} letter={letter} decorative={!!href} />}
 	<h3 set:html={title} />
 	{scheme && legend ? (
-		<p class="legend">{letter && <b>Fig. 1{letter}. </b>}{legend}</p>
+		<p class="legend">{letter && <b>Fig. 1{letter}. </b>}<Fragment set:html={legend} /></p>
 	) : (
 		<p class="legend" set:html={description} />
 	)}

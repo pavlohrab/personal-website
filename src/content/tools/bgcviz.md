@@ -1,6 +1,6 @@
 ---
 title: "BGCViz"
-description: "Compares the BGC predictions of six tools, antiSMASH among them, and shows on a circular genome plot where they agree and where only one tool found a cluster."
+description: "A Shiny app that compares the BGC predictions of six tools, so you can see which clusters are found by which tool."
 role: author
 stack: ["R", "Shiny", "BioCircos", "antiSMASH"]
 signals: ["tests", "packaged", "docs", "released", "live demo"]

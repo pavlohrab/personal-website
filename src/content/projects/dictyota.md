@@ -2,7 +2,7 @@
 title: "Natural products of Dictyota"
 status: ongoing
 meta: "2026 - Present"
-description: "Transcriptomics and genome mining of the Dictyota genome for natural products."
+description: "Transcriptomics and genome mining of the <i class='taxon'>Dictyota</i> genome for natural products, focusing on terpenes during heat shock."
 tags: ["Genome mining", "Transcriptomics"]
 featured: false
 category: research

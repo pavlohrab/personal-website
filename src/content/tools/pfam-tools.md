@@ -1,6 +1,6 @@
 ---
 title: "pfam_tools"
-description: "Scans proteomes against Pfam-A and builds a quality-filtered presence/absence matrix of domains, with GO annotation."
+description: "A collection of scripts to scan proteomes against Pfam-A and build quality-filtered matrices, parallelized over many genomes or metagenomes."
 role: author
 stack: ["Python", "pyhmmer", "Pfam-A", "GO / GO-Slim"]
 signals: []

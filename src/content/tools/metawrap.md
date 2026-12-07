@@ -1,6 +1,6 @@
 ---
 title: "metaWRAP"
-description: "A widely used pipeline for metagenome binning and analysis. I contributed processing of nanopore reads."
+description: "I contributed processing of nanopore reads to the metaWRAP pipeline, which is widely used for metagenome binning and analysis."
 role: contributor
 stack: ["Python", "Bash", "Metagenomics"]
 signals: []

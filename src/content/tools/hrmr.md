@@ -1,6 +1,6 @@
 ---
 title: "hrmR"
-description: "A Shiny app for high resolution melting analysis from raw RFU data."
+description: "A Shiny app for high resolution melting analysis from raw RFU data, used in my lab for qPCR experiments."
 role: author
 stack: ["R", "Shiny", "MBmca", "mclust"]
 signals: ["DOI", "released", "live demo"]

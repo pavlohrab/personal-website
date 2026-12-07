@@ -1,6 +1,6 @@
 ---
 title: "ashelper"
-description: "Turns antiSMASH and BiG-SCAPE output into iTOL annotation files."
+description: "Makes it easier to visualize antiSMASH and BiG-SCAPE output in iTOL. Used in my <i class='taxon'>Acidobacteriota</i> work."
 role: author
 stack: ["Python", "antiSMASH", "BiG-SCAPE", "iTOL"]
 signals: ["tests", "packaged", "released"]
