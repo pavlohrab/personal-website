@@ -10,6 +10,7 @@
 	--rule: #cfd0c6;
 	--on-blue: #f1f1ec;
 	--orange-text: #b9481a; /* orange for small text: AA on paper */
+	--focus: #b9481a; /* focus ring: 3:1 or more on paper */
 	--blend: multiply;
 	--grid-1: rgba(31, 79, 163, 0.055);
 	--grid-2: rgba(31, 79, 163, 0.028);
@@ -138,6 +139,7 @@
 	--rule: #2c3541;
 	--on-blue: #12171f;
 	--orange-text: #ff7b3f;
+	--focus: #ff7b3f;
 	--blend: screen;
 	--grid-1: rgba(111, 157, 242, 0.07);
 	--grid-2: rgba(111, 157, 242, 0.035);
@@ -176,11 +178,11 @@ body {
 
 ::selection {
 	background: var(--orange);
-	color: var(--ink);
+	color: #1d2a35; /* slate in both themes: 4.7:1 and above on orange */
 }
 
 :focus-visible {
-	outline: 3px solid var(--orange);
+	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 }
 

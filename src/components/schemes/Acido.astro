@@ -1,10 +1,14 @@
 ---
 /** Two-ink scheme. Overlaps blend (multiply in light, screen in dark). */
-interface Props { letter?: string }
-const { letter } = Astro.props;
+interface Props {
+	letter?: string;
+	/** Inside a link the card text names it; hide the drawing from assistive tech. */
+	decorative?: boolean;
+}
+const { letter, decorative = false } = Astro.props;
 ---
 
-<svg class="scheme" viewBox="0 0 360 230" role="img" aria-label="19,720 genomes are filtered to a species-level set, which is mined for biosynthetic gene clusters">
+<svg class="scheme" viewBox="0 0 360 230" role={decorative ? undefined : "img"} aria-label={decorative ? undefined : "19,720 genomes are filtered to a species-level set, which is mined for biosynthetic gene clusters"} aria-hidden={decorative ? "true" : undefined}>
 	{letter && <text class="plabel" x="2" y="14">{letter}</text>}
 
         <g class="b" opacity=".9">

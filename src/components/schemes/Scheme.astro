@@ -4,12 +4,13 @@ import { schemes, type SchemeId } from './index';
 interface Props {
 	id: SchemeId;
 	letter?: string;
+	decorative?: boolean;
 }
-const { id, letter } = Astro.props;
+const { id, letter, decorative } = Astro.props;
 const Component = schemes[id];
 ---
 
-<Component letter={letter} />
+<Component letter={letter} decorative={decorative} />
 
 <style is:global>
 	.scheme {

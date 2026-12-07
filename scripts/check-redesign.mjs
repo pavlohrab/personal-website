@@ -20,6 +20,25 @@ function walk(dir, ext, out = []) {
 
 const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '');
 const page = (route) => read(join(DIST, route, 'index.html'));
+// Projects that carry a scheme, read from frontmatter: a scheme Pavlo holds
+// back is removed there, and the expectations follow.
+const projectDir = 'src/content/projects';
+const schemed = readdirSync(projectDir)
+	.filter((f) => f.endsWith('.md'))
+	.map((f) => ({ slug: f.replace(/\.md$/, ''), fm: readFileSync(join(projectDir, f), 'utf8').split('---')[1] || '' }))
+	.filter((p) => /^scheme:\s*\S+/m.test(p.fm));
+const featuredSchemed = schemed.filter((p) => /^featured:\s*true/m.test(p.fm) && /^category:\s*research/m.test(p.fm)).length;
+
+// WCAG contrast of two hex colors.
+const lum = (hex) => {
+	const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+	return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a, b) => {
+	const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+	return (x + 0.05) / (y + 0.05);
+};
+
 const html = walk(DIST, '.html').filter((p) => !p.includes('pagefind'));
 const css = walk(DIST, '.css').map((p) => readFileSync(p, 'utf8')).join('\n');
 // Astro inlines small stylesheets into <style> tags, so search those too.
@@ -50,18 +69,18 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 {
 	const pr = page('projects');
 	const n = (pr.match(/<svg class="scheme"/g) || []).length;
-	check(n === 6, `/projects/ should show 6 schemes, found ${n}`);
+	check(n === schemed.length, `/projects/ should show ${schemed.length} schemes, found ${n}`);
 	check(/class="status pub[^"]*"[^>]*>.*Published in Microbial Genomics, 2026/s.test(pr), 'published status mark for Acidobacteriota missing');
 	check(/class="status prep/.test(pr) && /class="status on/.test(pr), 'preparation/ongoing status marks missing on /projects/');
-	check((pr.match(/role="img"/g) || []).length >= 6, 'schemes need role="img"');
+	
 }
 
 // --- Task 4: homepage ---------------------------------------------------
 {
 	const home = page('');
 	check(/<h1[^>]*class="name"[^>]*>[\s\S]*Pavlo[\s\S]*Hrab[\s\S]*<\/h1>/.test(home), 'homepage h1 name missing');
-	for (const l of ['a', 'b', 'c']) check(home.includes(`Fig. 1${l}.`), `homepage legend Fig. 1${l}. missing`);
-	check((home.match(/<svg class="scheme"/g) || []).length === 3, 'homepage should have exactly three schemes');
+	for (const l of ['a', 'b', 'c'].slice(0, Math.min(3, featuredSchemed))) check(home.includes(`Fig. 1${l}.`), `homepage legend Fig. 1${l}. missing`);
+	check((home.match(/<svg class="scheme"/g) || []).length === Math.min(3, featuredSchemed), 'homepage scheme count does not match featured research schemes');
 	check(home.includes('portrait.webp') && existsSync(join(DIST, 'portrait.webp')), 'portrait.webp missing');
 	for (const h of ['Tools', 'Side projects', 'Publications', 'News']) check(new RegExp(`<h2[^>]*>${h}</h2>`).test(home), `homepage section ${h} missing`);
 	check(!home.includes('pavlo-hero.jpg'), 'old hero photo still used');
@@ -71,7 +90,7 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 {
 	const pr = page('projects');
 	check(/<h2[^>]*>Research<\/h2>/.test(pr) && /<h2[^>]*>Side projects<\/h2>/.test(pr), '/projects/ needs Research and Side projects sections');
-	for (const slug of ['bacteria_cultivation', 'acido_biosynhtetic_potential', 'marine-acido-host', 'dedenne', 'airpcr', 'vuurtoren']) {
+	for (const { slug } of schemed) {
 		const d = page(`projects/${slug}`);
 		check(/<figure[^>]*>[\s\S]*role="img"[\s\S]*Figure 1\.[\s\S]*<\/figure>/.test(d), `/projects/${slug}/ missing Figure 1 with scheme`);
 	}
@@ -111,6 +130,24 @@ check(!/(^|[},\s])li a\s*[,{]/.test(css), 'global "li a" prose rule leaks into n
 	check(/\.year-marker\[[^\]]*\]\s*\{[^}]*position:\s*sticky|\.year-marker\s*\{[^}]*position:\s*sticky/.test(allCss), 'Talks year does not stick on scroll');
 	check(/\.cv-section[^{]*\.section-title::?before[^{]*\{\s*display:\s*none/.test(allCss), 'CV section headings still carry rulers');
 	check(/\.lede\[[^\]]*\]\s*\{[^}]*color:\s*var\(--ink\)/.test(allCss), 'homepage lede not in ink');
+}
+
+// --- Code review fixes ---------------------------------------------------
+{
+	const tok = (theme, name) => {
+		const block = theme === 'dark' ? (allCss.match(/\.theme-dark[^{]*\{([^}]*)\}/) || [])[1] || '' : (allCss.match(/:root[^{]*\{([^}]*--paper:[^}]*)\}/) || [])[1] || '';
+		return (block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i')) || [])[1];
+	};
+	for (const t of ['light', 'dark']) {
+		const focus = tok(t, 'focus') ?? tok('light', 'focus');
+		check(focus && contrast(focus, tok(t, 'paper')) >= 3, `${t}: focus ring ${focus} under 3:1 on paper`);
+	}
+	check(/:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/.test(allCss), 'focus ring does not use --focus');
+	const sel = (allCss.match(/::selection\s*\{([^}]*)\}/) || [])[1] || '';
+	const selText = (sel.match(/color:\s*(#[0-9a-f]{6})/i) || [])[1];
+	for (const t of ['light', 'dark']) check(selText && contrast(selText, tok(t, 'orange')) >= 4.5, `${t}: selected text under 4.5:1 on orange`);
+	const home = page('');
+	check(!/<a[^>]*class="proj[^"]*"[^>]*>\s*<svg class="scheme"[^>]*role="img"/.test(home), 'card links carry the scheme as role="img", so their accessible name is a paragraph');
 }
 
 // --- Craft floor: no one-sided accent bars -----------------------------

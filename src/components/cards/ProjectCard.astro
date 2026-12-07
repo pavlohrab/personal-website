@@ -29,7 +29,7 @@ const Tag = href ? 'a' : 'article';
 ---
 
 <Tag href={href} class:list={['proj', { 'no-scheme': !scheme }]}>
-	{scheme && <Scheme id={scheme} letter={letter} />}
+	{scheme && <Scheme id={scheme} letter={letter} decorative={!!href} />}
 	<h3>{title}</h3>
 	{scheme && legend ? (
 		<p class="legend">{letter && <b>Fig. 1{letter}. </b>}{legend}</p>
