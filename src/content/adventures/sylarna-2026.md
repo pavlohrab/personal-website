@@ -1,7 +1,7 @@
 ---
 title: "Sylarna"
 location: "Sweden and Norway"
-description: "Half of the Jämtland Triangle, then over the border to Nedalshytta."
+description: "Half of the Jämtland Triangle, then Nedalshytta in Norway."
 category: hiking
 date: "August 1–9, 2026"
 publishedDate: 2026-08-01
@@ -15,4 +15,4 @@ images:
   - { src: "sylarna-2026/nedalshytta-morning.webp", alt: "Nedalshytta in the early morning" }
 ---
 
-I planned to walk half of the Jämtland Triangle. On the second day I lost my rain cover, and the forecast said it would rain the whole week. So I went through Sylarna to the Norwegian side and stayed at Nedalshytta for a couple of days. I tried to climb Storsylen from there, but it was far too steep. I finished the journey in Trondheim.
+I went half of the Jämtland Triangle, then through Sylarna to the Norwegian side, and stayed a couple of days at Nedalshytta. I tried the ascent to Storsylen, but it was way too steep.

@@ -1,7 +1,7 @@
 ---
 title: "Laugavegur and Fimmvörðuháls"
 location: "Iceland"
-description: "From Landmannalaugar to Þórsmörk, then over the pass to Skógar, with my tent."
+description: "Laugavegur, then Fimmvörðuháls down to Skógar."
 category: hiking
 cover: "iceland-2025/rhyolite.webp"
 date: "August 9–19, 2025"
@@ -20,6 +20,6 @@ images:
   - { src: "iceland-2025/hills.webp", alt: "Steaming hills" }
 ---
 
-I walked the Laugavegur trail from Landmannalaugar to Þórsmörk, and then Fimmvörðuháls over the pass to Skógar, with my tent the whole way. Iceland is the most dramatic of the countries I have hiked in. Every corner has a completely wild and different landscape. The first night I slept in my tent in a storm.
+Iceland is the most dramatic of the countries. Every corner has a completely wild and different landscape. The first night I slept in a tent in stormy weather. It was quite tough, terrain wise, but very beautiful.
 
-The terrain was quite tough, but very beautiful. The last stretch was one of the most memorable. I slept in my tent above the clouds, walked over the glacier and through the black lava field, and went down past hundreds of waterfalls.
+The last stretch, above the clouds, was one of the most memorable, with a walk on the glacier and through the black lava field, and down to hundreds of waterfalls.

@@ -1,7 +1,7 @@
 ---
 title: "Kungsleden from Abisko"
 location: "Swedish Lapland"
-description: "From Abisko to Nikkaluokta, ten days with my tent."
+description: "Abisko to Nikkaluokta."
 category: hiking
 cover: "kungsleden-2024/second-hut.webp"
 date: "July 16–26, 2024"
@@ -14,6 +14,4 @@ images:
   - { src: "kungsleden-2024/lake-hut.webp", alt: "A hut by the lake" }
 ---
 
-I walked from Abisko to Nikkaluokta and slept in my tent the whole way. The first leg was the hardest, especially the walk to Alesjaure, the longest of the hike.
-
-I skipped Singi, a hut with a fantastic view on a glacier lake. I would recommend staying there. The next one, Kebnekaise fjällstation, had one of the best saunas, and I slept in my tent next to it. From there some people went on to climb Kebnekaise, and I went down to Nikkaluokta, and on to Stockholm.
+The first leg was the most difficult, especially the walk to Alesjaure, the longest in the hike. I skipped Singi, a hut with a fantastic view on a glacier lake, which I would recommend staying in. At Kebnekaise fjällstation I stayed overnight in my tent, next to one of the best saunas.

@@ -1,7 +1,7 @@
 ---
 title: "Madeira"
 location: "Portugal"
-description: "Day hikes in stormy weather, without the tent."
+description: "Day hikes in stormy weather."
 category: hiking
 cover: "madeira-2026/north-coast.webp"
 date: "February 28 – March 6, 2026"
@@ -15,4 +15,4 @@ images:
   - { src: "madeira-2026/black-beach.webp", alt: "The black beach at Porto Moniz" }
 ---
 
-I went to Madeira in stormy weather. Most paths were closed because of a code orange warning and snow up top, so the hikes were some levadas, PR 8, Funchal and a route from Porto Moniz that is not really mapped. That one was very difficult, 1000 m up and down. This time I went without the tent and did single-day hikes from my bases.
+I went there in stormy weather. Most paths were closed because of a code orange and snow up top, so the hikes were just some levadas, PR 8 and a route from Porto Moniz that is not really mapped. It was very difficult, 1000 m up and down.
