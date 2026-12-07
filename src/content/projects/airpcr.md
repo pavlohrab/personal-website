@@ -1,0 +1,24 @@
+---
+title: "AirPCR"
+status: ongoing
+meta: "Co-founder and CTO · 2026 - Present"
+description: "A PCR machine that runs on hot air. It started with my idea to run PCR in a kitchen air fryer, and we are now building a dedicated machine."
+tags: ["Hardware", "PCR", "Simulation"]
+links:
+  - label: "airpcr.bio"
+    href: "https://airpcr.bio"
+featured: false
+category: side
+order: 1
+---
+
+AirPCR is a side project I run with Barış Erhan Özdinç, a PhD candidate in microbiology at Wageningen University & Research. I came up with the idea of running PCR in a kitchen air fryer. Our first prototype was an air fryer controlled through Home Assistant, and it amplified the expected 357 bp DNA fragment.
+
+We then designed a dedicated machine in a physics model. It runs 16 tubes on hot air, and its parts cost about $250. At AirPCR I lead the simulation, the open-source software and the AI integration. More on [airpcr.bio](https://airpcr.bio).
+
+## Writing
+
+We wrote about the first steps in *The Microbiologist*:
+
+- [A journey to run a polymerase chain reaction in the kitchen](https://www.the-microbiologist.com/features/a-journey-to-run-a-polymerase-chain-reaction-in-the-kitchen/7580.article) (March 2026)
+- [Measuring and controlling an air fryer's internal temperature for polymerase chain reaction](https://www.the-microbiologist.com/measuring-and-controlling-an-air-fryers-internal-temperature-for-polymerase-chain-reaction/9030.article) (June 2026)

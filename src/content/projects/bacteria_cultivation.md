@@ -1,12 +1,12 @@
 ---
 title: "Targeted bacteria isolation from the deep-sea sponge Geodia barretti"
-status: ongoing
-meta: "2022 - Present"
+status: preparation
+meta: "2022 - 2025"
 description: "Planned and led a year-long isolation study of sponge-associated bacteria. Used metagenomics and metatranscriptomics to predict what the uncultured lineages needed, designed the media from those predictions, and ran the cultivation myself."
 tags: ["Cultivation", "Metagenomics", "Metatranscriptomics", "Functional annotation"]
 featured: true
 category: research
-order: 2
+order: 1
 ---
 
 ## The problem
@@ -22,3 +22,7 @@ Then I ran the isolation experiments myself: a year-long, uninterrupted cultivat
 This is the project that most clearly needs both halves of my background. The prediction is worthless without someone willing to spend months at the bench, and the bench work is blind without the prediction.
 
 <!-- TODO: add the remaining numbers — how many isolates, which lineages, which predicted media worked. -->
+
+## Status
+
+Publication in preparation.

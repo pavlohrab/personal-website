@@ -1,7 +1,7 @@
 ---
 title: "Host adaptations of marine Acidobacteriota"
-status: ongoing
-meta: "2024 - Present"
+status: preparation
+meta: "2024 - 2025"
 description: "Analysed 488 marine Acidobacteriota genomes across 16 families to separate genuine host adaptation from shared ancestry, using Pfam-based feature matrices, phylogenomics and machine learning."
 tags: ["Machine learning", "Phylogenomics", "Comparative genomics"]
 links:
@@ -9,7 +9,7 @@ links:
     href: "https://github.com/pavlohrab/pfam_tools"
 featured: true
 category: research
-order: 3
+order: 2
 ---
 
 ## The problem
@@ -24,4 +24,4 @@ From there the question becomes a statistical one: which domains are enriched in
 
 ## Status
 
-Analysis ongoing; the annotation tooling is released.
+Publication in preparation. The annotation tooling is released.

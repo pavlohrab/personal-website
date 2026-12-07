@@ -1,17 +1,19 @@
 ---
 title: "Global biosynthetic potential of Acidobacteriota"
-status: ongoing
-meta: "2023 - Present"
+status: complete
+meta: "2023 - 2026"
 description: "Built a Nextflow pipeline to clean and dereplicate 19,720 Acidobacteriota MAGs from public data, and mined the result for biosynthetic gene clusters across every biome the phylum occupies."
 tags: ["BGC mining", "Metagenomics", "Nextflow"]
 links:
+  - label: "Paper (Microbial Genomics)"
+    href: "https://doi.org/10.1099/mgen.0.001877"
   - label: "MAG Cleaning Pipeline"
     href: "https://github.com/pavlohrab/Mag_cleaning_pipeline"
   - label: "bigscape-pfam-explorer"
     href: "https://github.com/pavlohrab/bigscape_pfam_explorer"
 featured: true
 category: research
-order: 1
+order: 3
 ---
 
 ## The problem
@@ -24,6 +26,10 @@ I collected 19,720 Acidobacteriota MAGs from public databases together with thei
 
 On the cleaned, species-level set I run antiSMASH and BiG-SCAPE. BiG-SCAPE writes its results to a SQLite database that resists inspection, so I also wrote [bigscape-pfam-explorer](https://github.com/pavlohrab/bigscape_pfam_explorer) to interrogate Pfam domain co-occurrence across BGC families directly.
 
+## What we found
+
+A few lineages had remarkable biosynthetic potential. The families Acanthopleuribacteraceae, UBA5704 and UBA2199 stood out even when compared with known antibiotic producers. The phylum as a whole has a lot to offer, and its predicted biosynthetic potential was comparable to that of Pseudomonadota, even though relatively few Acidobacteriota have been grown in the lab. The environment matters too. Soil Acidobacteriota carried more biosynthetic gene clusters on average, while those living with marine hosts were especially rich in clusters predicted to make halogenated compounds.
+
 ## Status
 
-BGC annotation across the dereplicated set is in progress. Both tools are finished and released.
+Published in *Microbial Genomics* in 2026: [Global biosynthetic potential of the phylum Acidobacteriota](https://doi.org/10.1099/mgen.0.001877). Both tools are released.

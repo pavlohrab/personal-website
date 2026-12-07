@@ -6,7 +6,7 @@ export const collections = {
 		loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
 		schema: z.object({
 			title: z.string(),
-			status: z.enum(['ongoing', 'complete', 'released']),
+			status: z.enum(['ongoing', 'complete', 'released', 'preparation']),
 			meta: z.string(),
 			description: z.string(),
 			tags: z.array(z.string()),
@@ -18,7 +18,7 @@ export const collections = {
 			).optional(),
 			featured: z.boolean().default(false),
 			compact: z.boolean().default(false),
-			category: z.enum(['research', 'software', 'archive']).default('research'),
+			category: z.enum(['research', 'software', 'archive', 'side']).default('research'),
 			order: z.number().default(999),
 			publishedDate: z.coerce.date().optional(),
 		}),
@@ -109,7 +109,7 @@ export const collections = {
 		loader: glob({ base: './src/content/outreach', pattern: '**/*.md' }),
 		schema: z.object({
 			title: z.string(),
-			type: z.enum(['invited', 'conference', 'workshop', 'poster', 'hackathon', 'course', 'volunteering', 'PhD trip']),
+			type: z.enum(['invited', 'conference', 'workshop', 'poster', 'hackathon', 'course', 'volunteering', 'PhD trip', 'writing']),
 			venue: z.string(),
 			location: z.string(), // e.g., "City, Country"
 			date: z.string(), // Human-readable date (e.g., "October 2024")

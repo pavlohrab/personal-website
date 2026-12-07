@@ -9,9 +9,12 @@ import Grid from '../components/Grid.astro';
 // Get all projects and sort by order
 const allProjects = await getCollection('projects');
 
-// Filter projects by category
-const featuredProjects = allProjects
-	.filter(p => p.data.featured && p.data.category === 'research')
+// Every research project is listed here; `featured` only decides the homepage.
+const researchProjects = allProjects
+	.filter(p => p.data.category === 'research')
+	.sort((a, b) => a.data.order - b.data.order);
+const sideProjects = allProjects
+	.filter(p => p.data.category === 'side')
 	.sort((a, b) => a.data.order - b.data.order);
 ---
 
@@ -30,11 +33,28 @@ const featuredProjects = allProjects
 			</header>
 
 			<main class="projects-content stack gap-15 lg:gap-20">
-				<!-- Featured Projects -->
 				<Section>
-					<SectionHeader title="Current Work" />
+					<SectionHeader title="Research" />
 					<Grid variant="projects">
-						{featuredProjects.map(project => (
+						{researchProjects.map(project => (
+							<ProjectCard
+								title={project.data.title}
+								status={project.data.status}
+								meta={project.data.meta}
+								description={project.data.description}
+								tags={project.data.tags}
+								links={project.data.links}
+								href={`/projects/${project.id}/`}
+								featured={project.data.featured}
+							/>
+						))}
+					</Grid>
+				</Section>
+
+				<Section>
+					<SectionHeader title="Side projects" />
+					<Grid variant="projects">
+						{sideProjects.map(project => (
 							<ProjectCard
 								title={project.data.title}
 								status={project.data.status}

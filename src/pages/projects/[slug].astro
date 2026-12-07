@@ -16,7 +16,8 @@ const { Content } = await render(entry);
 
 // Status label mapping
 const statusLabel = entry.data.status === 'ongoing' ? 'Ongoing' :
-                    entry.data.status === 'released' ? 'Released' : 'Complete';
+                    entry.data.status === 'released' ? 'Released' :
+                    entry.data.status === 'preparation' ? 'Publication in preparation' : 'Complete';
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -92,7 +93,8 @@ const statusLabel = entry.data.status === 'ongoing' ? 'Ongoing' :
 		font-weight: 600;
 	}
 
-	.project-status.ongoing {
+	.project-status.ongoing,
+	.project-status.preparation {
 		background: var(--accent-regular);
 		color: var(--accent-text-over);
 	}
