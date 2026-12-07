@@ -53,6 +53,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 							<li class="select-option" data-value="course" role="option">Courses</li>
 							<li class="select-option" data-value="volunteering" role="option">Volunteering</li>
 							<li class="select-option" data-value="PhD trip" role="option">PhD Trips</li>
+							<li class="select-option" data-value="writing" role="option">Science Writing</li>
 						</ul>
 					</div>
 				</div>
@@ -77,7 +78,8 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 												 event.data.type === 'hackathon' ? 'Hackathon' :
 												 event.data.type === 'course' ? 'Course' :
 												 event.data.type === 'volunteering' ? 'Volunteering' :
-												 event.data.type === 'PhD trip' ? 'PhD Trip' : event.data.type}
+												 event.data.type === 'PhD trip' ? 'PhD Trip' :
+												 event.data.type === 'writing' ? 'Science Writing' : event.data.type}
 											</span>
 										</div>
 										{event.data.authors && (
@@ -478,6 +480,11 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 
 	.event-type.volunteering {
 		background: #10b981;
+		color: var(--gray-999);
+	}
+
+	.event-type.writing {
+		background: #c2410c;
 		color: var(--gray-999);
 	}
 
