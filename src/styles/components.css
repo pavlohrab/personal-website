@@ -102,49 +102,69 @@
 
 .btn {
 	display: inline-block;
-	padding: 0.75rem 2rem;
-	border: 1px solid var(--accent-regular);
-	border-radius: var(--radius-control);
-	font-size: var(--text-base);
-	font-weight: 600;
+	padding: 13px 20px;
+	border: 2px solid var(--blue);
+	border-radius: 0;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.01em;
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-}
-
-.btn:hover {
-	transform: translateY(var(--lift));
-	box-shadow: var(--shadow-md);
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
 }
 
 .btn-primary {
-	background: var(--accent-regular);
-	color: var(--accent-text-over);
+	background-color: var(--blue);
+	color: var(--on-blue);
 }
 
 .btn-primary:hover {
-	background: var(--accent-dark);
+	background-color: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
 }
 
 .btn-outline {
-	background: transparent;
-	color: var(--accent-regular);
+	background-color: transparent;
+	color: var(--blue);
 }
 
 .btn-outline:hover {
-	background: var(--accent-regular);
-	color: var(--accent-text-over);
+	background-color: var(--blue);
+	color: var(--on-blue);
 }
 
-/* Compact variant, for buttons sitting inside a card */
+/* Compact variant, for buttons inside a card or the nav */
 .btn-sm {
-	padding: 0.5rem 1rem;
-	font-size: var(--text-sm);
-	font-weight: 500;
+	padding: 9px 14px;
+	font-size: 0.9375rem;
+}
+
+/* Square icon button: search, theme, menu */
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 2px solid var(--blue);
+	background: none;
+	color: var(--blue);
+	cursor: pointer;
+	font-size: 20px;
+}
+
+.icon-btn[hidden] {
+	display: none;
+}
+
+.icon-btn:hover {
+	background-color: var(--paper-2);
 }
 
 /* ===================================================================

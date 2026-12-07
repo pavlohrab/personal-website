@@ -34,6 +34,18 @@ check(/\.theme-dark[^{]*\{[^}]*--blue:\s*#6f9df2/i.test(allCss), '.theme-dark --
 check(existsSync(join(DIST, 'pagefind')), 'pagefind index missing');
 check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 
+// --- Task 2: nav and footer --------------------------------------------
+{
+	const home = page('');
+	const nav = home.slice(home.indexOf('<nav'), home.indexOf('</nav>'));
+	for (const r of ['/projects/', '/tools/', '/publications/', '/outreach/', '/news/', '/beyond/', '/contact/', '/cv/'])
+		check(nav.includes(`href="${r}"`), `nav link to ${r} missing`);
+	check(/data-search-open/.test(nav), 'nav search button (data-search-open) missing');
+	check(/\.icon-btn\[hidden\]\s*\{\s*display:\s*none/.test(allCss), 'hidden icon buttons still display (menu button visible on desktop)');
+	check(home.includes('Set in Atkinson Hyperlegible'), 'footer colophon missing');
+	check(!/>\s*Home\s*</.test(nav), 'nav still has a Home link');
+}
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);
