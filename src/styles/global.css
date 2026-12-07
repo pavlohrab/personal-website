@@ -1,51 +1,56 @@
 /* Global variables */
 :root {
-	/* Colors */
-	/* Minimal coder palette - light mode */
-	--gray-0: #2a2a2a;
-	--gray-50: #3a3a3a;
-	--gray-100: #4a4a4a;
-	--gray-200: #5a5a5a;
-	--gray-300: #707070;
-	--gray-400: #909090;
-	--gray-500: #a0a0a0;
-	--gray-600: #b8b8b8;
-	--gray-700: #d0d0d0;
-	--gray-800: #e5e5e0;
-	--gray-900: #f0f0e8;
-	--gray-999-basis: 48, 20%, 97%;
+	/* Two-ink world (DESIGN.md). Two spot inks on graph paper. */
+	--paper: #f1f1ec;
+	--paper-2: #e8e8e1;
+	--blue: #1f4fa3;
+	--orange: #f06a2c;
+	--ink: #1d2a35;
+	--mute: #56616b;
+	--rule: #cfd0c6;
+	--on-blue: #f1f1ec;
+	--blend: multiply;
+	--grid-1: rgba(31, 79, 163, 0.055);
+	--grid-2: rgba(31, 79, 163, 0.028);
+
+	/* Legacy names, kept as aliases so every page converts at once.
+	   Light-theme meaning: --gray-0 is darkest text, --gray-999 the ground. */
+	--gray-0: var(--ink);
+	--gray-50: var(--ink);
+	--gray-100: var(--ink);
+	--gray-200: var(--ink);
+	--gray-300: var(--mute);
+	--gray-400: var(--mute);
+	--gray-500: var(--mute);
+	--gray-600: var(--rule);
+	--gray-700: var(--rule);
+	--gray-800: var(--rule);
+	--gray-900: var(--paper-2);
+	--gray-999-basis: 60, 14%, 94%;
 	--gray-999_40: hsla(var(--gray-999-basis), 0.4);
-	--gray-999: #f8f8f0;
+	--gray-999: var(--paper);
 
-	/* Minimal accent - no bright colors, just darker gray */
-	--accent-light: #6a6a6a;
-	--accent-regular: #4a4a4a;
-	--accent-dark: #2a2a2a;
-	--accent-overlay: hsla(0, 0%, 29%, 0.1);
-	--accent-subtle-overlay: hsla(0, 0%, 29%, 0.05);
-	--accent-text-over: var(--gray-999);
+	--accent-light: var(--blue);
+	--accent-regular: var(--blue);
+	--accent-dark: var(--blue);
+	--accent-overlay: color-mix(in srgb, var(--blue) 10%, transparent);
+	--accent-subtle-overlay: color-mix(in srgb, var(--blue) 5%, transparent);
+	--accent-text-over: var(--on-blue);
 
-	--link-color: var(--accent-regular);
+	--link-color: var(--blue);
 
-	/* No gradients - flat design */
-	--gradient-stop-1: var(--gray-800);
-	--gradient-stop-2: var(--gray-800);
-	--gradient-stop-3: var(--gray-800);
-	--gradient-subtle: var(--gray-900);
-	--gradient-accent: var(--accent-regular);
-	--gradient-accent-orange: var(--accent-regular);
-	--gradient-stroke: var(--gray-800);
+	--gradient-stop-1: var(--rule);
+	--gradient-stop-2: var(--rule);
+	--gradient-stop-3: var(--rule);
+	--gradient-subtle: var(--paper-2);
+	--gradient-accent: var(--blue);
+	--gradient-accent-orange: var(--orange);
+	--gradient-stroke: var(--rule);
 
-	/* Shadows */
-	--shadow-sm:
-		0px 6px 3px rgba(9, 11, 17, 0.01), 0px 4px 2px rgba(9, 11, 17, 0.01),
-		0px 2px 2px rgba(9, 11, 17, 0.02), 0px 0px 1px rgba(9, 11, 17, 0.03);
-	--shadow-md:
-		0px 28px 11px rgba(9, 11, 17, 0.01), 0px 16px 10px rgba(9, 11, 17, 0.03),
-		0px 7px 7px rgba(9, 11, 17, 0.05), 0px 2px 4px rgba(9, 11, 17, 0.06);
-	--shadow-lg:
-		0px 62px 25px rgba(9, 11, 17, 0.01), 0px 35px 21px rgba(9, 11, 17, 0.05),
-		0px 16px 16px rgba(9, 11, 17, 0.1), 0px 4px 9px rgba(9, 11, 17, 0.12);
+	/* Flat world: no shadows. */
+	--shadow-sm: none;
+	--shadow-md: none;
+	--shadow-lg: none;
 
 	/* Text Sizes */
 	--text-sm: 0.875rem;
@@ -62,8 +67,9 @@
 	--font-system:
 		system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
 		"Open Sans", "Helvetica Neue", sans-serif;
-	--font-body: "Public Sans", var(--font-system);
-	--font-brand: "Fira Code", monospace;
+	--font-body: "Atkinson Hyperlegible", var(--font-system);
+	--font-brand: var(--font-body);
+	--font-mono: ui-monospace, Menlo, Consolas, monospace;
 
 	/* ---------------------------------------------------------------
 	   Design system
@@ -77,9 +83,9 @@
 	   --------------------------------------------------------------- */
 
 	/* Shape */
-	--radius-surface: 0.5rem; /* cards, panels, images */
+	--radius-surface: 0; /* cards, panels, images */
 	--radius-control: 0; /* buttons — deliberately square */
-	--radius-tag: 0.25rem; /* tags */
+	--radius-tag: 0; /* tags */
 	--radius-pill: 999rem; /* nav pill, status/signal chips */
 
 	/* Accent bar */
@@ -107,45 +113,19 @@
 }
 
 :root.theme-dark {
-	/* Minimal coder palette - dark mode */
-	--gray-0: #e8e8e8;
-	--gray-50: #d0d0d0;
-	--gray-100: #b8b8b8;
-	--gray-200: #a0a0a0;
-	--gray-300: #909090;
-	--gray-400: #707070;
-	--gray-500: #5a5a5a;
-	--gray-600: #4a4a4a;
-	--gray-700: #3a3a3a;
-	--gray-800: #2a2a2a;
-	--gray-900: #1e1e1e;
-	--gray-999-basis: 0, 0%, 10%;
-	--gray-999: #181818;
-
-	/* Minimal accent - dark mode */
-	--accent-light: #b8b8b8;
-	--accent-regular: #a0a0a0;
-	--accent-dark: #707070;
-	--accent-overlay: hsla(0, 0%, 63%, 0.15);
-	--accent-subtle-overlay: hsla(0, 0%, 63%, 0.08);
-	--accent-text-over: var(--gray-999);
-
-	--link-color: var(--accent-light);
-
-	--gradient-stop-1: var(--gray-800);
-	--gradient-subtle: var(--gray-900);
-	--gradient-accent-orange: var(--accent-regular);
-	--gradient-stroke: var(--gray-800);
-
-	--shadow-sm:
-		0px 6px 3px rgba(255, 255, 255, 0.01), 0px 4px 2px rgba(255, 255, 255, 0.01),
-		0px 2px 2px rgba(255, 255, 255, 0.02), 0px 0px 1px rgba(255, 255, 255, 0.03);
-	--shadow-md:
-		0px 28px 11px rgba(255, 255, 255, 0.01), 0px 16px 10px rgba(255, 255, 255, 0.03),
-		0px 7px 7px rgba(255, 255, 255, 0.05), 0px 2px 4px rgba(255, 255, 255, 0.06);
-	--shadow-lg:
-		0px 62px 25px rgba(255, 255, 255, 0.01), 0px 35px 21px rgba(255, 255, 255, 0.05),
-		0px 16px 16px rgba(255, 255, 255, 0.1), 0px 4px 9px rgba(255, 255, 255, 0.12);
+	--paper: #12171f;
+	--paper-2: #1a212b;
+	--blue: #6f9df2;
+	--orange: #ff7b3f;
+	--ink: #e7e6df;
+	--mute: #a2acb6;
+	--rule: #2c3541;
+	--on-blue: #12171f;
+	--blend: screen;
+	--grid-1: rgba(111, 157, 242, 0.07);
+	--grid-2: rgba(111, 157, 242, 0.035);
+	--gray-999-basis: 217, 27%, 10%;
+	color-scheme: dark;
 }
 
 html,
@@ -160,11 +140,42 @@ html {
 }
 
 body {
-	background-color: var(--gray-999);
-	color: var(--gray-200);
+	background-color: var(--paper);
+	/* Graph paper (40px and 8px) plus a faint grain. */
+	background-image:
+		linear-gradient(var(--grid-1) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-1) 1px, transparent 1px),
+		linear-gradient(var(--grid-2) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px, 160px 160px;
+	background-attachment: fixed;
+	color: var(--ink);
 	font-family: var(--font-body);
+	font-size: 1.125rem;
 	-webkit-font-smoothing: antialiased;
-	line-height: 1.5;
+	line-height: 1.6;
+}
+
+::selection {
+	background: var(--orange);
+	color: var(--ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--orange);
+	outline-offset: 3px;
+}
+
+html {
+	scrollbar-color: var(--blue) var(--paper-2);
+}
+
+code,
+kbd,
+pre,
+samp {
+	font-family: var(--font-mono);
 }
 
 /* Page transition fade */
@@ -216,7 +227,7 @@ img {
 a {
 	color: var(--link-color);
 	text-decoration: none;
-	background-image: linear-gradient(currentColor, currentColor);
+	background-image: linear-gradient(var(--orange), var(--orange));
 	background-repeat: no-repeat;
 	background-position: 0 100%;
 	background-size: 0% 2px;
@@ -229,6 +240,21 @@ a {
 a:hover,
 a:focus-visible {
 	background-size: 100% 2px;
+}
+
+/* Inline links inside prose: blue bold, orange underline always on. */
+p a,
+li a,
+dd a,
+td a,
+figcaption a,
+blockquote a {
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-color: var(--orange);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+	background-image: none;
 }
 
 /* No sweep on buttons (a filled block is already the affordance), on icon
@@ -258,9 +284,10 @@ h3,
 h4,
 h5 {
 	line-height: 1.1;
-	font-family: var(--font-brand);
-	font-weight: 600;
-	color: var(--gray-100);
+	font-family: var(--font-body);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ink);
 	/* Long taxonomic names (Acidobacteriota, metatranscriptomics) are single
 	   unbreakable words. Without this, a heading's min-content width can exceed
 	   the phone column and force the whole page to overflow sideways.
@@ -269,6 +296,11 @@ h5 {
 	   `anywhere` also shrinks the element's min-content size — which is what
 	   actually stops the box from forcing the overflow in the first place. */
 	overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+	color: var(--blue);
 }
 
 h1 {
@@ -292,6 +324,58 @@ h5 {
 }
 
 /* Utilities */
+
+/* Ruler: the section divider. A 2px blue rule with ticks every 8px and longer
+   ticks every 40px. Use as a class on an element, or on ::before via .ruled. */
+.ruler,
+.ruled::before {
+	display: block;
+	height: 14px;
+	background:
+		linear-gradient(var(--blue), var(--blue)) top / 100% 2px no-repeat,
+		repeating-linear-gradient(90deg, var(--blue) 0 2px, transparent 2px 40px) top / 100% 14px no-repeat,
+		repeating-linear-gradient(90deg, var(--blue) 0 1px, transparent 1px 8px) top / 100% 7px no-repeat;
+}
+.ruled {
+	position: relative;
+}
+.ruled::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+}
+
+/* Registration marks, fixed in the four viewport corners. */
+.reg {
+	position: fixed;
+	width: 22px;
+	height: 22px;
+	pointer-events: none;
+	z-index: 5;
+	opacity: 0.55;
+}
+.reg::before,
+.reg::after {
+	content: "";
+	position: absolute;
+	background: var(--blue);
+}
+.reg::before { left: 10px; top: 0; width: 2px; height: 22px; }
+.reg::after { top: 10px; left: 0; height: 2px; width: 22px; }
+.reg i {
+	position: absolute;
+	inset: 4px;
+	border: 2px solid var(--orange);
+	border-radius: 50%;
+	mix-blend-mode: var(--blend);
+}
+.reg.tl { top: 14px; left: 14px; }
+.reg.tr { top: 14px; right: 14px; }
+.reg.bl { bottom: 14px; left: 14px; }
+.reg.br { bottom: 14px; right: 14px; }
+@media (max-width: 40em) {
+	.reg { display: none; }
+}
 
 .sr-only {
 	position: absolute;

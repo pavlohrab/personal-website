@@ -6,7 +6,6 @@ import Footer from '../components/Footer.astro';
 // Component Imports
 import MainHead from '../components/MainHead.astro';
 import Nav from '../components/Nav.astro';
-import Background from '../components/Background.astro';
 import BackToTop from '../components/BackToTop.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 // Import shared component styles
@@ -25,8 +24,8 @@ const { title, description} = Astro.props;
 		<MainHead title={title} description={description} />
 	</head>
 	<body>
+		<span class="reg tl" aria-hidden="true"><i></i></span><span class="reg tr" aria-hidden="true"><i></i></span><span class="reg bl" aria-hidden="true"><i></i></span><span class="reg br" aria-hidden="true"><i></i></span>
 		<div class="stack backgrounds">
-			<Background />
 			<Nav />
 			<slot />
 			<Footer />
@@ -64,12 +63,9 @@ const { title, description} = Astro.props;
 			.backgrounds {
 				min-height: 100%;
 				isolation: isolate;
-				background: var(--gray-999);
 				position: relative;
-				/* Allow canvas to position within this container */
 			}
 
-			/* Content will naturally appear above canvas (z-index: -1) */
 		</style>
 	</body>
 </html>
