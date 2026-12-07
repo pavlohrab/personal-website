@@ -10,6 +10,8 @@ links:
 featured: true
 category: research
 order: 2
+scheme: host
+legend: "Domains enriched in host-associated lineages (orange) once phylogeny is accounted for."
 ---
 
 ## The problem

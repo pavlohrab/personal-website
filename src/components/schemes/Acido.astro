@@ -1,0 +1,26 @@
+---
+/** Two-ink scheme. Overlaps blend (multiply in light, screen in dark). */
+interface Props { letter?: string }
+const { letter } = Astro.props;
+---
+
+<svg class="scheme" viewBox="0 0 360 230" role="img" aria-label="19,720 genomes are filtered to a species-level set, which is mined for biosynthetic gene clusters">
+	{letter && <text class="plabel" x="2" y="14">{letter}</text>}
+
+        <g class="b" opacity=".9">
+          <rect x="18" y="40" width="96" height="120"/>
+        </g>
+        <g fill="var(--paper)">
+          <circle cx="34" cy="56" r="3"/><circle cx="50" cy="56" r="3"/><circle cx="66" cy="56" r="3"/><circle cx="82" cy="56" r="3"/><circle cx="98" cy="56" r="3"/>
+          <circle cx="34" cy="72" r="3"/><circle cx="50" cy="72" r="3"/><circle cx="66" cy="72" r="3"/><circle cx="82" cy="72" r="3"/><circle cx="98" cy="72" r="3"/>
+          <circle cx="34" cy="88" r="3"/><circle cx="50" cy="88" r="3"/><circle cx="66" cy="88" r="3"/><circle cx="82" cy="88" r="3"/><circle cx="98" cy="88" r="3"/>
+          <circle cx="34" cy="104" r="3"/><circle cx="50" cy="104" r="3"/><circle cx="66" cy="104" r="3"/><circle cx="82" cy="104" r="3"/><circle cx="98" cy="104" r="3"/>
+          <circle cx="34" cy="120" r="3"/><circle cx="50" cy="120" r="3"/><circle cx="66" cy="120" r="3"/><circle cx="82" cy="120" r="3"/><circle cx="98" cy="120" r="3"/>
+          <circle cx="34" cy="136" r="3"/><circle cx="50" cy="136" r="3"/><circle cx="66" cy="136" r="3"/><circle cx="82" cy="136" r="3"/><circle cx="98" cy="136" r="3"/>
+        </g>
+        <path class="b" d="M128 52h64l-22 40v36h-20v-36z" opacity=".9"/>
+        <rect class="b" x="206" y="72" width="44" height="56" opacity=".9"/>
+        <path class="o" d="M228 82h70l12 10-12 10h-70z"/>
+        <path class="o" d="M240 110h96l12 10-12 10h-96z"/>
+        <text x="18" y="184">19,720 genomes</text><text x="132" y="150">clean</text><text x="206" y="150">species</text><text x="280" y="152">BGCs</text>
+</svg>

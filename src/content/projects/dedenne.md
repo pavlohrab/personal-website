@@ -10,6 +10,8 @@ links:
 featured: false
 category: research
 order: 4
+scheme: dedenne
+legend: "Pfam domains found in the unannotated gaps of NRPS and PKS enzymes, searched across antiSMASH-DB."
 ---
 
 ## The problem

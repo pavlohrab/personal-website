@@ -14,6 +14,9 @@ links:
 featured: true
 category: research
 order: 3
+scheme: acido
+legend: "Public genomes cleaned to species level, then mined for biosynthetic gene clusters (BGCs)."
+statusLabel: "Published in Microbial Genomics, 2026"
 ---
 
 ## The problem

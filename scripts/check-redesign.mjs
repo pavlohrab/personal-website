@@ -46,6 +46,16 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	check(!/>\s*Home\s*</.test(nav), 'nav still has a Home link');
 }
 
+// --- Task 3: schemes, status marks, cards ------------------------------
+{
+	const pr = page('projects');
+	const n = (pr.match(/<svg class="scheme"/g) || []).length;
+	check(n === 6, `/projects/ should show 6 schemes, found ${n}`);
+	check(/class="status pub[^"]*"[^>]*>.*Published in Microbial Genomics, 2026/s.test(pr), 'published status mark for Acidobacteriota missing');
+	check(/class="status prep/.test(pr) && /class="status on/.test(pr), 'preparation/ongoing status marks missing on /projects/');
+	check((pr.match(/role="img"/g) || []).length >= 6, 'schemes need role="img"');
+}
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

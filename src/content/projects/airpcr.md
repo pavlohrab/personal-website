@@ -10,6 +10,8 @@ links:
 featured: false
 category: side
 order: 1
+scheme: airpcr
+legend: "Hot air cycles the tubes through the three PCR temperatures."
 ---
 
 AirPCR is a side project I run with Barış Erhan Özdinç, a PhD candidate in microbiology at Wageningen University & Research. I came up with the idea of running PCR in a kitchen air fryer. Our first prototype was an air fryer controlled through Home Assistant, and it amplified the expected 357 bp DNA fragment.

@@ -1,0 +1,41 @@
+---
+/** Status dot: filled blue = complete or released, open circle = publication
+    in preparation, orange = ongoing. */
+interface Props {
+	status: 'ongoing' | 'complete' | 'released' | 'preparation';
+	label?: string;
+}
+const defaults = {
+	complete: 'Complete',
+	released: 'Released',
+	preparation: 'Publication in preparation',
+	ongoing: 'Ongoing',
+};
+const { status, label = defaults[status] } = Astro.props;
+const kind = status === 'ongoing' ? 'on' : status === 'preparation' ? 'prep' : 'pub';
+---
+
+<span class:list={['status', kind]}><i aria-hidden="true"></i>{label}</span>
+
+<style>
+	.status {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+	i {
+		flex: none;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+	.pub { color: var(--blue); }
+	.pub i { background: var(--blue); }
+	.prep { color: var(--mute); }
+	.prep i { border: 2px solid var(--mute); }
+	.on { color: var(--orange-text); }
+	.on i { background: var(--orange); }
+</style>

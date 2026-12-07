@@ -1,0 +1,19 @@
+---
+/** Two-ink scheme. Overlaps blend (multiply in light, screen in dark). */
+interface Props { letter?: string }
+const { letter } = Astro.props;
+---
+
+<svg class="scheme" viewBox="0 0 360 230" role="img" aria-label="A chamber where hot air circulates around PCR tubes, and the temperature cycle it runs: denature, anneal, extend">
+	{letter && <text class="plabel" x="2" y="14">{letter}</text>}
+
+	<rect x="18" y="40" width="140" height="150" fill="none" stroke="var(--blue)" stroke-width="2.2"/>
+	<path class="os" d="M40 64c40-20 80-20 96 6M136 166c-40 20-80 20-96-6"/>
+	<path class="os" d="M128 62l9 9-12 3M48 168l-9-9 12-3"/>
+	<g opacity=".9"><path class="b" d="M52 92h16v44l-8 14-8-14z"/><path class="b" d="M80 92h16v44l-8 14-8-14z"/><path class="b" d="M108 92h16v44l-8 14-8-14z"/></g>
+	<text x="18" y="212">hot air around the tubes</text>
+	<path class="bs" d="M186 190V40M186 190h160" style="stroke-width:1.5"/>
+	<path class="os" d="M186 170h14l8-120h28l10 90h26l8-40h30l8-50h20" style="stroke-width:3"/>
+	<text x="214" y="38">denature</text><text x="250" y="158">anneal</text><text x="262" y="90">extend</text>
+	<text x="186" y="212">one cycle, then repeat</text>
+</svg>

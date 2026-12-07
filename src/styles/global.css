@@ -9,6 +9,7 @@
 	--mute: #56616b;
 	--rule: #cfd0c6;
 	--on-blue: #f1f1ec;
+	--orange-text: #b9481a; /* orange for small text: AA on paper */
 	--blend: multiply;
 	--grid-1: rgba(31, 79, 163, 0.055);
 	--grid-2: rgba(31, 79, 163, 0.028);
@@ -121,6 +122,7 @@
 	--mute: #a2acb6;
 	--rule: #2c3541;
 	--on-blue: #12171f;
+	--orange-text: #ff7b3f;
 	--blend: screen;
 	--grid-1: rgba(111, 157, 242, 0.07);
 	--grid-2: rgba(111, 157, 242, 0.035);

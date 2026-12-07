@@ -1,0 +1,17 @@
+---
+/** Two-ink scheme. Overlaps blend (multiply in light, screen in dark). */
+interface Props { letter?: string }
+const { letter } = Astro.props;
+---
+
+<svg class="scheme" viewBox="0 0 360 230" role="img" aria-label="genes present in the metagenome and genes expressed in the metatranscriptome overlap in the nutrients used to design isolation media">
+	{letter && <text class="plabel" x="2" y="14">{letter}</text>}
+
+        <path class="b" d="M28 196c-5-56 4-104 18-130 9-16 23-20 33-12 13 10 18 40 18 76v66z"/>
+        <circle cx="52" cy="104" r="5" fill="var(--paper)"/><circle cx="70" cy="138" r="4" fill="var(--paper)"/><circle cx="56" cy="168" r="5" fill="var(--paper)"/>
+        <path class="bs" d="M110 128h26"/><path class="bs" d="M130 121l8 7-8 7"/>
+        <circle class="b" cx="205" cy="118" r="56" opacity=".9"/>
+        <circle class="o" cx="268" cy="118" r="56"/>
+        <text x="160" y="196">genes present</text><text x="258" y="196">expressed</text>
+        <text x="216" y="122" style="fill:var(--paper);font-weight:700">media</text>
+</svg>

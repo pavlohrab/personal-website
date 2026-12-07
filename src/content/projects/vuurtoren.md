@@ -12,6 +12,8 @@ links:
 featured: false
 category: side
 order: 2
+scheme: vuurtoren
+legend: "Words picked while reading become spaced-repetition flashcards."
 ---
 
 I am learning Dutch, and I build Vuurtoren along the way. You tap a word to see what it means in that sentence, and save it as a flashcard together with the sentence where you found it. The flashcards use FSRS spaced repetition, and the app comes with a deck of about 5000 frequent words and grammar notes from A1 to C1.

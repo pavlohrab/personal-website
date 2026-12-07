@@ -1,0 +1,26 @@
+---
+import { schemes, type SchemeId } from './index';
+
+interface Props {
+	id: SchemeId;
+	letter?: string;
+}
+const { id, letter } = Astro.props;
+const Component = schemes[id];
+---
+
+<Component letter={letter} />
+
+<style is:global>
+	.scheme {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.scheme .b { fill: var(--blue); mix-blend-mode: var(--blend); }
+	.scheme .o { fill: var(--orange); mix-blend-mode: var(--blend); }
+	.scheme .bs { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; }
+	.scheme .os { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+	.scheme text { font: 400 12.5px var(--font-body); fill: var(--ink); }
+	.scheme .plabel { font: 700 20px var(--font-body); fill: var(--ink); }
+</style>

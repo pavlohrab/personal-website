@@ -7,6 +7,8 @@ tags: ["Cultivation", "Metagenomics", "Metatranscriptomics", "Functional annotat
 featured: true
 category: research
 order: 1
+scheme: geodia
+legend: "Nutrients encoded in the metagenome and expressed in the metatranscriptome set the isolation media."
 ---
 
 ## The problem

@@ -21,6 +21,12 @@ export const collections = {
 			category: z.enum(['research', 'software', 'archive', 'side']).default('research'),
 			order: z.number().default(999),
 			publishedDate: z.coerce.date().optional(),
+			// Two-ink scheme (src/components/schemes). Optional: no scheme, no figure.
+			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren']).optional(),
+			// Figure legend under the scheme, journal style.
+			legend: z.string().optional(),
+			// Text next to the status dot; defaults to the status name.
+			statusLabel: z.string().optional(),
 		}),
 	}),
 	tools: defineCollection({
