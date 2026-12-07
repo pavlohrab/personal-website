@@ -150,6 +150,9 @@ check(!/(^|[},\s])li a\s*[,{]/.test(css), 'global "li a" prose rule leaks into n
 	check(!/<a[^>]*class="proj[^"]*"[^>]*>\s*<svg class="scheme"[^>]*role="img"/.test(home), 'card links carry the scheme as role="img", so their accessible name is a paragraph');
 }
 
+// --- Documenter drift --------------------------------------------------
+check(!/\.page-title\s*\{\s*font-size:\s*var\(--text-3xl\)/.test(allCss) && !/\.section-title\s*\{\s*font-size:\s*var\(--text-xl\)/.test(allCss), 'old mobile type sizes override the ramp');
+
 // --- Craft floor: no one-sided accent bars -----------------------------
 check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
 

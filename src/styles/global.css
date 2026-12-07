@@ -92,11 +92,9 @@
 	   Design system
 	   One decision per idea. Components must use these, never literals.
 
-	   Shape    surfaces are rounded, controls are square.
-	   Accent   one bar: 3px, --accent-regular. Top edge on grid cards,
-	            left edge on list rows and panels. Nothing else.
-	   Motion   one hover gesture: rise by --lift and step up one shadow.
-	            No scaling, no sideways drift, no opacity fades.
+	   The two-ink world (DESIGN.md): flat, square, no shadows.
+	   Frames are 2px blue lines. Hover changes color or fills paper-2;
+	   nothing rises. Circles carry the second ink.
 	   --------------------------------------------------------------- */
 
 	/* Shape */

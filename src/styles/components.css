@@ -463,7 +463,7 @@ a:hover .read-more::after,
 }
 
 .blog-card-link .blog-card:hover {
-	transform: translateY(var(--lift));
+	transform: none;
 	box-shadow: var(--shadow-md);
 	cursor: pointer;
 }
@@ -536,7 +536,7 @@ a:hover .read-more::after,
 }
 
 .travel-card-link:hover .travel-card {
-	transform: translateY(var(--lift));
+	transform: none;
 	box-shadow: var(--shadow-md);
 	cursor: pointer;
 }
@@ -738,7 +738,7 @@ a:hover .read-more::after,
 .project-link-btn:hover {
 	background: var(--accent-regular);
 	color: var(--gray-999);
-	transform: translateY(var(--lift));
+	transform: none;
 	box-shadow: var(--shadow-md);
 }
 
@@ -747,17 +747,6 @@ a:hover .read-more::after,
    ============================================ */
 
 @media (max-width: 50em) {
-	.page-title {
-		font-size: var(--text-3xl);
-	}
-
-	.page-subtitle {
-		font-size: var(--text-base);
-	}
-
-	.section-title {
-		font-size: var(--text-xl);
-	}
 
 	.projects-grid {
 		grid-template-columns: 1fr;
