@@ -11,6 +11,4 @@ scheme: dictyota
 legend: "RNA-seq reads mapped onto the Dictyota genome, and a gene cluster found by genome mining."
 ---
 
-## What I did
-
-I did the transcriptomics and genome mining of the *Dictyota* genome, as part of the COMBO project.
+Genome mining of the <i class='taxon'>Dictyota</i> genome, focusing on the response to heat shock and the synthesis of natural products. I did the transcriptomics and genome mining as part of the COMBO project.

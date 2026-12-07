@@ -177,6 +177,19 @@ const backLabel = 'Projects';
 		object-fit: cover;
 		border: 0;
 	}
+	.prose :global(.panels.free) {
+		align-items: start;
+	}
+	.prose :global(.panels.free .panel) {
+		aspect-ratio: auto;
+	}
+	.prose :global(.panels.free .panel img) {
+		height: auto;
+	}
+	.prose :global(.panel.wide) {
+		grid-column: 1 / -1;
+		background: #fff;
+	}
 	.prose :global(.pl) {
 		position: absolute;
 		top: 0;
