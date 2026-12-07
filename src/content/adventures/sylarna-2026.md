@@ -6,7 +6,7 @@ category: hiking
 date: "August 1–9, 2026"
 publishedDate: 2026-08-01
 images:
-  - { src: "sylarna-2026/selfie.webp", alt: "Me on the way up in Sylarna" }
+  - { src: "sylarna-2026/selfie.webp", alt: "Me on the way up to Storsylen" }
   - { src: "sylarna-2026/sylarnas-fjallstation.webp", alt: "Sylarnas fjällstation" }
   - { src: "sylarna-2026/reindeer.webp", alt: "Reindeer near Sylarna" }
   - { src: "sylarna-2026/signpost.webp", alt: "Signpost to Sylarnas fjällstation, Helags, Sylsjödammen and Nedalshytta" }

@@ -36,6 +36,6 @@ Bacteria from marine sponges are mostly colorless and almost transparent, so the
 <div class="panel"><span class="pl">a</span><img src="/images/cultivation/plate-by-hand.webp" alt="A plate held by hand under the room light" loading="lazy" /></div>
 <div class="panel"><span class="pl">b</span><img src="/images/cultivation/imaging-setup.webp" alt="Pavlo at the bench with the carton cylinder and the ring light" loading="lazy" /></div>
 <div class="panel"><span class="pl">c</span><img src="/images/cultivation/plate-imaged.webp" alt="A plate imaged in the setup, with the colonies visible" loading="lazy" /></div>
-<div class="panel"><span class="pl">d</span><video src="/images/cultivation/plate-light.mp4" poster="/images/cultivation/plate-light.webp" autoplay muted loop playsinline aria-label="A plate under the ring light as it changes color"></video></div>
+<div class="panel"><span class="pl">d</span><video poster="/images/cultivation/plate-light.webp" autoplay muted loop playsinline aria-label="A plate under the ring light as it changes color"><source src="/images/cultivation/plate-light.webm" type="video/webm" /><source src="/images/cultivation/plate-light.mp4" type="video/mp4" /></video></div>
 <figcaption><b>Figure 2.</b> (a) A plate photographed by hand, with the colonies almost invisible. (b) The setup, a carton cylinder and a ring light. (c) A plate imaged in the setup. (d) The ring light can also change color.</figcaption>
 </figure>

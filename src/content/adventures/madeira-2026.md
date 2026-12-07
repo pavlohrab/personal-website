@@ -12,7 +12,7 @@ images:
   - { src: "madeira-2026/levada.webp", alt: "The path along a levada" }
   - { src: "madeira-2026/village.webp", alt: "Terraces and houses in another part of the island" }
   - { src: "madeira-2026/north-coast.webp", alt: "The north coast" }
-  - { src: "madeira-2026/black-beach.webp", alt: "A black sand beach under the cliffs" }
+  - { src: "madeira-2026/black-beach.webp", alt: "The black beach at Porto Moniz" }
 ---
 
 A week of walking on Madeira.
