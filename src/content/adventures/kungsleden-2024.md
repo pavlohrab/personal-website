@@ -1,7 +1,7 @@
 ---
 title: "Kungsleden from Abisko"
 location: "Swedish Lapland"
-description: "Abisko to Nikkaluokta."
+description: "Abisko to Vakkotavare."
 category: hiking
 cover: "kungsleden-2024/second-hut.webp"
 date: "July 16–26, 2024"
@@ -14,4 +14,4 @@ images:
   - { src: "kungsleden-2024/lake-hut.webp", alt: "A hut by the lake" }
 ---
 
-The first leg was the most difficult, especially the walk to Alesjaure, the longest in the hike. I skipped Singi, a hut with a fantastic view on a glacier lake, which I would recommend staying in. At Kebnekaise fjällstation I stayed overnight in my tent, next to one of the best saunas.
+The first leg was the most difficult, especially the walk to Alesjaure, the longest in the hike. From Alesjaure I skipped Tjäktja and went straight to Sälka, and then to Singi. After Singi I skipped Kaitumjaure, a hut with a fantastic view on a glacier lake, which I would recommend staying in. I slept at Teusajaure, on a lake, next to one of the best saunas. From there I rowed across the lake to Vakkotavare and took the bus back.
