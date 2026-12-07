@@ -1,23 +1,25 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Scheme from '../components/schemes/Scheme.astro';
 
-const allTools = (await getCollection('tools'))
-	.filter(t => !t.data.draft)
-	.sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('tools')).filter((t) => !t.data.draft);
 
-const authored = allTools.filter(t => t.data.role === 'author');
-const contributed = allTools.filter(t => t.data.role === 'contributor');
+// Main tools in full, in hand-set `order`. Everything else, contributions
+// included, as one-line rows: newest first.
+const main = all.filter((t) => t.data.featured).sort((a, b) => a.data.order - b.data.order);
+const rest = all
+	.filter((t) => !t.data.featured)
+	.sort((a, b) => Number(b.data.year) - Number(a.data.year) || a.data.order - b.data.order);
 
-// Resolve the project each tool came out of, so cards can link back to it.
+// Resolve the project each tool came out of, so it can link back to it.
 const projectTitles = new Map<string, string>();
-for (const tool of allTools) {
+for (const tool of all) {
 	if (!tool.data.project) continue;
 	const project = await getEntry('projects', tool.data.project);
 	if (project) projectTitles.set(tool.data.project, project.data.title);
 }
 ---
-
 <BaseLayout
 	title="Tools"
 	description="Open-source tools and pipelines for microbial genomics: Nextflow pipelines, Python packages, and R/Shiny apps."
@@ -34,64 +36,55 @@ for (const tool of allTools) {
 
 			<main class="tools-page">
 				<section>
-					<h2 class="section-title">Software</h2>
-					<ol class="tool-list">
-						{authored.map((tool) => (
-							<li class="tool-row" id={tool.id}>
-								<span class="tool-year">{tool.data.year}</span>
-								<div class="tool-body">
-									<h3 class="tool-title">{tool.data.title}</h3>
-									<p class="tool-desc">{tool.data.description}</p>
-									<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
-									{tool.data.project && projectTitles.has(tool.data.project) && (
-										<p class="tool-origin">
-											Built for <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
-										</p>
-									)}
-									<p class="tool-links">
-										{tool.data.links.map((link, i) => (
-											<>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={link.href} target="_blank" rel="noopener">{link.label}</a></>
-										))}
-									</p>
+					<h2 class="section-title">Main tools</h2>
+					<div class="mains">
+						{main.map((tool, i) => (
+							<article class="tool-main" id={tool.id}>
+								<p class="letter" aria-hidden="true">{String.fromCharCode(97 + i)}</p>
+								<div class="fig">
+									{tool.data.image ? (
+										<img class="tool-shot" src={tool.data.image} alt={tool.data.imageAlt ?? tool.data.title} loading="lazy" />
+									) : tool.data.scheme ? (
+										<Scheme id={tool.data.scheme} decorative />
+									) : null}
 								</div>
-								{tool.data.image && (
-									<img class="tool-shot" src={tool.data.image} alt={tool.data.imageAlt ?? tool.data.title} loading="lazy" />
+								<h3 class="tool-name">{tool.data.title}</h3>
+								<p class="tool-year">
+									{tool.data.year}
+									{tool.data.signals.length > 0 && <span class="signals"> · {tool.data.signals.join(' · ')}</span>}
+								</p>
+								<p class="tool-desc">{tool.data.description}</p>
+								<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
+								{tool.data.project && projectTitles.has(tool.data.project) && (
+									<p class="tool-origin">
+										Used in <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
+									</p>
 								)}
+								<p class="tool-links">
+									{tool.data.links.map((link, j) => (
+										<>{j > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={link.href} target="_blank" rel="noopener">{link.label}</a></>
+									))}
+								</p>
+							</article>
+						))}
+					</div>
+				</section>
+
+				<section>
+					<h2 class="section-title">Smaller tools and contributions</h2>
+					<ol class="tool-rest">
+						{rest.map((tool) => (
+							<li id={tool.id}>
+								<span class="tool-year">{tool.data.year}</span>
+								<a class="rest-name" href={tool.data.links[0]?.href} target="_blank" rel="noopener">{tool.data.title}</a>
+								<span class="rest-desc">
+									{tool.data.description}
+									{tool.data.role === 'contributor' && <em> (contribution)</em>}
+								</span>
 							</li>
 						))}
 					</ol>
 				</section>
-
-				{contributed.length > 0 && (
-					<section>
-						<h2 class="section-title">Contributions</h2>
-						<ol class="tool-list">
-							{contributed.map((tool) => (
-								<li class="tool-row" id={tool.id}>
-								<span class="tool-year">{tool.data.year}</span>
-								<div class="tool-body">
-									<h3 class="tool-title">{tool.data.title}</h3>
-									<p class="tool-desc">{tool.data.description}</p>
-									<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
-									{tool.data.project && projectTitles.has(tool.data.project) && (
-										<p class="tool-origin">
-											Built for <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
-										</p>
-									)}
-									<p class="tool-links">
-										{tool.data.links.map((link, i) => (
-											<>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={link.href} target="_blank" rel="noopener">{link.label}</a></>
-										))}
-									</p>
-								</div>
-								{tool.data.image && (
-									<img class="tool-shot" src={tool.data.image} alt={tool.data.imageAlt ?? tool.data.title} loading="lazy" />
-								)}
-							</li>
-							))}
-						</ol>
-					</section>
-				)}
 			</main>
 		</div>
 	</div>
@@ -102,41 +95,73 @@ for (const tool of allTools) {
 		display: grid;
 		gap: 3rem;
 	}
-	/* Same row as a reference on /publications/: the year column first. */
-	.tool-list {
-		list-style: none;
-		padding: 0;
-		max-width: 64rem;
-	}
-	.tool-row {
+	.mains {
 		display: grid;
-		grid-template-columns: 5rem minmax(0, 1fr) 13rem;
-		gap: 0 2rem;
-		padding: 1.5rem 0;
-		border-top: 1px solid var(--rule);
-		/* Deep-link target: the CV links to /tools/#ashelper etc. */
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.5rem;
+	}
+	/* Deep-link target: the CV links to /tools/#bgcviz etc. */
+	.tool-main,
+	.tool-rest li {
 		scroll-margin-top: 2rem;
 	}
-	.tool-row:last-child {
-		border-bottom: 1px solid var(--rule);
+	.tool-main {
+		position: relative;
+	}
+	/* Panel letter, as on the homepage figures. */
+	.letter {
+		position: absolute;
+		top: -0.2rem;
+		left: -1.4rem;
+		font-weight: 700;
+		color: var(--blue);
+	}
+	.fig {
+		height: 11rem;
+		display: grid;
+		align-items: center;
+		border: 1px solid var(--rule);
+		overflow: hidden;
+	}
+	.fig :global(.scheme) {
+		height: 100%;
+		padding: 0.5rem;
+	}
+	/* Screenshots go to one ink: gray multiplied into the paper; in dark the
+	   paper is inverted and screened, so a white screenshot does not glare. */
+	.tool-shot {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		filter: grayscale(1) contrast(1.1);
+		mix-blend-mode: multiply;
+	}
+	:global(.theme-dark) .tool-shot {
+		filter: grayscale(1) invert(1) contrast(1.1);
+		mix-blend-mode: screen;
+	}
+	.tool-name {
+		font-family: var(--font-mono);
+		font-size: var(--fs-item-sm);
+		color: var(--ink);
+		margin: 1rem 0 0.2rem;
 	}
 	.tool-year {
-		font-size: var(--fs-item);
 		font-weight: 700;
-		line-height: 1.3;
 		color: var(--blue);
 		font-variant-numeric: tabular-nums;
 	}
-	.tool-title {
-		font-family: var(--font-mono);
-		font-size: var(--fs-body);
-		line-height: 1.4;
-		color: var(--ink);
-		margin: 0;
+	.tool-main .tool-year {
+		font-size: var(--fs-small);
+	}
+	.signals {
+		font-weight: 400;
+		color: var(--mute);
 	}
 	.tool-desc {
-		margin-top: 0.4rem;
-		max-width: 62ch;
+		margin-top: 0.5rem;
 		text-wrap: pretty;
 	}
 	.tool-stack,
@@ -149,36 +174,48 @@ for (const tool of allTools) {
 		margin-top: 0.6rem;
 		font-size: var(--fs-small);
 	}
-	.tool-links .sep {
+	.sep {
 		color: var(--mute);
 	}
-	/* Screenshots go to one ink: gray multiplied into the paper; in dark the
-	   paper is inverted and screened, so a white screenshot does not glare. */
-	.tool-shot {
-		grid-column: 3;
-		grid-row: 1;
-		width: 100%;
-		height: 8.5rem;
-		object-fit: cover;
-		object-position: center top;
-		border: 1px solid var(--rule);
-		filter: grayscale(1) contrast(1.1);
-		mix-blend-mode: multiply;
+	.tool-rest {
+		list-style: none;
+		padding: 0;
+		max-width: 64rem;
 	}
-	:global(.theme-dark) .tool-shot {
-		filter: grayscale(1) invert(1) contrast(1.1);
-		mix-blend-mode: screen;
+	.tool-rest li {
+		display: grid;
+		grid-template-columns: 4rem 14rem 1fr;
+		gap: 1rem;
+		align-items: baseline;
+		padding: 0.8rem 0;
+		border-top: 1px solid var(--rule);
 	}
-	@media (max-width: 50em) {
-		.tool-row {
+	.tool-rest li:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+	.tool-rest .rest-name {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		color: var(--ink);
+		overflow-wrap: anywhere;
+	}
+	.rest-desc {
+		font-size: var(--fs-small);
+		color: var(--mute);
+		text-wrap: pretty;
+	}
+	@media (max-width: 60em) {
+		.mains {
 			grid-template-columns: 1fr;
-			gap: 0.25rem;
 		}
-		.tool-shot {
-			grid-column: 1;
-			grid-row: auto;
-			margin-top: 0.75rem;
-			max-width: 20rem;
+		.letter {
+			position: static;
+		}
+		.tool-rest li {
+			grid-template-columns: 4rem 1fr;
+		}
+		.rest-desc {
+			grid-column: 2;
 		}
 	}
 </style>

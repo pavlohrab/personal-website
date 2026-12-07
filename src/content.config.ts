@@ -53,6 +53,10 @@ export const collections = {
 			project: z.string().optional(),
 			year: z.string(),
 			order: z.number().default(999),
+			// Main tools: shown in full at the top of /tools/, in `order`.
+			featured: z.boolean().default(false),
+			// Two-ink scheme to show when there is no screenshot.
+			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota']).optional(),
 			draft: z.boolean().default(false),
 		}),
 	}),

@@ -213,6 +213,15 @@ check(/data-pagefind-ignore="all"/.test(read(join(DIST, '404.html'))), '404 is i
 	check(/>\s*Projects\s*</.test(nav) && !/>\s*Research\s*</.test(nav), 'nav still says Research for /projects/');
 }
 
+// Tools, mock C: featured tools in full, the rest as one-line rows.
+{
+	const t = page('tools');
+	const featuredTools = readdirSync('src/content/tools').filter((f) => /^featured:\s*true/m.test(readFileSync(join('src/content/tools', f), 'utf8'))).length;
+	check((t.match(/class="tool-main"/g) || []).length === featuredTools && featuredTools > 0, `/tools/ should show ${featuredTools} main tools in full`);
+	check(/class="tool-rest"/.test(t), '/tools/ has no list for the remaining tools');
+	check(!existsSync(join(DIST, 'mock')), 'temporary mock pages are still built');
+}
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);
