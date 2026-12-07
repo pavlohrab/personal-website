@@ -3,65 +3,94 @@ import Icon from '../../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
-// Generate static paths for all thoughts
 export async function getStaticPaths() {
-	const thoughts = await getCollection('thoughts');
-	return thoughts.map(thought => ({
-		params: { slug: thought.id },
-		props: { entry: thought }
-	}));
+	const thoughts = (await getCollection('thoughts')).filter((t) => !t.data.draft);
+	return thoughts.map((thought) => ({ params: { slug: thought.id }, props: { entry: thought } }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.excerpt}>
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="post-header">
-				<div class="breadcrumb">
-					<a href={`${import.meta.env.BASE_URL}beyond/thoughts/`}><Icon icon="arrow-left" size="0.95em" /> Back to Thoughts</a>
-				</div>
-
-				<span class="post-date">{entry.data.date}</span>
-				<h1 class="post-title">{entry.data.title}</h1>
-				<p class="post-subtitle">{entry.data.excerpt}</p>
-			</header>
-
-			<main class="post-content">
-				<div class="content-section">
-					<Content />
-				</div>
-
-				{entry.data.tags && entry.data.tags.length > 0 && (
-					<div class="meta-section">
-						<div class="tags">
-							{entry.data.tags.map(tag => (
-								<span class="tag">{tag}</span>
-							))}
-						</div>
-					</div>
-				)}
-			</main>
-		</div>
-	</div>
+	<main class="post">
+		<header>
+			<a class="back" href={`${base}beyond/`}><Icon icon="arrow-left" size="0.95em" /> Beyond the lab</a>
+			<h1>{entry.data.title}</h1>
+			<p class="meta">{entry.data.date}</p>
+		</header>
+		<article class="post-text">
+			<Content />
+		</article>
+	</main>
 </BaseLayout>
 
-<script>
-	// Smart back button: go to referring page if from same site, otherwise fallback to thoughts list
-	const backLink = document.querySelector('.breadcrumb a');
-	if (backLink) {
-		backLink.addEventListener('click', (e) => {
-			const referrer = document.referrer;
-			const currentDomain = window.location.origin;
-
-			// If user came from somewhere on our site, go back in history
-			if (referrer && referrer.startsWith(currentDomain)) {
-				e.preventDefault();
-				window.history.back();
-			}
-			// Otherwise, let the default href handle it (goes to /beyond/thoughts/)
-		});
+<style>
+	.post {
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding-top: 48px;
 	}
-</script>
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		font-size: var(--fs-small);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	h1 {
+		margin-top: 22px;
+		max-width: 20ch;
+		font-size: var(--fs-title);
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	.meta {
+		margin-top: 18px;
+		font-size: var(--fs-small);
+		color: var(--mute);
+		font-variant-numeric: tabular-nums;
+	}
+	.post-text {
+		max-width: 42.5rem;
+		margin: 36px 0 80px;
+	}
+	.post-text :global(p) {
+		margin-bottom: 16px;
+		text-wrap: pretty;
+	}
+	.post-text :global(h2) {
+		margin: 36px 0 10px;
+		font-size: 1.125rem;
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+	.post-text :global(.md-figure) {
+		margin: 28px 0 32px;
+		max-width: 26rem;
+	}
+	.post-text :global(.md-figure img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 2px solid var(--blue);
+	}
+	.post-text :global(.md-figure figcaption) {
+		margin-top: 10px;
+		font-size: var(--fs-small);
+		line-height: 1.45;
+		color: var(--mute);
+	}
+	.post-text :global(.md-figure figcaption b) {
+		color: var(--ink);
+	}
+	@media (max-width: 900px) {
+		.post {
+			padding: 32px var(--gutter) 0;
+		}
+	}
+</style>
