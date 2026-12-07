@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 
-const email = 'contact@pavlohrab.com';
+// The address never appears whole in the HTML, so scrapers that read the
+// page source find no "@". A script joins it for the links and the copy button.
+const mailUser = 'contact';
+const mailDomain = 'pavlohrab.com';
 const profiles = [
 	{ icon: 'github-logo', label: 'GitHub', handle: 'pavlohrab', href: 'https://github.com/pavlohrab' },
 	{ icon: 'linkedin-logo', label: 'LinkedIn', handle: 'phrab', href: 'https://linkedin.com/in/phrab' },
@@ -26,10 +29,10 @@ const profiles = [
 			<main class="contact">
 				<section class="reach" aria-labelledby="email-label">
 					<p class="k" id="email-label">Email</p>
-					<p class="email"><a href={`mailto:${email}`}>contact@<wbr />pavlohrab.com</a></p>
+					<p class="email"><a class="js-mail" href="/contact/" data-u={mailUser} data-d={mailDomain}>{mailUser}[at]<wbr />{mailDomain}</a></p>
 					<div class="acts">
-						<a class="btn btn-primary" href={`mailto:${email}`}>Write an email</a>
-						<button class="btn btn-outline" type="button" id="copy-email" data-email={email}>Copy address</button>
+						<a class="btn btn-primary js-mail" href="/contact/" data-u={mailUser} data-d={mailDomain}>Write an email</a>
+						<button class="btn btn-outline" type="button" id="copy-email" data-u={mailUser} data-d={mailDomain}>Copy address</button>
 						<span class="copied" id="copy-status" role="status"></span>
 					</div>
 					<p class="reply">I usually reply within a few days.</p>
@@ -78,14 +81,19 @@ const profiles = [
 </BaseLayout>
 
 <script>
+	const address = (el: HTMLElement) => `${el.dataset.u}@${el.dataset.d}`;
+
 	function initCopy() {
+		document.querySelectorAll<HTMLAnchorElement>('a.js-mail').forEach((a) => {
+			a.href = `mailto:${address(a)}`;
+		});
 		const btn = document.getElementById('copy-email');
 		const status = document.getElementById('copy-status');
 		if (!btn || !status || btn.dataset.bound) return;
 		btn.dataset.bound = 'true';
 		btn.addEventListener('click', async () => {
 			try {
-				await navigator.clipboard.writeText(btn.dataset.email ?? '');
+				await navigator.clipboard.writeText(address(btn));
 				status.textContent = 'Copied';
 			} catch {
 				status.textContent = 'Copy failed, select the address above';

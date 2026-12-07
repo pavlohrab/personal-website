@@ -228,6 +228,10 @@ check(!html.some((p) => /&lt;i class=/.test(read(p))), 'escaped taxon markup sho
 check(!html.some((p) => /<title>[^<]*<i/.test(read(p))), 'taxon markup inside <title>');
 check(/<i class=['"]taxon['"]>Acidobacteriota<\/i>/.test(page('projects/marine-acido-host')), 'taxa are not italic on project pages');
 
+// No whole email address in the built HTML: scrapers read the source.
+check(!html.some((p) => /[a-z0-9.]+@pavlohrab\.com/i.test(read(p))), 'an @pavlohrab.com address is in the page source');
+check(/contact\[at\]/.test(page('contact')), 'contact page does not show the [at] address');
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);
