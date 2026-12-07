@@ -23,34 +23,33 @@ const latestAdventures = (await getCollection('adventures'))
 	.slice(0, 3); // Show latest 3
 ---
 
-<BaseLayout title="Beyond Research" description="Personal interests and hobbies outside the lab">
+<BaseLayout title="Beyond the lab" description="Water polo, hiking with a tent and sci-fi.">
 	<div>
 		<div class="wrapper">
 			<header class="page-header">
-				<h1 class="page-title">Beyond Research</h1>
+				<h1 class="page-title">Beyond the lab</h1>
 			</header>
 
 			<main class="beyond-content stack gap-15 lg:gap-20">
 				<!-- Hobbies Grid -->
 				<section class="hobbies-section">
-					<h2 class="section-title">Hobbies & Interests</h2>
 					<div class="hobbies-grid">
 						<div class="hobby-card">
-							<h3>Water polo and swimming</h3>
+							<h2>Water polo and swimming</h2>
 							<p>
 								I played water polo for five years in Ukraine and continued in Wageningen. I don't play now, but I still swim. I like water polo because it is intense and fun, and you play it as a team in the water.
 							</p>
 						</div>
 
 						<div class="hobby-card">
-							<h3>Hiking with a tent</h3>
+							<h2>Hiking with a tent</h2>
 							<p>
 								I really enjoy the Scandinavian nature and climate. I have hiked with my tent in northern Sweden, in Iceland and near Trondheim. The most memorable trip was in Iceland, on the Laugavegur trail and then Fimmvörðuháls, with geysers and a landscape that does not look made for people. Part of the path went over a glacier and another part through a lava field.
 							</p>
 						</div>
 
 						<div class="hobby-card">
-							<h3>Reading sci-fi</h3>
+							<h2>Reading sci-fi</h2>
 							<p>
 								My current favorite is Adrian Tchaikovsky's <i>Children of Time</i> series. I like its other world, shaped by a parallel evolution. It tickles the brain to think how other creatures may think, feel or behave.
 							</p>
@@ -126,14 +125,14 @@ const latestAdventures = (await getCollection('adventures'))
 		border-top: 1px solid var(--rule);
 	}
 
-	.hobby-card h3 {
-		font-size: var(--fs-body);
+	.hobby-card h2 {
+		font-size: 1.125rem;
 		color: var(--ink);
 		margin: 0 0 0.4rem;
 	}
 
 	.hobby-card p {
-		color: var(--mute);
+		color: var(--ink);
 		line-height: 1.6;
 		margin: 0;
 		text-wrap: pretty;
