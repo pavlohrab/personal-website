@@ -1,7 +1,7 @@
 ---
 title: "Laugavegur and Fimmvörðuháls"
 location: "Iceland"
-description: "Laugavegur, then Fimmvörðuháls down to Skógar."
+description: "From Landmannalaugar to Þórsmörk, and then over the pass to Skógar."
 category: hiking
 cover: "iceland-2025/rhyolite.webp"
 date: "August 9–19, 2025"
@@ -20,6 +20,4 @@ images:
   - { src: "iceland-2025/hills.webp", alt: "Steaming hills" }
 ---
 
-Iceland is the most dramatic of the countries. Every corner has a completely wild and different landscape. The first night I slept in a tent in stormy weather. It was quite tough, terrain wise, but very beautiful.
-
-The last stretch, above the clouds, was one of the most memorable, with a walk on the glacier and through the black lava field, and down to hundreds of waterfalls.
+The Laugavegur trail runs from Landmannalaugar to Þórsmörk, and Fimmvörðuháls continues over the pass to Skógar. I walked both with my tent. It was a landscape that does not look made for people. Part of the path went over a glacier and another part through a lava field.
