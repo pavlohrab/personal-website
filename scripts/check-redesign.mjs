@@ -99,7 +99,7 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	}
 	const acido = page('projects/acido_biosynhtetic_potential');
 	check(/class="btn btn-primary"[^>]*href="https:\/\/doi.org\/10.1099\/mgen.0.001877"|href="https:\/\/doi.org\/10.1099\/mgen.0.001877"[^>]*class="btn btn-primary"/.test(acido), 'Acidobacteriota page: paper link is not the primary button');
-	check(/<h2[^>]*>The problem<\/h2>/.test(acido), 'Acidobacteriota page prose missing');
+	check(/19,720/.test(acido) && !/<h2[^>]*>The problem<\/h2>/.test(acido), 'Acidobacteriota page prose missing or template headings back');
 	for (const slug of ['bgcviz', 'rrnadif', 'masters-thesis', 'undergraduate-research']) {
 		const d = page(`projects/${slug}`);
 		if (d) check(!/<figure class="fig/.test(d), `/projects/${slug}/ has an empty figure`);

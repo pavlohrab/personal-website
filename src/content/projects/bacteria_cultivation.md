@@ -15,11 +15,9 @@ scheme: geodia
 legend: "We looked at the genes of the sponge bacteria and the compounds stored in the sponge to design media for the uncultured bacteria."
 ---
 
-## The problem
 
 Most bacteria in a sponge have never been grown in the lab. Standard marine media recover the same few fast-growing organisms, and lineages with a high biosynthetic potential, such as <i class='taxon'>Acidobacteriota</i>, rarely appear on a plate.
 
-## What I did
 
 I mined 43 MAGs from <i class='taxon'>Geodia barretti</i> for pathways that utilize compounds stored in the sponge tissue, such as taurine, carnitine and creatinine, and designed the media from these predictions.
 

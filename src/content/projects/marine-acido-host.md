@@ -18,16 +18,13 @@ scheme: host
 legend: "We found that bacteria in sponges and corals carry genes that adapt them to the host."
 ---
 
-## The problem
 
 Marine sponges and corals host many <i class='taxon'>Acidobacteriota</i>. We asked if life in a host leaves a common mark in their genomes, or if these bacteria simply inherited their genes from a shared ancestor. To tell the two apart, the comparison has to account for phylogeny.
 
-## What I did
 
 I collected 488 marine <i class='taxon'>Acidobacteriota</i> genomes from 16 families, annotated them with Pfam and built a quality-filtered table of which domains each genome has. The code for this step is open source as [pfam_tools](https://github.com/pavlohrab/pfam_tools). It has a pyhmmer-based scanner, a matrix builder that resolves overlapping hits, and GO annotation.
 
 I then tested which domains are enriched in host-associated lineages after accounting for phylogeny, and whether a random forest model can tell host-associated from free-living genomes by their domains alone.
 
-## Status
 
 Publication in preparation. The annotation tooling is released.
