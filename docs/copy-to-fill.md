@@ -7,6 +7,10 @@ Any language, typos and broken grammar are fine. I only fix grammar and facts.
 - Write `-` to delete the item.
 - Write `?` if you are not sure, and I will ask.
 
+Photos: put them in `docs/photos/` (any size, any format; they are not published from there).
+Under each project, `Photo:` takes the file name and one rough line on what it shows. Phone photos
+are fine. Leave it empty if you have none.
+
 The current text is quoted above each line, so you can see what you are replacing.
 Already cut (no need to write anything): the footer colophon, the tool badge row
 (tests · packaged · docs …), the tool descriptions on the home page, the figure legends on
@@ -46,6 +50,8 @@ Yours:
 
 
 ## 2. Projects
+One photo per project goes on its page, under the scheme, with a plain caption.
+
 The short line shows on the /projects/ cards. One or two sentences: what it is and what you did.
 
 ### 2.1 Targeted isolation from *Geodia barretti*
@@ -61,11 +67,17 @@ worked. Or `-` to leave the result out until the paper is out.
 
 Yours:
 
+
+Photo:
+
 ### 2.2 Host adaptations of marine *Acidobacteriota*
 > I analyzed 488 marine Acidobacteriota genomes from 16 families to separate host adaptation from
 > shared ancestry, using Pfam domain profiles, phylogenomics and machine learning.
 
 Yours:
+
+
+Photo:
 
 ### 2.3 Global biosynthetic potential of *Acidobacteriota*
 > I built a Nextflow pipeline to clean and dereplicate 19,720 public Acidobacteriota MAGs, and
@@ -73,11 +85,17 @@ Yours:
 
 Yours:
 
+
+Photo:
+
 ### 2.4 DEDENNE-DB
 > A database of the Pfam domains found in the unannotated parts of NRPS and PKS enzymes across
 > antiSMASH-DB, with a web application to explore it.
 
 Yours:
+
+
+Photo:
 
 ### 2.5 Natural products of *Dictyota*
 Card:
@@ -89,11 +107,17 @@ The project page has one sentence. Anything to add (what you found, who you work
 
 Yours:
 
+
+Photo:
+
 ### 2.6 AirPCR
 > A PCR machine that runs on hot air. It started with my idea to run PCR in a kitchen air fryer, and
 > we are now building a dedicated machine.
 
 Yours:
+
+
+Photo:
 
 ### 2.7 Vuurtoren
 > An open-source app for learning Dutch by reading, for desktop, mobile and the browser, with
@@ -101,6 +125,8 @@ Yours:
 
 Yours:
 
+
+Photo:
 
 ## 3. Tools
 One line each: what it does, and if you like, why you wrote it.
@@ -206,9 +232,8 @@ Yours:
 
 
 ## 6. Beyond
-Keep the page in the nav? (yes / no)
-
-Yours:
+The page is now linked from the footer ("Beyond the lab"), not the nav. Two or three true
+sentences are enough. I suggest dropping the random facts block.
 
 Water Polo
 > Team sport, strategy, intensity. Been hooked since I first tried it.
@@ -230,12 +255,10 @@ Random facts block (music in code, Bob the cactus, the -80 freezer). Keep or `-`
 
 Yours:
 
+Photo for the Beyond page (water polo, a hike, anything):
+
 
 ## 7. News and talks
-
-"Website is up!" / "Launched a personal website!" Keep or `-`?
-
-Yours:
 
 Food Systems Microbiomes 2025 title, now a question
 > What do sponge bacteria have in common with the food?

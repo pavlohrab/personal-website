@@ -57,8 +57,11 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 {
 	const home = page('');
 	const nav = home.slice(home.indexOf('<nav'), home.indexOf('</nav>'));
-	for (const r of ['/projects/', '/tools/', '/publications/', '/outreach/', '/news/', '/beyond/', '/contact/', '/cv/'])
+	for (const r of ['/projects/', '/tools/', '/publications/', '/outreach/', '/news/', '/contact/', '/cv/'])
 		check(nav.includes(`href="${r}"`), `nav link to ${r} missing`);
+	check(!nav.includes('href="/beyond/"'), 'Beyond is still in the nav');
+	const foot = home.slice(home.indexOf('<footer'));
+	check(foot.includes('href="/beyond/"'), 'footer link to /beyond/ missing');
 	check(/data-search-open/.test(nav), 'nav search button (data-search-open) missing');
 	check(/\.icon-btn\[hidden\]\s*\{\s*display:\s*none/.test(allCss), 'hidden icon buttons still display (menu button visible on desktop)');
 	check(!home.includes('Set in Atkinson Hyperlegible') && !home.includes('class="signals"'), 'colophon or signals row still shown');

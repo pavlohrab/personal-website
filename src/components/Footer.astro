@@ -2,11 +2,12 @@
 import { socialLinks } from '../socialLinks';
 
 const currentYear = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
 ---
 
 <footer data-pagefind-ignore class="ruled">
 	<div class="foot-l">
-		<p>&copy; {currentYear} Pavlo Hrab</p>
+		<p>&copy; {currentYear} Pavlo Hrab · <a href={`${base}beyond/`} class="social">Beyond the lab</a></p>
 	</div>
 	<ul class="socials">
 		{socialLinks.map(({ href, label }) => (
