@@ -3,57 +3,122 @@ import Icon from '../../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
-// Generate static paths for all adventures
 export async function getStaticPaths() {
-	const adventures = await getCollection('adventures');
-	return adventures.map(adventure => ({
-		params: { slug: adventure.id },
-		props: { entry: adventure }
-	}));
+	const trips = (await getCollection('adventures')).filter((t) => !t.data.draft);
+	return trips.map((trip) => ({ params: { slug: trip.id }, props: { entry: trip } }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const { title, location, description, date, images = [] } = entry.data;
+const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="post-header">
-				<div class="breadcrumb">
-					<a href={`${import.meta.env.BASE_URL}beyond/adventures/`}><Icon icon="arrow-left" size="0.95em" /> Back to Adventures</a>
-				</div>
+<BaseLayout title={title} description={description}>
+	<main class="trip">
+		<header class="trip-head">
+			<a class="back" href={`${base}beyond/`}><Icon icon="arrow-left" size="0.95em" /> Beyond the lab</a>
+			<h1>{title}</h1>
+			<p class="meta"><b>{location}</b>{date && <span>{date}</span>}</p>
+		</header>
 
-				{entry.data.date && (
-					<span class="post-date">{entry.data.date}</span>
-				)}
-				<h1 class="post-title">{entry.data.title}</h1>
-				<p class="post-subtitle">{entry.data.location}</p>
-			</header>
+		<article class="trip-text">
+			<Content />
+		</article>
 
-			<main class="post-content">
-				<div class="content-section">
-					<Content />
-				</div>
-			</main>
-		</div>
-	</div>
+		{images.length > 0 && (
+			<div class="gallery">
+				{images.map((img, i) => (
+					<figure>
+						<img
+							src={`${base}images/trips/${img.src}`}
+							alt={img.alt}
+							loading={i < 2 ? 'eager' : 'lazy'}
+							decoding="async"
+						/>
+						<figcaption><b>{String.fromCharCode(97 + i)}.</b> {img.alt}.</figcaption>
+					</figure>
+				))}
+			</div>
+		)}
+	</main>
 </BaseLayout>
 
-<script>
-	// Smart back button: go to referring page if from same site, otherwise fallback to adventures list
-	const backLink = document.querySelector('.breadcrumb a');
-	if (backLink) {
-		backLink.addEventListener('click', (e) => {
-			const referrer = document.referrer;
-			const currentDomain = window.location.origin;
-
-			// If user came from somewhere on our site, go back in history
-			if (referrer && referrer.startsWith(currentDomain)) {
-				e.preventDefault();
-				window.history.back();
-			}
-			// Otherwise, let the default href handle it (goes to /beyond/adventures/)
-		});
+<style>
+	.trip {
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		padding-top: 48px;
 	}
-</script>
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		font-size: var(--fs-small);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	h1 {
+		margin-top: 22px;
+		font-size: var(--fs-title);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	.meta {
+		margin-top: 22px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		font-size: var(--fs-small);
+		color: var(--mute);
+		font-variant-numeric: tabular-nums;
+	}
+	.meta b {
+		color: var(--ink);
+	}
+	.trip-text {
+		max-width: 42.5rem;
+		margin-top: 32px;
+	}
+	.trip-text :global(p) {
+		margin-bottom: 16px;
+		text-wrap: pretty;
+	}
+	.gallery {
+		margin: 40px 0 80px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 40px 32px;
+		align-items: start;
+	}
+	figure {
+		margin: 0;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 2px solid var(--blue);
+	}
+	figcaption {
+		margin-top: 10px;
+		max-width: 60ch;
+		font-size: var(--fs-small);
+		line-height: 1.45;
+		color: var(--mute);
+	}
+	figcaption b {
+		color: var(--ink);
+	}
+	@media (max-width: 900px) {
+		.trip {
+			padding: 32px var(--gutter) 0;
+		}
+		.gallery {
+			grid-template-columns: 1fr;
+			gap: 32px;
+		}
+	}
+</style>

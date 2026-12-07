@@ -1,0 +1,76 @@
+---
+/**
+ * Trips as a grid: the first photo, the title, the dates and one line.
+ * Used on Beyond the lab and on /beyond/adventures/.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	trips: CollectionEntry<'adventures'>[];
+}
+
+const { trips } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ul class="trips">
+	{trips.map((t) => {
+		const cover = t.data.cover ? { src: t.data.cover } : t.data.images?.[0];
+		return (
+			<li>
+				<a href={`${base}beyond/adventures/${t.id}/`}>
+					{cover && <img src={`${base}images/trips/${cover.src}`} alt="" loading="lazy" decoding="async" />}
+					<h3>{t.data.title}</h3>
+					<p class="when">{t.data.location}{t.data.date && ` · ${t.data.date}`}</p>
+					<p class="what">{t.data.description}</p>
+				</a>
+			</li>
+		);
+	})}
+</ul>
+
+<style>
+	.trips {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 40px 32px;
+	}
+	a {
+		display: block;
+		color: var(--ink);
+		text-decoration: none;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border: 2px solid var(--blue);
+	}
+	h3 {
+		margin-top: 14px;
+		font-size: 1.125rem;
+		color: var(--blue);
+	}
+	a:hover h3 {
+		text-decoration: underline;
+		text-decoration-color: var(--orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+	.when {
+		margin-top: 4px;
+		font-size: var(--fs-small);
+		color: var(--mute);
+		font-variant-numeric: tabular-nums;
+	}
+	.what {
+		margin-top: 6px;
+		font-size: var(--fs-small);
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+</style>

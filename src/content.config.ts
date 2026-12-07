@@ -105,7 +105,9 @@ export const collections = {
 			category: z.enum(['field-work', 'hiking', 'travel', 'personal']).default('travel'),
 			date: z.string().optional(), // e.g., "Summer 2023"
 			publishedDate: z.coerce.date().optional(),
-			images: z.array(z.string()).optional(),
+			// Photos shown as a grid under the text; alt doubles as the legend.
+			images: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
+			cover: z.string().optional(), // photo on the trip card; defaults to the first image
 			draft: z.boolean().default(false),
 		}),
 	}),

@@ -155,6 +155,48 @@ const backLabel = 'Projects';
 	.prose :global(img) {
 		border: 2px solid var(--blue);
 	}
+	/* Multi-panel figure written in Markdown: panels a-d in a 2 x 2 grid, one legend below. */
+	.prose :global(.panels) {
+		margin: 28px 0 32px;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.prose :global(.panel) {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		border: 2px solid var(--blue);
+		background: var(--paper-2);
+		overflow: hidden;
+	}
+	.prose :global(.panel img),
+	.prose :global(.panel video) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border: 0;
+	}
+	.prose :global(.pl) {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		padding: 2px 8px;
+		background: var(--paper);
+		color: var(--ink);
+		font-size: var(--fs-small);
+		font-weight: 700;
+	}
+	.prose :global(.panels figcaption) {
+		grid-column: 1 / -1;
+		font-size: var(--fs-small);
+		line-height: 1.45;
+		color: var(--mute);
+	}
+	.prose :global(.panels figcaption b) {
+		color: var(--ink);
+	}
 	@media (max-width: 900px) {
 		.project {
 			padding: 0 var(--gutter);
@@ -163,6 +205,15 @@ const backLabel = 'Projects';
 </style>
 
 <script>
+	// Looping clips stay still for people who ask for reduced motion.
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll('.prose video[autoplay]').forEach((v) => {
+			v.removeAttribute('autoplay');
+			(v as HTMLVideoElement).pause();
+			v.setAttribute('controls', '');
+		});
+	}
+
 	// Smart back button: go to referring page if from same site, otherwise fallback to projects list
 	const backLink = document.querySelector('.back');
 	if (backLink) {

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogCard from '../components/cards/BlogCard.astro';
+import TripList from '../components/TripList.astro';
 
 // Get latest thoughts and adventures from collections
 const latestThoughts = (await getCollection('thoughts'))
@@ -20,7 +21,7 @@ const latestAdventures = (await getCollection('adventures'))
 		const dateB = b.data.publishedDate ? new Date(b.data.publishedDate).getTime() : 0;
 		return dateB - dateA;
 	})
-	.slice(0, 3); // Show latest 3
+	.slice(0, 4);
 ---
 
 <BaseLayout title="Beyond the lab" description="Water polo, hiking with a tent and sci-fi.">
@@ -79,25 +80,11 @@ const latestAdventures = (await getCollection('adventures'))
 				</section>
 				)}
 
-				<!-- Travel & Adventures -->
+				<!-- Trips -->
 				{latestAdventures.length > 0 && (
 				<section class="travel-section">
-					<div class="section-header-with-link">
-						<h2 class="section-title">Trips</h2>
-						{latestAdventures.length > 0 && <a href={`${import.meta.env.BASE_URL}beyond/adventures/`} class="view-all-link">All</a>}
-					</div>
-					{latestAdventures.length > 0 ? (
-						<div class="travel-grid">
-							{latestAdventures.map(adventure => (
-								<BlogCard
-									date={adventure.data.location}
-									title={adventure.data.title}
-									excerpt={adventure.data.description}
-									href={`${import.meta.env.BASE_URL}beyond/adventures/${adventure.id}/`}
-								/>
-							))}
-						</div>
-					) : null}
+					<h2 class="section-title">Trips</h2>
+					<TripList trips={latestAdventures} />
 				</section>
 				)}
 			</main>

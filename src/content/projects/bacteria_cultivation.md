@@ -27,3 +27,15 @@ I then ran the isolation myself, as a year-long cultivation study with long incu
 
 We obtained 263 isolates from three phyla, <i class='taxon'>Actinomycetota</i>, <i class='taxon'>Bacteroidota</i> and <i class='taxon'>Pseudomonadota</i>, and nine of them are previously undescribed species. Incubation time mattered more than the carbon source. The dominant symbionts, <i class='taxon'>Acidobacteriota</i> among them, did not grow. A metabolic model of one <i class='taxon'>Acidobacteriota</i> MAG suggests they need lysine, heme and pyrimidines.
 
+
+## Imaging the plates
+
+Bacteria from marine sponges are mostly colorless and almost transparent, so they are very hard to see on a plate. They need light from the side. I put the plate in a cylinder of carton and lit it with a ring light made for TikTok streamers.
+
+<figure class="panels">
+<div class="panel"><span class="pl">a</span><img src="/images/cultivation/plate-by-hand.webp" alt="A plate held by hand under the room light" loading="lazy" /></div>
+<div class="panel"><span class="pl">b</span><img src="/images/cultivation/imaging-setup.webp" alt="Pavlo at the bench with the carton cylinder and the ring light" loading="lazy" /></div>
+<div class="panel"><span class="pl">c</span><img src="/images/cultivation/plate-imaged.webp" alt="A plate imaged in the setup, with the colonies visible" loading="lazy" /></div>
+<div class="panel"><span class="pl">d</span><video src="/images/cultivation/plate-light.mp4" poster="/images/cultivation/plate-light.webp" autoplay muted loop playsinline aria-label="A plate under the ring light as it changes color"></video></div>
+<figcaption><b>Figure 2.</b> (a) A plate photographed by hand, with the colonies almost invisible. (b) The setup, a carton cylinder and a ring light. (c) A plate imaged in the setup. (d) The ring light can also change color.</figcaption>
+</figure>
