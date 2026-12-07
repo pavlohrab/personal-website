@@ -186,6 +186,11 @@ orange plate behind the portrait, which reads as a second ink printed slightly o
 - **Side project card**: blue frame, small two-ink emblem, title, one line.
 - **Publication**: numbered reference, orange number, Pavlo's name in bold, title as the link.
 - **News row**: date in mute, title in bold; a news post uses the page title style and figure legends.
+- **Timeline** (Talks and CV): a vertical ruler, the same blue rule with 8px and 40px ticks as the
+  section dividers, runs down the left of the list. Each entry hangs on a 16px node: an open blue
+  circle by default, filled blue for the current CV position. On Talks, each year starts with the big
+  blue year number and an orange disc overprinted on the ruler, and a short tick links each node to
+  its date.
 - **CV entry**: title and date on one line, organisation in blue, bullets, "Related" links.
 - **Search palette**: blue frame, input row with Search and Ask tabs, results with section and summary,
   keyboard hints at the foot.
