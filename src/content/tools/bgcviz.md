@@ -1,6 +1,6 @@
 ---
 title: "BGCViz"
-description: "Six BGC prediction tools disagree about where the clusters are. BGCViz shows you the overlap on a circular genome plot, so you can see what everything agrees on and what only one tool found."
+description: "Compares the BGC predictions of six tools, antiSMASH among them, and shows on a circular genome plot where they agree and where only one tool found a cluster."
 role: author
 stack: ["R", "Shiny", "BioCircos", "antiSMASH"]
 signals: ["tests", "packaged", "docs", "released", "live demo"]
@@ -17,6 +17,6 @@ featured: true
 tags: ["method:BGC mining", "method:visualization", "data:genomes"]
 ---
 
-BGCViz compares biosynthetic gene cluster annotations from antiSMASH, PRISM, SEMPI, DeepBGC, RRE-Finder and ARTS by their genomic coordinates, and renders the agreements and disagreements as an interactive BioCircos plot. Regions found by several tools and regions found by only one are both immediately visible.
+BGCViz compares BGC annotations from antiSMASH, PRISM, SEMPI, DeepBGC, RRE-Finder and ARTS by their genome coordinates and draws them on an interactive BioCircos plot. Regions found by several tools and regions found by only one tool are both visible.
 
-Built as a R package and deployed as a hosted Shiny app that needs no installation.
+It is an R package and also runs as a hosted Shiny app, so no installation is needed.

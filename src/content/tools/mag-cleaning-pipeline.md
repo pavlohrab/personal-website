@@ -1,6 +1,6 @@
 ---
 title: "MAG Cleaning Pipeline"
-description: "Nextflow pipeline that takes a directory of metagenome-assembled genomes and returns a dereplicated, quality-filtered, taxonomically classified set"
+description: "A Nextflow pipeline that turns a folder of metagenome-assembled genomes into a clean, dereplicated set with GTDB-Tk taxonomy."
 role: author
 stack: ["Nextflow", "CheckM2", "GUNC", "dRep"]
 signals: []
@@ -15,4 +15,4 @@ scheme: acido
 tags: ["method:genome QC", "method:dereplication", "data:MAGs", "data:metagenomes"]
 ---
 
-`seqkit` statistics, mash-distance strain clustering with best-genome-per-cluster selection by N50, CheckM2 completeness and contamination filtering, GUNC chimerism removal, optional rRNA/tRNA filtering with Barrnap and tRNAscan-SE, dRep ANI dereplication, and GTDB-Tk classification.
+The steps are `seqkit` statistics, strain clustering by mash distance with the best genome per cluster chosen by N50, CheckM2 filtering on completeness and contamination, GUNC removal of chimeric genomes, optional rRNA and tRNA filtering with Barrnap and tRNAscan-SE, dRep dereplication by ANI, and GTDB-Tk classification.

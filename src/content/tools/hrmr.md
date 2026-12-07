@@ -1,6 +1,6 @@
 ---
 title: "hrmR"
-description: "High Resolution Melting analysis from raw RFU data"
+description: "A Shiny app for high resolution melting analysis from raw RFU data."
 role: author
 stack: ["R", "Shiny", "MBmca", "mclust"]
 signals: ["DOI", "released", "live demo"]
@@ -16,6 +16,6 @@ order: 7
 tags: ["method:statistics", "data:qPCR"]
 ---
 
-hrmR takes RFU melting data straight out of a Bio-Rad CFX machine (tested on the CFX96) and produces melting and derivative curves, plus genotype clustering with several algorithms to choose from: k-means, model-based clustering with mclust, and DBSCAN.
+hrmR takes RFU melting data exported from a Bio-Rad CFX machine (tested on the CFX96) and draws melting and derivative curves. Genotypes can be clustered with k-means, model-based clustering (mclust) or DBSCAN.
 
-Written because I needed it at the bench. Runs in the browser with no installation, or locally from the same source.
+I wrote it because I needed it at the bench. It runs in the browser with no installation, or locally from the same source.

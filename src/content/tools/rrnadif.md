@@ -1,6 +1,6 @@
 ---
 title: "rRNADif"
-description: "Measures how much a genome's own 16S rRNA copies disagree with each other, the intragenomic variability that silently distorts amplicon-based diversity estimates."
+description: "Measures how much the 16S rRNA copies within one genome differ from each other. This variation can bias diversity estimates from amplicon data."
 role: author
 stack: ["Python", "R", "Bash", "Maximum likelihood phylogenetics"]
 signals: ["DOI", "docs", "released"]
@@ -19,6 +19,6 @@ featured: true
 tags: ["method:phylogenetics", "data:genomes", "data:16S rRNA"]
 ---
 
-rRNADif extracts the 16S rRNA copies from a genome, builds a maximum likelihood tree from them, and uses branch length statistics as a variability measure, then compares that against a precomputed reference database of over 21,000 fully sequenced bacterial genomes. Custom reference databases can be built from any genome set.
+rRNADif extracts the 16S rRNA copies from a genome, builds a maximum likelihood tree from them and uses branch length statistics as a measure of variability. It compares the result with a precomputed reference database of more than 21,000 fully sequenced bacterial genomes. Custom reference databases can be built from any set of genomes.
 
-Written from scratch, with a hosted documentation site and an archived Zenodo release.
+I wrote it from scratch. It has a hosted documentation site and an archived Zenodo release.

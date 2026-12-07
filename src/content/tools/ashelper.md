@@ -13,6 +13,6 @@ order: 1
 tags: ["method:BGC mining", "method:visualization", "data:genomes"]
 ---
 
-Mapping biosynthetic gene clusters onto a tree is a routine step in genome mining, and it is routinely done by hand. `ashelper` takes an antiSMASH output directory, a BiG-SCAPE output directory and a Newick tree, and emits the iTOL dataset files needed to render BGC classes, counts and family membership as tree annotations.
+Mapping biosynthetic gene clusters onto a tree is a common step in genome mining, and it is usually done by hand. `ashelper` takes an antiSMASH output directory, a BiG-SCAPE output directory and a Newick tree, and writes the iTOL dataset files that show BGC classes, counts and family membership on the tree.
 
-Installable with `pip install .`, with a CLI entry point, a test suite, and a tagged release.
+It installs with `pip install .` and has a command line entry point, tests and a tagged release.

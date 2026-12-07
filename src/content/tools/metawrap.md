@@ -1,6 +1,6 @@
 ---
 title: "metaWRAP"
-description: "A widely used metagenome binning and analysis pipeline. I contributed a processing of nanopore reads"
+description: "A widely used pipeline for metagenome binning and analysis. I contributed processing of nanopore reads."
 role: contributor
 stack: ["Python", "Bash", "Metagenomics"]
 signals: []
@@ -14,4 +14,4 @@ order: 8
 tags: ["method:binning", "data:metagenomes"]
 ---
 
-metaWRAP is a community pipeline for metagenomic assembly, binning, bin refinement and reassembly. I added a nanopore reads mapping at the reassembly step
+metaWRAP is a community pipeline for metagenomic assembly, binning, bin refinement and reassembly. I added mapping of nanopore reads at the reassembly step.

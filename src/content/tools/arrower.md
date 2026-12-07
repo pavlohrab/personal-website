@@ -1,6 +1,6 @@
 ---
 title: "Arrower"
-description: "Draws gene cluster arrow diagrams from a GenBank file as SVG. I revived an abandoned Python 2 script: ported it to Python 3, gave it a real CLI, and added category-based arrow coloring with a legend."
+description: "Draws arrow diagrams of gene clusters from a GenBank file as SVG. I ported the abandoned Python 2 script to Python 3, gave it a proper command line and added arrow coloring by category, with a legend."
 role: contributor
 stack: ["Python 3", "Biopython", "SVG"]
 signals: []
@@ -14,6 +14,6 @@ order: 9
 tags: ["method:BGC mining", "method:visualization", "data:genomes"]
 ---
 
-Arrower turns a GenBank file into a publication-ready SVG of a biosynthetic gene cluster, the arrow diagram every natural-product paper needs. The original had been untouched since 2016 and still ran on Python 2.
+Arrower draws a biosynthetic gene cluster from a GenBank file as an SVG arrow diagram. The original script had not been updated since 2016 and still ran on Python 2.
 
-I ported it to Python 3, replaced the hand-rolled flag parsing with a proper `argparse` CLI (including writing straight to a file rather than piping stdout), and added the feature it was missing: coloring arrows by category (Pfam domains, gene class, whatever you supply in an annotation file) with an automatically drawn legend, plus manual per-gene color overrides. Coloring is optional; with no annotation file the arrows stay grey. Documented and given a `requirements.txt`.
+I ported it to Python 3 and replaced the hand-written flag parsing with an `argparse` command line, which can also write straight to a file. I added coloring of arrows by category, such as Pfam domain or gene class, from an annotation file, with the legend drawn automatically. Single genes can also be given their own color. Without an annotation file the arrows stay grey. The repository now has documentation and a `requirements.txt`.

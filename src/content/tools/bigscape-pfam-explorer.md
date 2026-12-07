@@ -1,6 +1,6 @@
 ---
 title: "bigscape-pfam-explorer"
-description: "Point it at a BiG-SCAPE database and a Pfam domain, and it tells you which domains travel with it across BGC families."
+description: "Takes a BiG-SCAPE database and a Pfam domain, and shows which other domains occur with it across BGC families."
 role: author
 stack: ["R", "Shiny", "SQLite", "BiG-SCAPE"]
 signals: []
@@ -13,4 +13,4 @@ order: 5
 tags: ["method:BGC mining", "method:comparative genomics", "data:genomes"]
 ---
 
-This app joins the region, GenBank, connected-component, family and domain-hit tables. It attemp to answer a one question: whether given a target Pfam domain, what else co-occurs with it, how often, and how does that pattern distribute across BiG-SCAPE families and connected components?
+This app joins the region, GenBank, connected-component, family and domain-hit tables. For a target Pfam domain it tries to answer which other domains co-occur with it, how often, and how this pattern is distributed across BiG-SCAPE families and connected components.
