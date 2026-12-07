@@ -107,18 +107,17 @@
 	content: "";
 	position: absolute;
 	inset: 0 0 auto 0;
-	height: 14px;
+	height: 8px;
 	background:
-		linear-gradient(var(--blue), var(--blue)) top / 100% 2px no-repeat,
-		repeating-linear-gradient(90deg, var(--blue) 0 2px, transparent 2px 40px) top / 100% 14px no-repeat,
-		repeating-linear-gradient(90deg, var(--blue) 0 1px, transparent 1px 8px) top / 100% 7px no-repeat;
+		linear-gradient(var(--ruler), var(--ruler)) top / 100% 1px no-repeat,
+		repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 40px) top / 100% 8px no-repeat;
 }
 
 .section-title {
 	position: relative;
 	font-size: var(--fs-section-sm);
 	line-height: 1.05;
-	color: var(--blue);
+	color: var(--ink);
 	margin: 0 0 1.75rem;
 	padding-top: 2.5rem;
 }
