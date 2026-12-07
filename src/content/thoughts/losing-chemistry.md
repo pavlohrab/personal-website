@@ -1,9 +1,9 @@
 ---
 title: "We are losing chemistry we have not read yet"
 date: "December 2026"
+draft: true
 excerpt: "Why the loss of sponge chemistry in warming seas worries me more than the loss of human languages."
 publishedDate: 2026-12-07
-draft: false
 ---
 
 Living between Ukrainian, English and Dutch, I notice every day that some words do not carry over. They can be explained, but the explanation is a long sentence where the original was one word. A language is a set of shortcuts its speakers built over centuries. When it goes, the shortcuts go with it.

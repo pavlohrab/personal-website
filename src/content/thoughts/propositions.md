@@ -28,7 +28,7 @@ We like to think we pick partners for their science. But first we have to meet t
 
 ## 5. Every language lost is a way of thinking lost with it
 
-A language is not a cage. You can think almost anything in any language. But each language makes some differences easy to see and some connections easy to make. It is a lens. When a language dies, people do not lose the ability to think. The world loses one way of seeing it sharper, and the knowledge stored in that lens. More on this in [We are losing chemistry we have not read yet](/beyond/thoughts/losing-chemistry/).
+A language is not a cage. You can think almost anything in any language. But each language makes some differences easy to see and some connections easy to make. It is a lens. When a language dies, people do not lose the ability to think. The world loses one way of seeing it sharper, and the knowledge stored in that lens.
 
 ## 6. The hidden cost of digital convenience is the unpaid labor it transfers to the public
 
