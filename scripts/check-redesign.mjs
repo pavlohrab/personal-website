@@ -235,6 +235,16 @@ check(/<i class=['"]taxon['"]>Acidobacteriota<\/i>/.test(page('projects/marine-a
 check(!html.some((p) => /[a-z0-9.]+@pavlohrab\.com/i.test(read(p))), 'an @pavlohrab.com address is in the page source');
 check(/contact\[at\]/.test(page('contact')), 'contact page does not show the [at] address');
 
+// Published photos and clips carry no camera metadata: no EXIF block, no GPS, no phone model.
+{
+	const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
+	for (const f of walk('public/images')) {
+		const buf = readFileSync(f);
+		if (/\.(webp|jpe?g|png)$/i.test(f)) check(!buf.includes(Buffer.from('Exif\0\0')), `${f} still has EXIF metadata`);
+		if (/\.(mp4|webm)$/i.test(f)) check(!/location|xiaomi|com\.android/i.test(buf.toString('latin1')), `${f} still has location or device metadata`);
+	}
+}
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);
