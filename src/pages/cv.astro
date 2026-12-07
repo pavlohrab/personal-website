@@ -129,6 +129,7 @@ function relatedFor(key: string) {
 						<li><a href="#teaching-experience" class="toc-link">Teaching</a></li>
 						<li><a href="#awards" class="toc-link">Awards & Honors</a></li>
 						<li><a href="#languages" class="toc-link">Languages</a></li>
+						<li><a href="#hobbies" class="toc-link">Hobbies</a></li>
 					</ul>
 				</nav>
 
@@ -452,6 +453,26 @@ function relatedFor(key: string) {
 							<p class="skill-items">Beginner (A1)</p>
 						</div>
 					</div>
+				</section>
+
+				<!-- Hobbies Section -->
+				<section id="hobbies" class="cv-section">
+					<h2 class="section-title">Hobbies</h2>
+					<div class="skills-grid">
+						<div class="skill-category">
+							<h3 class="skill-category-title">Water polo and swimming</h3>
+							<p class="skill-items">Five years of water polo in Ukraine, then in Wageningen. Now I swim.</p>
+						</div>
+						<div class="skill-category">
+							<h3 class="skill-category-title">Hiking with a tent</h3>
+							<p class="skill-items">Northern Sweden, Iceland and Norway.</p>
+						</div>
+						<div class="skill-category">
+							<h3 class="skill-category-title">Reading sci-fi</h3>
+							<p class="skill-items">Currently Adrian Tchaikovsky's <i>Children of Time</i>.</p>
+						</div>
+					</div>
+					<p class="section-intro">More on <a href={`${import.meta.env.BASE_URL}beyond/`}>Beyond the lab</a>.</p>
 				</section>
 
 			</main>
@@ -839,6 +860,10 @@ function relatedFor(key: string) {
 
 	.software-stack {
 		color: var(--mute);
+	}
+
+	#hobbies .section-intro {
+		margin-top: 1.5rem;
 	}
 
 	.software-links {
