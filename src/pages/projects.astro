@@ -2,88 +2,96 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/cards/ProjectCard.astro';
-import Section from '../components/Section.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import Grid from '../components/Grid.astro';
 
-// Get all projects and sort by order
+const base = import.meta.env.BASE_URL;
 const allProjects = await getCollection('projects');
 
 // Every research project is listed here; `featured` only decides the homepage.
-const researchProjects = allProjects
-	.filter(p => p.data.category === 'research')
-	.sort((a, b) => a.data.order - b.data.order);
-const sideProjects = allProjects
-	.filter(p => p.data.category === 'side')
-	.sort((a, b) => a.data.order - b.data.order);
+const groups = [
+	{ title: 'Research', items: allProjects.filter((p) => p.data.category === 'research') },
+	{ title: 'Side projects', items: allProjects.filter((p) => p.data.category === 'side') },
+].map((g) => ({ ...g, items: g.items.sort((a, b) => a.data.order - b.data.order) }));
 ---
 
 <BaseLayout
 	title="Projects"
 	description="Research projects on marine microbiomes and natural products, and side projects."
 >
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="page-header">
-				<h1 class="page-title">Projects</h1>
-				<p class="page-subtitle">
-					What I'm working on, and what came out of it. The software is on the
-					<a href={`${import.meta.env.BASE_URL}tools/`}>Tools</a> page.
-				</p>
-			</header>
+	<main class="projects">
+		<header class="head">
+			<h1>Projects</h1>
+			<p class="sub">
+				What I'm working on, and what came out of it. The software is on the <a href={`${base}tools/`}>Tools</a> page.
+			</p>
+		</header>
 
-			<main class="projects-content stack gap-15 lg:gap-20">
-				<Section>
-					<SectionHeader title="Research" />
-					<Grid variant="projects">
-						{researchProjects.map(project => (
-							<ProjectCard
-								title={project.data.title}
-								status={project.data.status}
-								meta={project.data.meta}
-								description={project.data.description}
-								scheme={project.data.scheme}
-								legend={project.data.legend}
-								statusLabel={project.data.statusLabel}
-								tags={project.data.tags}
-								links={project.data.links}
-								href={`/projects/${project.id}/`}
-								featured={project.data.featured}
-							/>
-						))}
-					</Grid>
-				</Section>
-
-				<Section>
-					<SectionHeader title="Side projects" />
-					<Grid variant="projects">
-						{sideProjects.map(project => (
-							<ProjectCard
-								title={project.data.title}
-								status={project.data.status}
-								meta={project.data.meta}
-								description={project.data.description}
-								scheme={project.data.scheme}
-								legend={project.data.legend}
-								statusLabel={project.data.statusLabel}
-								tags={project.data.tags}
-								links={project.data.links}
-								href={`/projects/${project.id}/`}
-								featured={project.data.featured}
-							/>
-						))}
-					</Grid>
-				</Section>
-			</main>
-		</div>
-	</div>
+		{groups.map((g) => (
+			<section class="sec ruled">
+				<h2>{g.title}</h2>
+				<div class="grid">
+					{g.items.map((p) => (
+						<ProjectCard
+							title={p.data.title}
+							status={p.data.status}
+							description={p.data.description}
+							href={`${base}projects/${p.id}/`}
+							scheme={p.data.scheme}
+							legend={p.data.legend}
+							statusLabel={p.data.statusLabel}
+						/>
+					))}
+				</div>
+			</section>
+		))}
+	</main>
 </BaseLayout>
 
 <style>
-	/* Page-specific: Projects content width */
-	.projects-content {
-		max-width: var(--width-content);
-		margin-inline: auto;
+	.projects {
+		width: 100%;
+		max-width: calc(1200px + 4rem);
+		margin: 0 auto;
+		padding: 0 2rem;
+	}
+	.head {
+		padding: 16px 0 64px;
+	}
+	h1 {
+		font-size: var(--fs-title);
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+	.sub {
+		margin-top: 18px;
+		max-width: 62ch;
+	}
+	.sec {
+		padding: 64px 0 80px;
+	}
+	h2 {
+		margin-bottom: 36px;
+		font-size: var(--fs-section);
+		line-height: 1.05;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 56px 40px;
+	}
+	@media (max-width: 1000px) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 640px) {
+		.projects {
+			padding: 0 1.25rem;
+		}
+		.grid {
+			grid-template-columns: 1fr;
+		}
+		h2 {
+			font-size: var(--fs-section-sm);
+		}
 	}
 </style>
-

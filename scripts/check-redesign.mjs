@@ -67,6 +67,23 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	check(!home.includes('pavlo-hero.jpg'), 'old hero photo still used');
 }
 
+// --- Task 5: projects index and detail ----------------------------------
+{
+	const pr = page('projects');
+	check(/<h2[^>]*>Research<\/h2>/.test(pr) && /<h2[^>]*>Side projects<\/h2>/.test(pr), '/projects/ needs Research and Side projects sections');
+	for (const slug of ['bacteria_cultivation', 'acido_biosynhtetic_potential', 'marine-acido-host', 'dedenne', 'airpcr', 'vuurtoren']) {
+		const d = page(`projects/${slug}`);
+		check(/<figure[^>]*>[\s\S]*role="img"[\s\S]*Figure 1\.[\s\S]*<\/figure>/.test(d), `/projects/${slug}/ missing Figure 1 with scheme`);
+	}
+	const acido = page('projects/acido_biosynhtetic_potential');
+	check(/class="btn btn-primary"[^>]*href="https:\/\/doi.org\/10.1099\/mgen.0.001877"|href="https:\/\/doi.org\/10.1099\/mgen.0.001877"[^>]*class="btn btn-primary"/.test(acido), 'Acidobacteriota page: paper link is not the primary button');
+	check(/<h2[^>]*>The problem<\/h2>/.test(acido), 'Acidobacteriota page prose missing');
+	for (const slug of ['bgcviz', 'rrnadif', 'masters-thesis', 'undergraduate-research']) {
+		const d = page(`projects/${slug}`);
+		if (d) check(!/<figure class="fig/.test(d), `/projects/${slug}/ has an empty figure`);
+	}
+}
+
 // --- Craft floor: no one-sided accent bars -----------------------------
 check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
 

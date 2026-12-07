@@ -1,118 +1,163 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Scheme from '../../components/schemes/Scheme.astro';
+import StatusMark from '../../components/StatusMark.astro';
 
-// Generate static paths for all projects
 export async function getStaticPaths() {
 	const projects = await getCollection('projects');
-	return projects.map(project => ({
+	return projects.map((project) => ({
 		params: { slug: project.id },
-		props: { entry: project }
+		props: { entry: project },
 	}));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-
-// Status label mapping
-const statusLabel = entry.data.status === 'ongoing' ? 'Ongoing' :
-                    entry.data.status === 'released' ? 'Released' :
-                    entry.data.status === 'preparation' ? 'Publication in preparation' : 'Complete';
+const { title, description, meta, status, statusLabel, tags, links, scheme, legend } = entry.data;
+const backLabel = entry.data.category === 'side' ? 'Side projects' : 'Research';
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="project-header">
-				<div class="breadcrumb">
-					<a href={`${import.meta.env.BASE_URL}projects/`}>← Back to Projects</a>
+<BaseLayout title={title} description={description}>
+	<main class="project">
+		<header class="proj-head">
+			<a class="back" href={`${import.meta.env.BASE_URL}projects/`}>← {backLabel}</a>
+			<h1>{title}</h1>
+			<p class="sum">{description}</p>
+			<div class="meta">
+				<span><b>{meta}</b></span>
+				<StatusMark status={status} label={statusLabel} />
+				{tags.length > 0 && <span>{tags.join(' · ')}</span>}
+			</div>
+			{links && links.length > 0 && (
+				<div class="links">
+					{links.map((link, i) => (
+						<a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']} href={link.href} target="_blank" rel="noopener noreferrer">
+							{link.label}
+						</a>
+					))}
 				</div>
+			)}
+		</header>
 
-				<div class="project-status-header">
-					<span class={`project-status ${entry.data.status}`}>{statusLabel}</span>
-				</div>
+		{scheme && (
+			<figure class="fig ruled">
+				<div class="fig-svg"><Scheme id={scheme} /></div>
+				{legend && <figcaption><b>Figure 1.</b> {legend}</figcaption>}
+			</figure>
+		)}
 
-				<h1 class="project-title">{entry.data.title}</h1>
-				<p class="project-subtitle">{entry.data.description}</p>
-			</header>
-
-			<main class="project-content">
-				<div class="meta-section">
-					<div class="project-info">
-						<div class="info-item">
-							<strong>Timeline:</strong> {entry.data.meta}
-						</div>
-						{entry.data.publishedDate && (
-							<div class="info-item">
-								<strong>Published:</strong> {new Date(entry.data.publishedDate).toLocaleDateString('en-US', {
-									year: 'numeric',
-									month: 'long',
-									day: 'numeric'
-								})}
-							</div>
-						)}
-					</div>
-
-					{entry.data.tags && entry.data.tags.length > 0 && (
-						<div class="tags">
-							{entry.data.tags.map(tag => (
-								<span class="tag">{tag}</span>
-							))}
-						</div>
-					)}
-
-					{entry.data.links && entry.data.links.length > 0 && (
-						<div class="project-links">
-							{entry.data.links.map(link => (
-								<a href={link.href} class="project-link-btn" target="_blank" rel="noopener noreferrer">
-									{link.label}
-								</a>
-							))}
-						</div>
-					)}
-				</div>
-
-				<div class="content-section">
-					<Content />
-				</div>
-			</main>
-		</div>
-	</div>
+		<article class:list={['prose', { 'no-fig': !scheme }]}>
+			<Content />
+		</article>
+	</main>
 </BaseLayout>
 
 <style>
-	.project-status-header {
-		margin-bottom: 1rem;
+	.project {
+		width: 100%;
+		max-width: calc(1200px + 4rem);
+		margin: 0 auto;
+		padding: 0 2rem;
 	}
-
-	.project-status {
-		display: inline-block;
-		padding: 0.375rem 1rem;
-		border-radius: var(--radius-tag);
-		font-size: var(--text-sm);
-		font-weight: 600;
+	.proj-head {
+		padding: 16px 0 56px;
 	}
-
-	.project-status.ongoing,
-	.project-status.preparation {
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
+	.back {
+		font-size: var(--fs-small);
+		font-weight: 700;
+		text-decoration: none;
 	}
-
-	.project-status.complete {
-		background: var(--gray-600);
-		color: var(--gray-999);
+	h1 {
+		margin-top: 22px;
+		max-width: 18ch;
+		font-size: var(--fs-title);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		overflow-wrap: normal;
+		text-wrap: balance;
 	}
-
-	.project-status.released {
-		background: var(--accent-dark);
-		color: var(--gray-999);
+	.sum {
+		margin-top: 22px;
+		max-width: 62ch;
+		font-size: var(--fs-body);
+	}
+	.meta {
+		margin-top: 26px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 28px;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	.meta b {
+		color: var(--ink);
+	}
+	.links {
+		margin-top: 26px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.fig {
+		margin: 8px 0 24px;
+		padding: 40px 0 0;
+	}
+	.fig-svg {
+		max-width: 640px;
+		margin: 0 auto;
+	}
+	.fig figcaption {
+		max-width: 42.5rem;
+		margin: 18px auto 0;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	.fig figcaption b {
+		color: var(--ink);
+	}
+	.prose {
+		max-width: 42.5rem; /* about 68ch of body text; the figure legend shares the edge */
+		margin: 0 auto 72px;
+	}
+	.prose.no-fig {
+		padding-top: 24px;
+	}
+	.prose :global(h2) {
+		margin: 44px 0 12px;
+		font-size: 1.875rem;
+		letter-spacing: -0.01em;
+	}
+	.prose :global(h3) {
+		margin: 28px 0 8px;
+		font-size: var(--fs-item);
+	}
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin-bottom: 16px;
+	}
+	.prose :global(ul),
+	.prose :global(ol) {
+		padding-left: 1.25rem;
+	}
+	.prose :global(li) {
+		margin-bottom: 6px;
+	}
+	.prose :global(img) {
+		border: 2px solid var(--blue);
+	}
+	@media (max-width: 900px) {
+		.project {
+			padding: 0 1.25rem;
+		}
 	}
 </style>
 
 <script>
 	// Smart back button: go to referring page if from same site, otherwise fallback to projects list
-	const backLink = document.querySelector('.breadcrumb a');
+	const backLink = document.querySelector('.back');
 	if (backLink) {
 		backLink.addEventListener('click', (e) => {
 			const referrer = document.referrer;
