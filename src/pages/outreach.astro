@@ -62,7 +62,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 					{years.map((year) => (
 						<div class="timeline-section">
 							<div class="year-marker">
-								<span class="year">{year}</span>
+								<h2 class="year">{year}</h2>
 							</div>
 
 							<div class="events-group">
@@ -83,7 +83,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 											</span>
 											<h3 class="event-title">{event.data.title}</h3>
 											{event.data.authors && (
-												<p class="event-authors" set:html={event.data.authors}></p>
+												<p class="event-authors authors" set:html={event.data.authors}></p>
 											)}
 											<p class="event-venue">{event.data.venue}</p>
 											<p class="event-location">{event.data.location}</p>
@@ -358,6 +358,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 		mix-blend-mode: var(--blend);
 	}
 	.year {
+		margin: 0;
 		font-size: var(--fs-year);
 		font-weight: 700;
 		line-height: 1;
@@ -368,7 +369,7 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 	.event-card {
 		position: relative;
 		display: grid;
-		grid-template-columns: 120px 1fr;
+		grid-template-columns: 160px 1fr;
 		gap: 20px;
 		padding: 20px 0;
 	}
@@ -397,6 +398,8 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 	}
 	.event-date {
 		padding-top: 2px;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
 		font-size: var(--fs-small);
 		color: var(--mute);
 	}

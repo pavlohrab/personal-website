@@ -156,6 +156,49 @@ check(!/\.page-title\s*\{\s*font-size:\s*var\(--text-3xl\)/.test(allCss) && !/\.
 // --- Craft floor: no one-sided accent bars -----------------------------
 check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
 
+// --- Consistency round (2026-12-07) -------------------------------------
+// T1: one page header, no legacy stack scaffold.
+for (const r of ['tools', 'beyond', 'contact', 'cv', 'projects', 'publications', 'outreach', 'news']) {
+	const h = page(r);
+	check(/class="page-header/.test(h) && /class="page-title/.test(h), `/${r}/ does not use the shared page header`);
+	check(!/stack gap-20/.test(h), `/${r}/ still wraps in the legacy stack scaffold`);
+}
+// T2: legacy routes redirect.
+for (const [from, to] of [['projects/bgcviz', '/tools/#bgcviz'], ['projects/rrnadif', '/tools/#rrnadif'], ['projects/software', '/tools/'], ['projects/featured', '/projects/'], ['projects/archive', '/projects/']]) {
+	const h = page(from);
+	check(h.includes('http-equiv="refresh"') && h.includes(to), `/${from}/ is not a redirect to ${to}`);
+}
+// T3: tools as a ruled list with a year column; deep-link ids kept.
+{
+	const t = page('tools');
+	check(!/project-card/.test(t) && !/class="tag"/.test(t), '/tools/ still renders cards and tags');
+	check(/class="tool-year/.test(t), '/tools/ has no year column');
+	for (const id of ['ashelper', 'bgcviz', 'mag-cleaning-pipeline', 'pfam-tools']) check(t.includes(`id="${id}"`), `/tools/ lost deep-link id ${id}`);
+}
+// T4: one author marker; en-dash ranges; Talks date does not wrap.
+check(/\.authors[^{]*strong[^{]*\{[^}]*background-color/.test(allCss), 'no shared .authors strong marker');
+for (const r of ['', 'publications', 'outreach']) check(/class="[^"]*\bauthors\b/.test(page(r)), `/${r}/ authors do not use the shared .authors class`);
+check(!/\d{4} - [A-Z][a-z]{2} \d{4}/.test(page('cv')), 'CV date ranges still use a spaced hyphen');
+check(/\.event-date[^{]*\{[^}]*white-space:\s*nowrap/.test(allCss), 'Talks dates can wrap');
+// T5: footer on the wrap gutter; 404 offers a way on.
+check(!/footer[^{]*\{[^}]*calc\(100% - 4rem\)/.test(allCss), 'footer gutter differs from .wrapper');
+check((read(join(DIST, '404.html')).match(/href="\/(projects|tools|publications|cv)\//g) || []).length >= 3, '404 offers no section links');
+// T6: CV jump control on the system.
+{
+	const cvRaw = readFileSync('src/pages/cv.astro', 'utf8');
+	check(!/▼/.test(cvRaw) && !/--accent-regular|--gray-999|--radius-tag/.test(cvRaw), 'CV still uses legacy tokens or a Unicode arrow');
+}
+// T7: no legacy gray tokens on Beyond and Contact.
+for (const f of ['src/pages/beyond.astro', 'src/pages/contact.astro']) check(!/var\(--gray-/.test(readFileSync(f, 'utf8')), `${f} still uses legacy --gray- tokens`);
+// T8: copy and semantics.
+check(!walk('src/content/projects', '.md').concat(walk('src/content/tools', '.md')).some((f) => readFileSync(f, 'utf8').includes('—')), 'em-dash in project or tool copy');
+{
+	const o = page('outreach');
+	const firstH2 = o.indexOf('<h2'), firstH3 = o.indexOf('<h3');
+	check(firstH2 > -1 && firstH2 < firstH3, '/outreach/ skips from h1 to h3');
+}
+check(/\.page-subtitle[^{]*\{[^}]*text-wrap:\s*pretty/.test(allCss), 'page subtitles have no text-wrap: pretty');
+
 if (failures.length) {
 	console.error(`check-redesign: ${failures.length} failed\n - ` + failures.join('\n - '));
 	process.exit(1);

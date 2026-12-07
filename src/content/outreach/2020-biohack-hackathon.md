@@ -1,5 +1,5 @@
 ---
-title: "Biohack Europe. (Elixir Biohackaton Europe)"
+title: "Biohack Europe. (Elixir BioHackathon Europe)"
 type: hackathon
 venue: "Online"
 location: "Paris, France"

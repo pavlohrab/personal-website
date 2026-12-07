@@ -17,7 +17,8 @@ const currentYear = new Date().getFullYear();
 </footer>
 <style>
 	footer {
-		width: calc(100% - 4rem);
+		/* Same gutter as .wrapper. */
+		width: calc(100% - 2 * var(--gutter));
 		max-width: 1200px;
 		margin: auto auto 0;
 		padding: 2rem 0 3rem;

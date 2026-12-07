@@ -24,8 +24,8 @@ const latestAdventures = (await getCollection('adventures'))
 ---
 
 <BaseLayout title="Beyond Research" description="Personal interests and hobbies outside the lab">
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
+	<div>
+		<div class="wrapper">
 			<header class="page-header">
 				<h1 class="page-title">Beyond Research</h1>
 				<p class="page-subtitle">Life outside the lab: hobbies, interests, and adventures</p>
@@ -134,82 +134,56 @@ const latestAdventures = (await getCollection('adventures'))
 	.hobbies-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 1.5rem;
+		gap: 1.5rem 2rem;
 	}
 
+	/* Not links, so no frames: a hairline over each, like the CV skills. */
 	.hobby-card {
-		padding: 1.5rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
-		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-	}
-
-	.hobby-card:hover {
-		box-shadow: var(--shadow-sm);
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--rule);
 	}
 
 	.hobby-card h3 {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
-		margin: 0 0 0.5rem;
+		font-size: var(--fs-body);
+		color: var(--ink);
+		margin: 0 0 0.4rem;
 	}
 
 	.hobby-card p {
-		font-size: var(--text-base);
-		color: var(--gray-300);
+		color: var(--mute);
 		line-height: 1.6;
 		margin: 0;
+		text-wrap: pretty;
 	}
 
-	/* Page-specific: Fun Facts (unique to this page) */
 	.facts-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-		gap: 1rem;
+		gap: 1rem 2rem;
 	}
 
 	.fact-item {
-		padding: 1rem 1.25rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
-		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
-		transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
-	}
-
-	.fact-item:hover {
-		border-left-color: var(--accent-regular);
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--rule);
 	}
 
 	.fact-item p {
-		font-size: var(--text-base);
-		color: var(--gray-300);
+		color: var(--mute);
 		margin: 0;
 		line-height: 1.5;
+		text-wrap: pretty;
 	}
 
 	/* Coming Soon placeholder */
 	.coming-soon {
 		padding: 3rem 2rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
 		text-align: center;
-		border: 2px dashed var(--gray-800);
+		border: 1px dashed var(--rule);
 	}
 
 	.coming-soon p {
-		font-size: var(--text-lg);
-		color: var(--gray-400);
+		font-size: var(--fs-body);
+		color: var(--mute);
 		margin: 0;
 		font-style: italic;
 	}

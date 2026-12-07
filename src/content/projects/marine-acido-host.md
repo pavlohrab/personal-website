@@ -20,7 +20,7 @@ Marine sponges and corals are full of Acidobacteriota. The obvious question is w
 
 ## What I did
 
-I assembled a set of 488 marine Acidobacteriota genomes spanning 16 families, annotated them against Pfam, and built a QC-filtered domain presence/absence matrix — the feature table that everything downstream runs on. The tooling for that step is open source as [pfam_tools](https://github.com/pavlohrab/pfam_tools): a pyhmmer-based scanner, an overlap-resolving matrix builder, and GO/GO-Slim annotation.
+I assembled a set of 488 marine Acidobacteriota genomes spanning 16 families, annotated them against Pfam, and built a QC-filtered domain presence/absence matrix, the feature table that everything downstream runs on. The tooling for that step is open source as [pfam_tools](https://github.com/pavlohrab/pfam_tools): a pyhmmer-based scanner, an overlap-resolving matrix builder, and GO/GO-Slim annotation.
 
 From there the question becomes a statistical one: which domains are enriched in host-associated lineages once shared ancestry is accounted for, and can a model separate host-associated from free-living genomes on genomic features alone. I combine phylogenomic reconstruction with random forest models and enrichment testing to answer it.
 

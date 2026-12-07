@@ -6,7 +6,8 @@ import Scheme from '../../components/schemes/Scheme.astro';
 import StatusMark from '../../components/StatusMark.astro';
 
 export async function getStaticPaths() {
-	const projects = await getCollection('projects');
+	// Software entries live on /tools/; their old URLs redirect there (astro.config.mjs).
+	const projects = (await getCollection('projects')).filter((p) => p.data.category !== 'software');
 	return projects.map((project) => ({
 		params: { slug: project.id },
 		props: { entry: project },

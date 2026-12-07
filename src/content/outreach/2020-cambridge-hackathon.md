@@ -1,5 +1,5 @@
 ---
-title: "Сambridge bioinformatics hackaton"
+title: "Cambridge bioinformatics hackathon"
 type: hackathon
 venue: "Online"
 location: "Cambridge, England (online)"

@@ -11,6 +11,7 @@
    column, an auto-margined main would otherwise shrink and center. */
 .wrapper > main {
 	width: 100%;
+	margin-bottom: 5rem;
 }
 
 /* Contact: a ruled label/value list, the footer's link style. */
@@ -69,6 +70,7 @@
 	font-size: var(--fs-body);
 	color: var(--mute);
 	max-width: 62ch;
+	text-wrap: pretty;
 	margin: 0;
 }
 
@@ -862,4 +864,15 @@ a:hover .read-more::after,
 	.mobile-hide {
 		display: none;
 	}
+}
+
+/* Author lists (publications, talks, home): my name in ink, bold, on a light
+   blue marker, so it is found at a glance. */
+.authors strong {
+	color: var(--ink);
+	font-weight: 700;
+	padding: 0 0.2em;
+	background-color: color-mix(in srgb, var(--blue) 16%, transparent);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
 }

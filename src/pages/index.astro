@@ -127,7 +127,7 @@ const news = (await getCollection('news'))
 						{publications.map((pub) => (
 							<li>
 								<div>
-									<span set:html={pub.data.authors} /> ({pub.data.year}).{' '}
+									<span class="authors" set:html={pub.data.authors} /> ({pub.data.year}).{' '}
 									{pub.data.url ? <a href={pub.data.url}>{pub.data.title}.</a> : <b>{pub.data.title}.</b>}{' '}
 									<i>{pub.data.venue}</i>.
 								</div>

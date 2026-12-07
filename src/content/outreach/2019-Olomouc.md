@@ -1,5 +1,5 @@
 ---
-title: "4th Advanced in silico Drug design workshop/hackaton "
+title: "4th Advanced in silico Drug design workshop/hackathon "
 type: workshop
 venue: ' Palacky University Olomouc'
 location: "Olomouc, Czech Republic"

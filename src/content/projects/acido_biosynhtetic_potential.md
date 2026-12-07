@@ -21,7 +21,7 @@ statusLabel: "Published in Microbial Genomics, 2026"
 
 ## The problem
 
-Acidobacteriota are everywhere — soil, sediment, marine sponges — but almost none have been isolated, so nearly everything we know about them comes from metagenome-assembled genomes. Individual studies had hinted at real biosynthetic potential, but nobody had looked across biomes at once, which is the comparison that tells you whether that potential is a soil story or a general one.
+Acidobacteriota are everywhere (soil, sediment, marine sponges), but almost none have been isolated, so nearly everything we know about them comes from metagenome-assembled genomes. Individual studies had hinted at real biosynthetic potential, but nobody had looked across biomes at once, which is the comparison that tells you whether that potential is a soil story or a general one.
 
 ## What I did
 

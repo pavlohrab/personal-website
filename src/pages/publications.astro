@@ -34,7 +34,7 @@ const groups = [
 										<p class="pub-title">
 											{href ? <a href={href} target="_blank" rel="noopener">{pub.data.title}</a> : pub.data.title}
 										</p>
-										<p class="pub-authors" set:html={pub.data.authors} />
+										<p class="pub-authors authors" set:html={pub.data.authors} />
 										<p class="pub-venue">
 											<i>{pub.data.venue}</i>
 											{pub.data.doi && <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener">doi:{pub.data.doi}</a>}
@@ -88,10 +88,14 @@ const groups = [
 		color: var(--ink);
 		text-wrap: pretty;
 	}
+	/* The title is the link to the paper: a quiet underline says so. */
 	.pubs .pub-title a {
 		color: var(--ink);
 		font-weight: 700;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-color: var(--rule);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
 	}
 	.pubs .pub-title a:hover,
 	.pubs .pub-title a:focus-visible {
@@ -105,15 +109,6 @@ const groups = [
 		font-size: var(--fs-small);
 		line-height: 1.55;
 		color: var(--mute);
-	}
-	/* My name: ink, bold, on a light blue marker. */
-	.pub-authors :global(strong) {
-		color: var(--ink);
-		font-weight: 700;
-		padding: 0 0.2em;
-		background-color: color-mix(in srgb, var(--blue) 16%, transparent);
-		-webkit-box-decoration-break: clone;
-		box-decoration-break: clone;
 	}
 	.pub-venue {
 		margin-top: 0.3rem;

@@ -1,7 +1,7 @@
 ---
 title: "Website is up!"
 date: "November 2025"
-description: "Lauched a pesonal website!"
+description: "Launched a personal website!"
 publishedDate: 2025-11-15
 draft: false
 ---

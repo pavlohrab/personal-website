@@ -1,9 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Grid from '../components/Grid.astro';
-import Section from '../components/Section.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 
 const allTools = (await getCollection('tools'))
 	.filter(t => !t.data.draft)
@@ -25,8 +22,8 @@ for (const tool of allTools) {
 	title="Tools"
 	description="Open-source tools and pipelines for microbial genomics: Nextflow pipelines, Python packages, and R/Shiny apps."
 >
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
+	<div>
+		<div class="wrapper">
 			<header class="page-header">
 				<h1 class="page-title">Tools</h1>
 				<p class="page-subtitle">
@@ -35,83 +32,65 @@ for (const tool of allTools) {
 				</p>
 			</header>
 
-			<main class="projects-content stack gap-15 lg:gap-20">
-				<Section>
-					<SectionHeader title="Software" />
-					<Grid variant="projects">
-						{authored.map(tool => (
-							<article class="project-card tool-card" id={tool.id}>
-								{tool.data.image && (
-									<div class="tool-figure">
-										<img
-											src={tool.data.image}
-											alt={tool.data.imageAlt ?? tool.data.title}
-											loading="lazy"
-										/>
-									</div>
-								)}
-
-								<div class="project-header">
-									<h3 class="project-title">{tool.data.title}</h3>
-									<span class="project-meta tool-year">{tool.data.year}</span>
-								</div>
-
-								<p class="project-description">{tool.data.description}</p>
-
-								{tool.data.signals.length > 0 && (
-									<div class="tool-signals">
-										{tool.data.signals.map(signal => (
-											<span class="tag">{signal}</span>
+			<main class="tools-page">
+				<section>
+					<h2 class="section-title">Software</h2>
+					<ol class="tool-list">
+						{authored.map((tool) => (
+							<li class="tool-row" id={tool.id}>
+								<span class="tool-year">{tool.data.year}</span>
+								<div class="tool-body">
+									<h3 class="tool-title">{tool.data.title}</h3>
+									<p class="tool-desc">{tool.data.description}</p>
+									<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
+									{tool.data.project && projectTitles.has(tool.data.project) && (
+										<p class="tool-origin">
+											Built for <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
+										</p>
+									)}
+									<p class="tool-links">
+										{tool.data.links.map((link, i) => (
+											<>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={link.href} target="_blank" rel="noopener">{link.label}</a></>
 										))}
-									</div>
-								)}
-
-								<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
-
-								{tool.data.project && projectTitles.has(tool.data.project) && (
-									<p class="tool-origin">
-										Built for{' '}
-										<a href={`/projects/${tool.data.project}/`}>
-											{projectTitles.get(tool.data.project)}
-										</a>
 									</p>
-								)}
-
-								<div class="project-links">
-									{tool.data.links.map(link => (
-										<a href={link.href} class="project-link" target="_blank" rel="noopener">
-											{link.label}
-										</a>
-									))}
 								</div>
-							</article>
+								{tool.data.image && (
+									<img class="tool-shot" src={tool.data.image} alt={tool.data.imageAlt ?? tool.data.title} loading="lazy" />
+								)}
+							</li>
 						))}
-					</Grid>
-				</Section>
+					</ol>
+				</section>
 
 				{contributed.length > 0 && (
-					<Section>
-						<SectionHeader title="Contributions" />
-						<Grid variant="projects-compact">
-							{contributed.map(tool => (
-								<article class="project-card compact tool-card contribution" id={tool.id}>
-									<div class="project-header">
-										<h3 class="project-title">{tool.data.title}</h3>
-										<span class="project-meta tool-year">{tool.data.year}</span>
-									</div>
-									<p class="project-description">{tool.data.description}</p>
+					<section>
+						<h2 class="section-title">Contributions</h2>
+						<ol class="tool-list">
+							{contributed.map((tool) => (
+								<li class="tool-row" id={tool.id}>
+								<span class="tool-year">{tool.data.year}</span>
+								<div class="tool-body">
+									<h3 class="tool-title">{tool.data.title}</h3>
+									<p class="tool-desc">{tool.data.description}</p>
 									<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
-									<div class="project-links">
-										{tool.data.links.map(link => (
-											<a href={link.href} class="project-link" target="_blank" rel="noopener">
-												{link.label}
-											</a>
+									{tool.data.project && projectTitles.has(tool.data.project) && (
+										<p class="tool-origin">
+											Built for <a href={`/projects/${tool.data.project}/`}>{projectTitles.get(tool.data.project)}</a>
+										</p>
+									)}
+									<p class="tool-links">
+										{tool.data.links.map((link, i) => (
+											<>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={link.href} target="_blank" rel="noopener">{link.label}</a></>
 										))}
-									</div>
-								</article>
+									</p>
+								</div>
+								{tool.data.image && (
+									<img class="tool-shot" src={tool.data.image} alt={tool.data.imageAlt ?? tool.data.title} loading="lazy" />
+								)}
+							</li>
 							))}
-						</Grid>
-					</Section>
+						</ol>
+					</section>
 				)}
 			</main>
 		</div>
@@ -119,46 +98,87 @@ for (const tool of allTools) {
 </BaseLayout>
 
 <style>
-	/* Deep-link target: the CV links to /tools/#ashelper etc. */
-	.tool-card {
+	.tools-page {
+		display: grid;
+		gap: 3rem;
+	}
+	/* Same row as a reference on /publications/: the year column first. */
+	.tool-list {
+		list-style: none;
+		padding: 0;
+		max-width: 64rem;
+	}
+	.tool-row {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr) 13rem;
+		gap: 0 2rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--rule);
+		/* Deep-link target: the CV links to /tools/#ashelper etc. */
 		scroll-margin-top: 2rem;
 	}
-	.tool-card.contribution {
-		border-color: var(--rule);
-	}
-	.tool-figure {
-		margin: -18px -20px 16px;
-		background-color: var(--paper-2);
-		border-bottom: 2px solid var(--blue);
-	}
-	.tool-figure img {
-		display: block;
-		width: 100%;
-		height: 12rem;
-		object-fit: cover;
-		object-position: center top;
-	}
-	.tool-signals {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		margin-bottom: 12px;
+	.tool-row:last-child {
+		border-bottom: 1px solid var(--rule);
 	}
 	.tool-year {
+		font-size: var(--fs-item);
+		font-weight: 700;
+		line-height: 1.3;
+		color: var(--blue);
+		font-variant-numeric: tabular-nums;
+	}
+	.tool-title {
+		font-family: var(--font-mono);
+		font-size: var(--fs-body);
+		line-height: 1.4;
+		color: var(--ink);
 		margin: 0;
-		white-space: nowrap;
-		font-size: var(--fs-label);
-		color: var(--mute);
 	}
-	.tool-stack {
-		font-size: var(--fs-label);
-		color: var(--mute);
-		margin: 0 0 12px;
-		line-height: 1.5;
+	.tool-desc {
+		margin-top: 0.4rem;
+		max-width: 62ch;
+		text-wrap: pretty;
 	}
+	.tool-stack,
 	.tool-origin {
-		font-size: var(--fs-label);
+		margin-top: 0.4rem;
+		font-size: var(--fs-small);
 		color: var(--mute);
-		margin: 0 0 16px;
+	}
+	.tool-links {
+		margin-top: 0.6rem;
+		font-size: var(--fs-small);
+	}
+	.tool-links .sep {
+		color: var(--mute);
+	}
+	/* Screenshots go to one ink: gray multiplied into the paper; in dark the
+	   paper is inverted and screened, so a white screenshot does not glare. */
+	.tool-shot {
+		grid-column: 3;
+		grid-row: 1;
+		width: 100%;
+		height: 8.5rem;
+		object-fit: cover;
+		object-position: center top;
+		border: 1px solid var(--rule);
+		filter: grayscale(1) contrast(1.1);
+		mix-blend-mode: multiply;
+	}
+	:global(.theme-dark) .tool-shot {
+		filter: grayscale(1) invert(1) contrast(1.1);
+		mix-blend-mode: screen;
+	}
+	@media (max-width: 50em) {
+		.tool-row {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+		.tool-shot {
+			grid-column: 1;
+			grid-row: auto;
+			margin-top: 0.75rem;
+			max-width: 20rem;
+		}
 	}
 </style>

@@ -103,8 +103,8 @@ function relatedFor(key: string) {
 	title="CV"
 	description="CV of Pavlo Hrab, microbiome scientist (PhD) working on marine microbiomes and natural products."
 >
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
+	<div>
+		<div class="wrapper">
 			<header class="page-header with-action">
 				<h1 class="page-title">Curriculum Vitae</h1>
 				<a href={`${import.meta.env.BASE_URL}pavlo-hrab-cv.pdf`} download class="btn btn-primary">Download CV (PDF)</a>
@@ -113,8 +113,8 @@ function relatedFor(key: string) {
 			<div class="cv-layout">
 				<!-- Table of Contents - Mobile Toggle -->
 				<button class="toc-toggle" id="toc-toggle">
-					<span>Jump to Section</span>
-					<span class="toggle-icon">▼</span>
+					<span>Jump to section</span>
+					<svg class="toggle-icon" viewBox="0 0 256 256" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20" d="M56 96l72 72 72-72"/></svg>
 				</button>
 
 				<!-- Table of Contents - Sidebar -->
@@ -156,7 +156,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">Postdoctoral researcher</h3>
-								<span class="entry-date">Jan 2026 - Nov 2026</span>
+								<span class="entry-date">Jan 2026–Nov 2026</span>
 							</div>
 							<p class="entry-location">Medema group, Bioinformatics group, Wageningen University & Research</p>
 							<div class="consortium-badge">
@@ -183,7 +183,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">PhD Candidate</h3>
-								<span class="entry-date">Jan 2022 - Dec 2025</span>
+								<span class="entry-date">Jan 2022–Dec 2025</span>
 							</div>
 							<p class="entry-location">Medema group & Detmer Sipkema lab, Bioinformatics group & Molecular Ecology group, Wageningen University & Research</p>
 							<div class="consortium-badge">
@@ -215,7 +215,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">Technical Support Specialist</h3>
-								<span class="entry-date">May 2021 - Oct 2021</span>
+								<span class="entry-date">May 2021–Oct 2021</span>
 							</div>
 							<p class="entry-location">Information System Development</p>
 							<ul class="entry-list">
@@ -225,7 +225,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">Laboratory Technician</h3>
-								<span class="entry-date">May 2020 - Dec 2020</span>
+								<span class="entry-date">May 2020–Dec 2020</span>
 							</div>
 							<p class="entry-location">Ivan Franko National University of Lviv</p>
 							<ul class="entry-list">
@@ -327,7 +327,7 @@ function relatedFor(key: string) {
 					<div class="timeline">
 						<div class="cv-entry">
 							<div class="entry-header">
-								<h3 class="entry-title">Ph.D. in Bioinformatics and Microbiology</h3>
+								<h3 class="entry-title">PhD in Bioinformatics and Microbiology</h3>
 								<span class="entry-date">Defended 12 Nov 2026</span>
 							</div>
 							<p class="entry-location">Wageningen University & Research</p>
@@ -337,7 +337,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">M.Sc. in Genetics and Biotechnology</h3>
-								<span class="entry-date">Sep 2019 - Dec 2020</span>
+								<span class="entry-date">Sep 2019–Dec 2020</span>
 							</div>
 							<p class="entry-location">Ivan Franko National University of Lviv</p>
 							<p class="entry-description">Diploma cum laude. Thesis: Genome of S.cyanogenus S136: secondary metabolism potential</p>
@@ -350,7 +350,7 @@ function relatedFor(key: string) {
 						<div class="cv-entry">
 							<div class="entry-header">
 								<h3 class="entry-title">B.Sc. in Biology</h3>
-								<span class="entry-date">2015 - 2019</span>
+								<span class="entry-date">2015–2019</span>
 							</div>
 							<p class="entry-location">Ivan Franko National University of Lviv</p>
 							<p class="entry-description">Thesis: Genetical control of morphogenesis in S.cyanogenus S136</p>
@@ -433,7 +433,7 @@ function relatedFor(key: string) {
 								<h3 class="entry-title">1st place</h3>
 								<span class="entry-date">2019</span>
 							</div>
-							<p class="entry-description">4th Advanced in silico Drug design workshop/hackaton 2019, Olomouc, Czech Republic</p>
+							<p class="entry-description">4th Advanced in silico Drug design workshop/hackathon 2019, Olomouc, Czech Republic</p>
 						</div>
 					</div>
 				</section>
@@ -476,11 +476,9 @@ function relatedFor(key: string) {
 		/* ---------- mobile: Jump to section ---------- */
 		if (tocToggle && !tocToggle.dataset.bound) {
 			tocToggle.dataset.bound = 'true';
-			const icon = tocToggle.querySelector('.toggle-icon');
 			const setOpen = (open: boolean) => {
 				tocNav.classList.toggle('toc-expanded', open);
 				tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-				if (icon) icon.textContent = open ? '▲' : '▼';
 			};
 			setOpen(false);
 			tocToggle.addEventListener('click', () => {
@@ -502,8 +500,7 @@ function relatedFor(key: string) {
 				if (!target) return;
 				e.preventDefault();
 				tocNav.classList.remove('toc-expanded');
-				const icon = tocToggle?.querySelector('.toggle-icon');
-				if (icon) icon.textContent = '▼';
+				tocToggle?.setAttribute('aria-expanded', 'false');
 				target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 				history.replaceState(null, '', id);
 			});
@@ -688,9 +685,7 @@ function relatedFor(key: string) {
 		position: sticky;
 		top: 2rem;
 		width: 250px;
-		padding: 0.25rem 0 0.25rem 1.25rem;
-		background-color: var(--paper);
-		border-left: 1px solid var(--rule);
+		padding: 0.25rem 0;
 		max-height: calc(100vh - 4rem);
 		overflow-y: auto;
 		z-index: 10;
@@ -793,7 +788,7 @@ function relatedFor(key: string) {
 	.availability {
 		font-size: var(--fs-small);
 		font-weight: 700;
-		color: var(--blue);
+		color: var(--ink);
 		margin-top: 0.75rem;
 	}
 
@@ -805,7 +800,7 @@ function relatedFor(key: string) {
 	}
 
 	.section-intro a {
-		color: var(--accent-regular);
+		color: var(--blue);
 	}
 
 	.subsection-title {
@@ -862,9 +857,9 @@ function relatedFor(key: string) {
 	   sweep from global.css. */
 	.software-links a,
 	.software-contributions a {
-		font-size: var(--text-sm);
+		font-size: var(--fs-small);
 		font-weight: 600;
-		color: var(--accent-regular);
+		color: var(--blue);
 	}
 
 	.cv-content .software-contributions a {
@@ -1037,7 +1032,7 @@ function relatedFor(key: string) {
 	}
 
 	.skill-items {
-		font-size: var(--text-base);
+		font-size: var(--fs-body);
 		color: var(--mute);
 		line-height: 1.6;
 	}
@@ -1059,11 +1054,11 @@ function relatedFor(key: string) {
 		}
 
 		.badge-label {
-			font-size: var(--text-xs);
+			font-size: var(--fs-caption);
 		}
 
 		.consortium-link {
-			font-size: var(--text-xs);
+			font-size: var(--fs-caption);
 			padding: 0.3rem 0.75rem;
 		}
 
@@ -1087,34 +1082,32 @@ function relatedFor(key: string) {
 		}
 
 		/* Show toggle button on mobile */
+		/* Outline, like the Talks filter: the filled button above is the PDF. */
 		.toc-toggle {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			width: 100%;
 			padding: 0.75rem 1rem;
-			background: var(--accent-regular);
-			color: var(--gray-999);
-			border: none;
-			border-radius: var(--radius-tag);
-			font-size: var(--text-base);
-			font-weight: 600;
+			background-color: var(--paper);
+			color: var(--blue);
+			border: 2px solid var(--blue);
+			font-size: var(--fs-small);
+			font-weight: 700;
 			cursor: pointer;
-			transition:
-		transform var(--theme-transition),
-		box-shadow var(--theme-transition),
-		background-color var(--theme-transition),
-		color var(--theme-transition);
 			margin-bottom: 0.5rem;
 		}
 
 		.toc-toggle:hover {
-			background: var(--accent-dark);
+			background-color: var(--paper-2);
 		}
 
 		.toggle-icon {
-			font-size: 0.875rem;
-			transition: transform 0.3s;
+			transition: transform 0.2s var(--collapse-ease, ease-out);
+		}
+
+		.toc-toggle[aria-expanded='true'] .toggle-icon {
+			transform: rotate(180deg);
 		}
 
 		/* Make TOC static on mobile - not fixed */
@@ -1146,10 +1139,10 @@ function relatedFor(key: string) {
 		}
 
 		.toc-link {
-			font-size: var(--text-sm);
+			font-size: var(--fs-small);
 			padding: 0.75rem;
 			text-align: left;
-			border-radius: var(--radius-tag);
+			
 		}
 
 		.toc-link:hover,
