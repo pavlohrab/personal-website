@@ -22,7 +22,3 @@ Then I ran the isolation experiments myself: a year-long, uninterrupted cultivat
 This is the project that most clearly needs both halves of my background. The prediction is worthless without someone willing to spend months at the bench, and the bench work is blind without the prediction.
 
 <!-- TODO: add the remaining numbers — how many isolates, which lineages, which predicted media worked. -->
-
-## Status
-
-Publication in preparation.

@@ -45,7 +45,7 @@ export const GET: APIRoute = async () => {
 	lines.push('## Projects');
 	for (const p of projects) {
 		lines.push(
-			`- ${clean(p.data.title)} [${p.data.status}, ${p.data.category}]: ${clean(p.data.description)}` +
+			`- ${clean(p.data.title)} [${p.data.status === 'preparation' ? 'publication in preparation' : p.data.status}, ${p.data.category}]: ${clean(p.data.description)}` +
 				(p.data.tags?.length ? ` (tags: ${p.data.tags.join(', ')})` : '')
 		);
 		const body = clean(p.body);
