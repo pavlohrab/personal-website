@@ -25,4 +25,3 @@ I sequenced and analyzed the <i class='taxon'>Geodia barretti</i> microbiome wit
 
 I then ran the isolation myself, as a year-long cultivation study with long incubations for slow-growing bacteria, followed by screening and molecular identification of what grew. Some of the isolates showed new physiological properties.
 
-<!-- TODO: add the remaining numbers: how many isolates, which lineages, which predicted media worked. -->

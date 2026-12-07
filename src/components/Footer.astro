@@ -7,7 +7,6 @@ const currentYear = new Date().getFullYear();
 <footer data-pagefind-ignore class="ruled">
 	<div class="foot-l">
 		<p>&copy; {currentYear} Pavlo Hrab</p>
-		<p class="colophon">Printed on screen in two inks, blue and orange. Set in Atkinson Hyperlegible.</p>
 	</div>
 	<ul class="socials">
 		{socialLinks.map(({ href, label }) => (
@@ -32,11 +31,6 @@ const currentYear = new Date().getFullYear();
 
 	footer p {
 		margin: 0;
-	}
-
-	.colophon {
-		font-size: var(--fs-label);
-		margin-top: 0.25rem;
 	}
 
 	.socials {

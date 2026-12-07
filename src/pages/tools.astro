@@ -29,8 +29,7 @@ for (const tool of all) {
 			<header class="page-header">
 				<h1 class="page-title">Tools</h1>
 				<p class="page-subtitle">
-					Open-source software I have built for microbial genomics: pipelines, packages and apps.
-					Everything here is on GitHub and documented.
+					Open-source software I have written for microbial genomics.
 				</p>
 			</header>
 
@@ -51,7 +50,6 @@ for (const tool of all) {
 								<h3 class="tool-name">{tool.data.title}</h3>
 								<p class="tool-year">
 									{tool.data.year}
-									{tool.data.signals.length > 0 && <span class="signals"> · {tool.data.signals.join(' · ')}</span>}
 								</p>
 								<p class="tool-desc" set:html={tool.data.description} />
 								<p class="tool-stack">{tool.data.stack.join(' · ')}</p>
@@ -155,10 +153,6 @@ for (const tool of all) {
 	}
 	.tool-main .tool-year {
 		font-size: var(--fs-small);
-	}
-	.signals {
-		font-weight: 400;
-		color: var(--mute);
 	}
 	.tool-desc {
 		margin-top: 0.5rem;

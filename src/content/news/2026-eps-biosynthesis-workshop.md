@@ -10,7 +10,7 @@ Spent an afternoon at the EPS workshop on biosynthesis of natural products, orga
 
 ![The workshop crowd](/assets/news/eps-biosynthesis-workshop/group.jpeg)
 
-We worked through different chemistries — Type I PKS, Type I NRPS, RiPPs and terpenes. Hands-on PKS/NRPS session with [Barbara](https://www.linkedin.com/in/barbara-terlouw-7893534b/) was the highlight for me!
+We worked through different chemistries: Type I PKS, Type I NRPS, RiPPs and terpenes. Hands-on PKS/NRPS session with [Barbara](https://www.linkedin.com/in/barbara-terlouw-7893534b/) was the highlight for me!
 
 ![Barbara teaching](/assets/news/eps-biosynthesis-workshop/barbara-teaching.jpeg)
 

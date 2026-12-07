@@ -61,7 +61,7 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 		check(nav.includes(`href="${r}"`), `nav link to ${r} missing`);
 	check(/data-search-open/.test(nav), 'nav search button (data-search-open) missing');
 	check(/\.icon-btn\[hidden\]\s*\{\s*display:\s*none/.test(allCss), 'hidden icon buttons still display (menu button visible on desktop)');
-	check(home.includes('Set in Atkinson Hyperlegible'), 'footer colophon missing');
+	check(!home.includes('Set in Atkinson Hyperlegible') && !home.includes('class="signals"'), 'colophon or signals row still shown');
 	check(!/>\s*Home\s*</.test(nav), 'nav still has a Home link');
 }
 

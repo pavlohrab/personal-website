@@ -21,7 +21,7 @@ const groups = [
 		<header class="page-header">
 			<h1 class="page-title">Projects</h1>
 			<p class="page-subtitle">
-				What I'm working on, and what came out of it. The software is on the <a href={`${base}tools/`}>Tools</a> page.
+				The software is on the <a href={`${base}tools/`}>Tools</a> page.
 			</p>
 		</header>
 
@@ -36,7 +36,6 @@ const groups = [
 							description={p.data.description}
 							href={`${base}projects/${p.id}/`}
 							scheme={p.data.scheme}
-							legend={p.data.legend}
 							statusLabel={p.data.statusLabel}
 						/>
 					))}

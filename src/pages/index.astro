@@ -18,7 +18,7 @@ const side = projects
 	.sort((a, b) => a.data.order - b.data.order);
 
 const tools = (await getCollection('tools'))
-	.sort((a, b) => a.data.order - b.data.order)
+	.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order)
 	.slice(0, 4);
 
 const publications = (await getCollection('publications'))
@@ -39,7 +39,7 @@ const news = (await getCollection('news'))
 				<h1 class="name"><span class="disc" aria-hidden="true"></span><span>Pavlo<br />Hrab</span></h1>
 				<p class="role">Microbiome scientist, PhD</p>
 				<p class="lede">
-					Microbiome scientist with a PhD in bioinformatics and microbiology from Wageningen University &amp; Research. In my PhD I studied bacteria living in marine sponges, mostly <i class="taxon">Acidobacteriota</i>, and the natural products they could make. I build pipelines and open-source tools in Nextflow, Python and R, and connect what the data predict to experiments at the bench.
+					Microbiome scientist with a PhD in bioinformatics and microbiology from Wageningen University &amp; Research. In my PhD I studied bacteria living in marine sponges, mostly <i class="taxon">Acidobacteriota</i>, and the natural products they could make. I build pipelines and open-source tools in Nextflow, Python and R.
 				</p>
 				<div class="acts">
 					<a class="btn btn-primary" href={`${base}projects/`}>See my research</a>
@@ -89,7 +89,6 @@ const news = (await getCollection('news'))
 							<li>
 								<div>
 									<a href={t.data.links?.[0]?.href ?? `${base}tools/`}>{t.data.title}</a>
-									<span set:html={t.data.description} />
 								</div>
 								<em>{t.data.stack[0]}</em>
 							</li>
