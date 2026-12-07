@@ -1,9 +1,9 @@
 ---
 title: "Propositions from my thesis"
 date: "November 2026"
+draft: true
 excerpt: "Seven short statements I defended with my PhD thesis, each with a few lines on why."
 publishedDate: 2026-11-12
-draft: false
 ---
 
 A Dutch PhD thesis comes with a list of propositions, short statements the candidate is ready to defend. The first two come from my thesis, the rest from life around it.
