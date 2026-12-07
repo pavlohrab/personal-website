@@ -8,7 +8,7 @@
 
 **Tech Stack:** Astro 5, plain CSS, Pagefind, Impeccable CLI (`/home/pavlo/.claude/skills/impeccable/scripts/impeccable`).
 
-**Spec:** `docs/superpowers/specs/2026-12-07-two-ink-redesign-design.md` (read it first; mocks in `.impeccable/mocks/riso-home.html` and `riso-project.html`, direction contract in `.impeccable/surfaces/src-pages-index-astro.md`).
+**Spec:** `docs/superpowers/specs/2026-12-07-two-ink-redesign-design.md` (read it first; mocks in `.impeccable/mocks/riso-home.html`, `riso-project.html` and `riso-elements.html` (every other element), design direction in `DESIGN.md`, direction contract in `.impeccable/surfaces/src-pages-index-astro.md`).
 
 ## Global Constraints
 - Palette, grid, type sizes and status-mark mapping exactly as in the spec's "Decided" section.
@@ -65,7 +65,17 @@ Each of these has an assertion in `scripts/check-redesign.mjs` or a named captur
 - [ ] Assertions: `/projects/` has sections "Research" and "Side projects" with cards carrying schemes; `/projects/acido_biosynhtetic_potential/` has `Figure 1.` legend, a "Read the paper" link to the DOI, and the prose sections.
 - [ ] Build + check → FAIL. Implement per `riso-project.html`; the Figure 1 legend comes from a new optional `figureLegend` frontmatter string. Build + check → PASS. Commit.
 
-### Task 6: Remaining pages
+### Task 6: Remaining pages (match `riso-elements.html`)
+Concrete targets, each from the elements sheet and DESIGN.md "Components":
+- `tools.astro`: tool cards (blue frame, screenshot with blue rule, title, one line, tags as blue outline labels).
+- `outreach.astro` (Talks): vertical ruler timeline with nodes, big blue year with orange disc, a short tick from node to date; type badges in two inks (invited solid blue, conference blue outline, poster solid orange, workshop orange outline, course dashed blue, hackathon dashed orange, writing dotted blue, volunteering and PhD trip dotted orange); filter dropdown restyled.
+- `cv.astro`: timeline on Work Experience, Education and Teaching (filled node for the current entry), organisation in blue, "Related" links; TOC sidebar in blue.
+- `publications.astro`: numbered references, orange numbers, title as link.
+- `news.astro` and `news/[slug].astro`: date rows; post title in page-title style, images as figures with "Figure." captions, quotes in an orange frame.
+- `SearchPalette.astro`: blue frame, Search/Ask tabs, results with section and summary, keyboard hints.
+- `404.astro`: "404" with the orange disc overprint and one button home.
+- `contact.astro`, `beyond.astro`, `beyond/**`: re-token, frames and buttons per DESIGN.md.
+
 **Files:** spot fixes in `src/pages/{tools,publications,outreach,cv,news,beyond,contact,404}.astro`, `src/pages/news/[slug].astro`, `src/pages/beyond/**`, `src/styles/components.css`.
 - [ ] Capture every page at 1440 and 390 in both themes into `.impeccable/review/pages/`. List what breaks (contrast, stray gray accents, old card shells, Fira Code remnants).
 - [ ] Add a check assertion per fixed defect class (for example: no `Fira Code` in built CSS; outreach badges meet 4.5:1 against their text color, computed in the checker). Build + check → FAIL, fix, PASS. Commit.
