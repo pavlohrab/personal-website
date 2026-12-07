@@ -1,6 +1,6 @@
 ---
 title: "MIBiG 4.0: advancing biosynthetic gene cluster curation through global collaboration"
-authors: " Mitja M Zdouc, Kai Blin, .... <strong>Pavlo Hrab</strong>,...  Tilmann Weber, Marnix H Medema"
+authors: "Zdouc, M. M., Blin, K., … <strong>Hrab, P.</strong>, … Weber, T., & Medema, M. H."
 venue: "Nucleic Acids Research 53(D1):D678–D690"
 year: 2025
 publishedDate: 2024-12-09

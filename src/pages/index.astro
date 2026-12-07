@@ -420,12 +420,15 @@ const news = (await getCollection('news'))
 			gap: 32px;
 			padding-bottom: 64px;
 		}
-		/* Phones: the portrait comes first, above the name. */
+		/* Phones: a small portrait first, so the name still shows on the first screen. */
 		.portrait {
 			order: -1;
 			width: 100%;
-			max-width: 240px;
+			max-width: 160px;
 			margin: 0 auto;
+		}
+		.portrait figcaption {
+			display: none;
 		}
 		.research,
 		.more {

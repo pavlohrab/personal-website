@@ -1,6 +1,6 @@
 ---
 title: "Genomic potential of <i class='taxon'>Streptomyces roseochromogenes</i> NRRL 3504 for the production of specialized metabolites: analysis in silico"
-authors: "Sofiia Melnyk, <strong>Pavlo Hrab</strong>, Bohdan Ostash"
+authors: "Melnyk, S., <strong>Hrab, P.</strong>, & Ostash, B."
 venue: "Visnyk of Lviv University Biological series"
 year: 2022
 publishedDate: 2023-11-10
