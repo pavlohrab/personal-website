@@ -739,6 +739,17 @@ function relatedFor(key: string) {
 		text-underline-offset: 4px;
 	}
 
+	/* The CV is long: section headings go without the ruler, so the page
+	   is not striped with them. A plain blue rule keeps the sections apart. */
+	.cv-section :global(.section-title) {
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--blue);
+	}
+
+	.cv-section :global(.section-title::before) {
+		display: none;
+	}
+
 	.cv-section {
 		padding-block: 1rem;
 	}
@@ -849,14 +860,11 @@ function relatedFor(key: string) {
 	.timeline::before {
 		content: '';
 		position: absolute;
-		left: 14px;
+		left: 21px;
 		top: 6px;
 		bottom: 6px;
-		width: 14px;
-		background:
-			linear-gradient(var(--blue), var(--blue)) left / 2px 100% no-repeat,
-			repeating-linear-gradient(180deg, var(--blue) 0 2px, transparent 2px 40px) left / 14px 100% no-repeat,
-			repeating-linear-gradient(180deg, var(--blue) 0 1px, transparent 1px 8px) left / 7px 100% no-repeat;
+		width: 2px;
+		background: var(--blue);
 	}
 
 	.cv-entry {

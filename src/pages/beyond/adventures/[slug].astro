@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
@@ -20,7 +21,7 @@ const { Content } = await render(entry);
 		<div class="wrapper stack gap-8 lg:gap-20">
 			<header class="post-header">
 				<div class="breadcrumb">
-					<a href={`${import.meta.env.BASE_URL}beyond/adventures/`}>← Back to Adventures</a>
+					<a href={`${import.meta.env.BASE_URL}beyond/adventures/`}><Icon icon="arrow-left" size="0.95em" /> Back to Adventures</a>
 				</div>
 
 				{entry.data.date && (

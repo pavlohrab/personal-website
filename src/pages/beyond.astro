@@ -60,10 +60,11 @@ const latestAdventures = (await getCollection('adventures'))
 				</section>
 
 				<!-- Blog/Thoughts Section -->
+				{latestThoughts.length > 0 && (
 				<section class="blog-section">
 					<div class="section-header-with-link">
 						<h2 class="section-title">Thoughts</h2>
-						{latestThoughts.length > 0 && <a href={`${import.meta.env.BASE_URL}beyond/thoughts/`} class="view-all-link">View All →</a>}
+						{latestThoughts.length > 0 && <a href={`${import.meta.env.BASE_URL}beyond/thoughts/`} class="view-all-link">All</a>}
 					</div>
 					{latestThoughts.length > 0 ? (
 						<div class="blog-list stack gap-6">
@@ -76,18 +77,16 @@ const latestAdventures = (await getCollection('adventures'))
 								/>
 							))}
 						</div>
-					) : (
-						<div class="coming-soon">
-							<p>Coming soon...</p>
-						</div>
-					)}
+					) : null}
 				</section>
+				)}
 
 				<!-- Travel & Adventures -->
+				{latestAdventures.length > 0 && (
 				<section class="travel-section">
 					<div class="section-header-with-link">
 						<h2 class="section-title">Trips</h2>
-						{latestAdventures.length > 0 && <a href={`${import.meta.env.BASE_URL}beyond/adventures/`} class="view-all-link">View All →</a>}
+						{latestAdventures.length > 0 && <a href={`${import.meta.env.BASE_URL}beyond/adventures/`} class="view-all-link">All</a>}
 					</div>
 					{latestAdventures.length > 0 ? (
 						<div class="travel-grid">
@@ -100,12 +99,9 @@ const latestAdventures = (await getCollection('adventures'))
 								/>
 							))}
 						</div>
-					) : (
-						<div class="coming-soon">
-							<p>Coming soon...</p>
-						</div>
-					)}
+					) : null}
 				</section>
+				)}
 
 				<!-- Fun Facts -->
 				<section class="facts-section">

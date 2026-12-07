@@ -111,9 +111,9 @@
 	   --width-content  grids of cards (projects, tools, beyond, contact)
 	   --width-reading  columns of text (CV, publications, talks, news)
 	   --width-wide     the two-column CV layout only */
-	--width-content: 70rem;
-	--width-reading: 65rem;
-	--width-wide: 90rem;
+	--width-content: 1200px;
+	--width-reading: 1200px;
+	--width-wide: 1200px;
 
 	/* Motion */
 	--theme-transition: 0.2s ease-in-out;
@@ -395,9 +395,15 @@ h5 {
 
 .wrapper {
 	width: 100%;
-	max-width: 83rem;
+	max-width: calc(1200px + 4rem);
 	margin-inline: auto;
-	padding-inline: 1.5rem;
+	padding-inline: 2rem;
+}
+
+@media (max-width: 900px) {
+	.wrapper {
+		padding-inline: 1.25rem;
+	}
 }
 
 .stack {

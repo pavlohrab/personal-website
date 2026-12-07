@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout title="Contact | Pavlo Hrab" description="Get in touch with Pavlo Hrab">
@@ -19,68 +18,20 @@ import Icon from '../components/Icon.astro';
 
 			<main class="contact-content">
 				<section class="contact-info">
-					<h2 class="section-title">Contact Information</h2>
+					<h2 class="section-title">Contact</h2>
 
-					<div class="contact-grid">
-						<div class="contact-card">
-							<Icon icon="paper-plane-tilt" size="2em" />
-							<h3>Email</h3>
-							<a href="mailto:contact@pavlohrab.com" class="contact-link">
-								contact[at]pavlohrab.com
-							</a>
-						</div>
-
-						<div class="contact-card">
-							<Icon icon="github-logo" size="2em" />
-							<h3>GitHub</h3>
-							<a href="https://github.com/pavlohrab" class="contact-link" target="_blank" rel="noopener">
-								github.com/pavlohrab
-							</a>
-						</div>
-
-						<div class="contact-card">
-							<Icon icon="linkedin-logo" size="2em" />
-							<h3>LinkedIn</h3>
-							<a href="https://linkedin.com/in/phrab" class="contact-link" target="_blank" rel="noopener">
-								linkedin.com/in/phrab
-							</a>
-						</div>
-
-						<div class="contact-card">
-							<Icon icon="orcid-logo" size="2em" />
-							<h3>ORCID</h3>
-							<a href="https://orcid.org/0000-0002-0742-8478" class="contact-link" target="_blank" rel="noopener">
-								0000-0002-0742-8478
-							</a>
-						</div>
-
-						<div class="contact-card">
-							<Icon icon="scholar-logo" size="2em" />
-							<h3>Google Scholar</h3>
-							<a href="https://scholar.google.com/citations?user=VKJQl6UAAAAJ" class="contact-link" target="_blank" rel="noopener">
-								View Profile
-							</a>
-						</div>
-
-						<div class="contact-card">
-							<Icon icon="researchgate-logo" size="2em" />
-							<h3>ResearchGate</h3>
-							<a href="https://researchgate.net/profile/Pavlo-Hrab-2" class="contact-link" target="_blank" rel="noopener">
-								View Profile
-							</a>
-						</div>
-					</div>
+					<ul class="contact-list">
+						<li><span class="k">Email</span><a href="mailto:contact@pavlohrab.com">contact[at]pavlohrab.com</a></li>
+						<li><span class="k">GitHub</span><a href="https://github.com/pavlohrab" target="_blank" rel="noopener">github.com/pavlohrab</a></li>
+						<li><span class="k">LinkedIn</span><a href="https://linkedin.com/in/phrab" target="_blank" rel="noopener">linkedin.com/in/phrab</a></li>
+						<li><span class="k">ORCID</span><a href="https://orcid.org/0000-0002-0742-8478" target="_blank" rel="noopener">0000-0002-0742-8478</a></li>
+						<li><span class="k">Google Scholar</span><a href="https://scholar.google.com/citations?user=VKJQl6UAAAAJ" target="_blank" rel="noopener">Profile</a></li>
+						<li><span class="k">ResearchGate</span><a href="https://researchgate.net/profile/Pavlo-Hrab-2" target="_blank" rel="noopener">Profile</a></li>
+						<li><span class="k">Location</span><span>Wageningen, the Netherlands. Bioinformatics Group, Wageningen University &amp; Research</span></li>
+					</ul>
 				</section>
 
-				<section class="location-section">
-					<h2 class="section-title">Location</h2>
-					<div class="location-card">
-						<p class="location-text">
-							<strong>Wageningen, the Netherlands</strong><br/>
-							Bioinformatics Group, Wageningen University & Research
-						</p>
-					</div>
-				</section>
+				
 
 				<section class="message-section">
 					<h2 class="section-title">What I'm open to</h2>
@@ -115,69 +66,13 @@ import Icon from '../components/Icon.astro';
 		gap: 4rem;
 	}
 
-	.contact-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 2rem;
-	}
 
-	.contact-card {
-		padding: 2rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
-		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.75rem;
-	}
 
-	.contact-card h3 {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
-		margin: 0;
-	}
 
-	.contact-link {
-		color: var(--gray-300);
-		text-decoration: none;
-		font-size: var(--text-base);
-		word-break: break-all;
-		/* background-size must stay in the transition or the sweep snaps
-		   instead of sweeping — the shorthand replaces the one on `a`. */
-		transition:
-			color var(--theme-transition),
-			background-size var(--sweep);
-	}
 
-	.contact-link:hover {
-		color: var(--accent-regular);
-	}
 
-	.location-card {
-		max-width: 40rem;
-		margin-inline: 0;
-		padding: 2rem;
-		background: var(--gray-999);
-		border-radius: var(--radius-surface);
-		border: 2px solid var(--blue);
-		box-shadow: var(--shadow-sm);
-		text-align: center;
-	}
 
-	.location-text {
-		font-size: var(--text-base);
-		color: var(--gray-300);
-		line-height: 1.8;
-		margin: 0;
-	}
 
-	.location-text strong {
-		color: var(--gray-0);
-		font-size: var(--text-lg);
-	}
 
 	.message-section {
 		margin-bottom: 2rem;
@@ -215,13 +110,7 @@ import Icon from '../components/Icon.astro';
 	}
 
 	@media (max-width: 50em) {
-				.contact-grid {
-			grid-template-columns: 1fr;
-		}
 
-		.contact-card {
-			padding: 1.5rem;
-		}
 	}
 
 	.response-time {

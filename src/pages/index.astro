@@ -171,7 +171,7 @@ const news = (await getCollection('news'))
 		grid-template-columns: 1fr 400px;
 		gap: 64px;
 		align-items: center;
-		padding: 24px 0 96px;
+		padding: 8px 0 48px;
 	}
 	.name {
 		position: relative;
@@ -203,6 +203,7 @@ const news = (await getCollection('news'))
 	.lede {
 		margin-top: 12px;
 		max-width: 62ch;
+		color: var(--ink);
 		font-size: var(--fs-body);
 	}
 	.acts {
@@ -253,7 +254,7 @@ const news = (await getCollection('news'))
 
 	/* Sections */
 	.sec {
-		padding: 80px 0;
+		padding: 64px 0 80px;
 	}
 	.sec-h {
 		display: flex;

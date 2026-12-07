@@ -102,6 +102,17 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 
 check(!/(^|[},\s])li a\s*[,{]/.test(css), 'global "li a" prose rule leaks into nav and search results');
 
+// --- Final review fixes --------------------------------------------------
+{
+	check(!/salinity gradient/.test(page('projects/masters-thesis')), "master's thesis page still shows placeholder research");
+	check(!/Coming soon/.test(page('beyond')), 'Beyond ships empty "Coming soon" boxes');
+	check(!html.some((p) => /←/.test(read(p))), 'Unicode arrow used as an icon');
+	check(/<ul class="contact-list/.test(page('contact')) && !/contact-card/.test(page('contact')), 'contact still a grid of icon cards');
+	check(/\.year-marker\[[^\]]*\]\s*\{[^}]*position:\s*sticky|\.year-marker\s*\{[^}]*position:\s*sticky/.test(allCss), 'Talks year does not stick on scroll');
+	check(/\.cv-section[^{]*\.section-title::?before[^{]*\{\s*display:\s*none/.test(allCss), 'CV section headings still carry rulers');
+	check(/\.lede\[[^\]]*\]\s*\{[^}]*color:\s*var\(--ink\)/.test(allCss), 'homepage lede not in ink');
+}
+
 // --- Craft floor: no one-sided accent bars -----------------------------
 check(!/border-(left|top):\s*(var\(--accent-bar\)|3px)\s+solid/.test(allCss), 'one-sided accent bar (side-tab) still in CSS');
 

@@ -335,10 +335,15 @@ const years = Object.keys(eventsByYear).map(Number).sort((a, b) => b - a);
 	.timeline-section + .timeline-section {
 		margin-top: 2.5rem;
 	}
+	/* The year sticks to the top while its talks scroll past. */
 	.year-marker {
-		position: relative;
+		position: sticky;
+		top: 0;
+		z-index: 5;
 		margin: 0 0 6px -44px;
-		padding-left: 44px;
+		padding: 10px 0 10px 44px;
+		background-color: var(--paper);
+		border-bottom: 1px solid var(--rule);
 	}
 	.year-marker::before {
 		content: '';
