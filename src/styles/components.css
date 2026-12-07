@@ -14,39 +14,6 @@
 	margin-bottom: 5rem;
 }
 
-/* Contact: a ruled label/value list, the footer's link style. */
-.contact-list {
-	list-style: none;
-	padding: 0;
-	max-width: 40rem;
-}
-.contact-list li {
-	display: grid;
-	grid-template-columns: 10rem 1fr;
-	gap: 16px;
-	padding: 14px 0;
-	border-top: 1px solid var(--rule);
-}
-.contact-list li:last-child {
-	border-bottom: 1px solid var(--rule);
-}
-.contact-list .k {
-	font-weight: 700;
-}
-.contact-list a {
-	font-weight: 700;
-	text-decoration: underline;
-	text-decoration-color: var(--orange);
-	text-decoration-thickness: 2px;
-	text-underline-offset: 4px;
-	background-image: none;
-}
-@media (max-width: 640px) {
-	.contact-list li {
-		grid-template-columns: 1fr;
-		gap: 2px;
-	}
-}
 
 .page-header {
 	padding-block: 1rem 3rem;

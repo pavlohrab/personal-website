@@ -1,108 +1,211 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const email = 'contact@pavlohrab.com';
+const profiles = [
+	{ icon: 'github-logo', label: 'GitHub', handle: 'pavlohrab', href: 'https://github.com/pavlohrab' },
+	{ icon: 'linkedin-logo', label: 'LinkedIn', handle: 'phrab', href: 'https://linkedin.com/in/phrab' },
+	{ icon: 'orcid-logo', label: 'ORCID', handle: '0000-0002-0742-8478', href: 'https://orcid.org/0000-0002-0742-8478' },
+	{ icon: 'scholar-logo', label: 'Google Scholar', handle: 'Pavlo Hrab', href: 'https://scholar.google.com/citations?user=VKJQl6UAAAAJ' },
+	{ icon: 'researchgate-logo', label: 'ResearchGate', handle: 'Pavlo-Hrab-2', href: 'https://researchgate.net/profile/Pavlo-Hrab-2' },
+] as const;
 ---
 
 <BaseLayout title="Contact | Pavlo Hrab" description="Get in touch with Pavlo Hrab">
 	<div>
 		<div class="wrapper">
-			<header class="page-header with-action">
-				<h1 class="page-title">Get in Touch</h1>
+			<header class="page-header">
+				<h1 class="page-title">Contact</h1>
 				<p class="page-subtitle">
 					Open to conversations about microbiome research roles, collaborations, and the tools I build.
 					Email is the surest way to reach me.
 				</p>
-				<a href="mailto:contact@pavlohrab.com" class="btn btn-primary">
-					Email Me
-				</a>
 			</header>
 
-			<main class="contact-content">
-				<section class="contact-info">
-					<h2 class="section-title">Contact</h2>
-
-					<ul class="contact-list">
-						<li><span class="k">Email</span><a href="mailto:contact@pavlohrab.com">contact[at]pavlohrab.com</a></li>
-						<li><span class="k">GitHub</span><a href="https://github.com/pavlohrab" target="_blank" rel="noopener">github.com/pavlohrab</a></li>
-						<li><span class="k">LinkedIn</span><a href="https://linkedin.com/in/phrab" target="_blank" rel="noopener">linkedin.com/in/phrab</a></li>
-						<li><span class="k">ORCID</span><a href="https://orcid.org/0000-0002-0742-8478" target="_blank" rel="noopener">0000-0002-0742-8478</a></li>
-						<li><span class="k">Google Scholar</span><a href="https://scholar.google.com/citations?user=VKJQl6UAAAAJ" target="_blank" rel="noopener">Profile</a></li>
-						<li><span class="k">ResearchGate</span><a href="https://researchgate.net/profile/Pavlo-Hrab-2" target="_blank" rel="noopener">Profile</a></li>
-						<li><span class="k">Location</span><span>Wageningen, the Netherlands. Bioinformatics Group, Wageningen University &amp; Research</span></li>
-					</ul>
-				</section>
-
-				
-
-				<section class="message-section">
-					<h2 class="section-title">What I'm open to</h2>
-					<div class="message-card">
-						<p>
-							<strong>Microbiome research roles.</strong> Metagenomics and metatranscriptomics, natural
-							products and genome mining, pipelines and tooling, in industry or in research.
-						</p>
-						<p>
-							<strong>Questions about the tools.</strong> If something I have written is useful to you, or
-							nearly does what you need and doesn't, tell me. Issues and feature requests are welcome on
-							GitHub, or by email if that is easier.
-						</p>
-						<p>
-							<strong>Collaborations.</strong> Microbiome bioinformatics, natural product discovery, and
-							anything that needs both a command line and a lab bench.
-						</p>
-						<p class="response-time">I usually reply within a few days.</p>
+			<main class="contact">
+				<section class="reach" aria-labelledby="email-label">
+					<p class="k" id="email-label">Email</p>
+					<p class="email"><a href={`mailto:${email}`}>contact@<wbr />pavlohrab.com</a></p>
+					<div class="acts">
+						<a class="btn btn-primary" href={`mailto:${email}`}>Write an email</a>
+						<button class="btn btn-outline" type="button" id="copy-email" data-email={email}>Copy address</button>
+						<span class="copied" id="copy-status" role="status"></span>
 					</div>
+					<p class="reply">I usually reply within a few days.</p>
+
+					<h2 class="sub">What I'm open to</h2>
+					<dl class="open">
+						<div>
+							<dt>Microbiome research roles</dt>
+							<dd>Metagenomics and metatranscriptomics, natural products and genome mining, pipelines and tooling, in industry or in research.</dd>
+						</div>
+						<div>
+							<dt>Questions about the tools</dt>
+							<dd>If something I have written is useful to you, or nearly does what you need and doesn't, tell me. Issues and feature requests are welcome on GitHub, or by email if that is easier.</dd>
+						</div>
+						<div>
+							<dt>Collaborations</dt>
+							<dd>Microbiome bioinformatics, natural product discovery, and anything that needs both a command line and a lab bench.</dd>
+						</div>
+					</dl>
 				</section>
+
+				<aside class="elsewhere">
+					<h2 class="sub">Profiles</h2>
+					<ul class="contact-list">
+						{profiles.map((p) => (
+							<li>
+								<a href={p.href} target="_blank" rel="noopener">
+									<Icon icon={p.icon} size="1.25em" />
+									<span class="label">{p.label}</span>
+									<span class="handle">{p.handle}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+
+					<h2 class="sub">Where</h2>
+					<p class="where">
+						Bioinformatics Group<br />
+						Wageningen University &amp; Research<br />
+						Wageningen, the Netherlands
+					</p>
+				</aside>
 			</main>
 		</div>
 	</div>
 </BaseLayout>
 
+<script>
+	function initCopy() {
+		const btn = document.getElementById('copy-email');
+		const status = document.getElementById('copy-status');
+		if (!btn || !status || btn.dataset.bound) return;
+		btn.dataset.bound = 'true';
+		btn.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(btn.dataset.email ?? '');
+				status.textContent = 'Copied';
+			} catch {
+				status.textContent = 'Copy failed, select the address above';
+			}
+			setTimeout(() => (status.textContent = ''), 2500);
+		});
+	}
+	initCopy();
+	document.addEventListener('astro:page-load', initCopy);
+</script>
+
 <style>
-	.contact-content {
-		max-width: var(--width-content);
-		margin-inline: auto;
+	.contact {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+		gap: 4rem 5rem;
+		align-items: start;
+	}
+	.k {
+		font-size: var(--fs-label);
+		font-weight: 700;
+		color: var(--mute);
+	}
+	/* The address is the page: set large, so it can be read and copied. */
+	.email {
+		margin-top: 0.25rem;
+		/* Fits one line on a 390px phone; breaks after the @ if it must. */
+		font-size: clamp(1.375rem, 6.4vw, var(--fs-section-sm));
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+	.email a {
+		color: var(--blue);
+	}
+	.acts {
+		margin-top: 1.5rem;
 		display: flex;
-		flex-direction: column;
-		gap: 4rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
 	}
-
-
-
-
-
-
-
-
-
-	.message-section {
-		margin-bottom: 2rem;
+	.copied {
+		font-size: var(--fs-small);
+		color: var(--mute);
 	}
-
-	.message-card {
+	.reply {
+		margin-top: 1rem;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	.sub {
+		font-size: var(--fs-item);
+		color: var(--ink);
+		margin: 3.5rem 0 1rem;
+	}
+	.elsewhere .sub:first-child {
+		margin-top: 0;
+	}
+	.open {
+		display: grid;
+		gap: 1.25rem;
 		max-width: 62ch;
 	}
-
-	.message-card p {
-		line-height: 1.6;
-		margin-bottom: 1rem;
+	.open dt {
+		font-weight: 700;
+	}
+	.open dd {
+		margin: 0.2rem 0 0;
+		color: var(--mute);
 		text-wrap: pretty;
 	}
-
-	.message-card p:last-of-type {
-		margin-bottom: 0;
+	.contact-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 	}
-
-	.message-card ul {
-		margin: 1rem 0 1rem 1.5rem;
-		line-height: 1.8;
+	.contact-list li {
+		border-top: 1px solid var(--rule);
 	}
-
-	.message-card li {
-		margin-bottom: 0.5rem;
+	.contact-list li:last-child {
+		border-bottom: 1px solid var(--rule);
 	}
-
-	.response-time {
-		color: var(--mute);
+	.contact-list a {
+		display: grid;
+		grid-template-columns: 1.5rem 8.5rem 1fr;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.85rem 0;
+		color: var(--ink);
+		background-image: none;
+	}
+	.contact-list a :global(svg) {
+		color: var(--blue);
+	}
+	.contact-list .label {
+		font-weight: 700;
+	}
+	.contact-list .handle {
 		font-size: var(--fs-small);
+		color: var(--mute);
+		overflow-wrap: anywhere;
+	}
+	.contact-list a:hover .label,
+	.contact-list a:focus-visible .label {
+		color: var(--blue);
+		text-decoration: underline;
+		text-decoration-color: var(--orange);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+	.where {
+		line-height: 1.6;
+	}
+	@media (max-width: 60em) {
+		.contact {
+			grid-template-columns: 1fr;
+		}
+		.elsewhere .sub:first-child {
+			margin-top: 1rem;
+		}
 	}
 </style>
