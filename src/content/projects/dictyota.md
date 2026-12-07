@@ -7,6 +7,8 @@ tags: ["Genome mining", "Transcriptomics"]
 featured: false
 category: research
 order: 5
+scheme: dictyota
+legend: "RNA-seq reads mapped onto the Dictyota genome, and a gene cluster found by genome mining."
 ---
 
 ## What I did

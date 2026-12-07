@@ -4,8 +4,9 @@ import Host from './Host.astro';
 import Dedenne from './Dedenne.astro';
 import Airpcr from './Airpcr.astro';
 import Vuurtoren from './Vuurtoren.astro';
+import Dictyota from './Dictyota.astro';
 
-export const schemeIds = ['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren'] as const;
+export const schemeIds = ['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota'] as const;
 export type SchemeId = (typeof schemeIds)[number];
 
 export const schemes: Record<SchemeId, typeof Geodia> = {
@@ -15,4 +16,5 @@ export const schemes: Record<SchemeId, typeof Geodia> = {
 	dedenne: Dedenne,
 	airpcr: Airpcr,
 	vuurtoren: Vuurtoren,
+	dictyota: Dictyota,
 };
