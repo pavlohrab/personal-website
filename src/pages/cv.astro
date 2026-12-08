@@ -301,30 +301,55 @@ function relatedFor(key: string) {
 				<!-- Skills Section -->
 				<section id="skills" class="cv-section">
 					<h2 class="section-title">Professional skills</h2>
-					<div class="skills-grid">
-						<div class="skill-category">
-							<h3 class="skill-category-title">Languages</h3>
-							<p class="skill-items">Python, R, Bash, SQL</p>
+					<div class="pskills">
+						<div class="pskill-group">
+							<h3 class="pskill-title">Omics</h3>
+							<ul class="pskill-list">
+								<li>Shotgun metagenomics</li>
+								<li>Metatranscriptomics</li>
+								<li>MAG quality control</li>
+								<li>Functional annotation<span>Pfam, GO, CAZymes, HMMER/pyhmmer</span></li>
+								<li>Genome-scale metabolic modeling</li>
+								<li>Phylogenomics</li>
+								<li>BGC mining<span>antiSMASH, BiG-SCAPE, MIBiG</span></li>
+							</ul>
 						</div>
-						<div class="skill-category">
-							<h3 class="skill-category-title">Workflows & reproducibility</h3>
-							<p class="skill-items">Nextflow, Conda, Git, Linux servers and HPC, R and Python packaging, Shiny apps</p>
+						<div class="pskill-group">
+							<h3 class="pskill-title">Programming and statistics</h3>
+							<ul class="pskill-list">
+								<li>Python, R, Bash, SQL</li>
+								<li>Nextflow, Conda, Git</li>
+								<li>Linux servers and HPC</li>
+								<li>R and Python packaging</li>
+								<li>Shiny apps</li>
+								<li>Random forest<span>machine learning</span></li>
+								<li>Clustering and enrichment testing</li>
+								<li>Data cleaning and exploration</li>
+							</ul>
 						</div>
-						<div class="skill-category">
-							<h3 class="skill-category-title">Bioinformatics</h3>
-							<p class="skill-items">Large-scale metagenomics and metatranscriptomics, MAG quality control, BGC mining (antiSMASH, BiG-SCAPE, MIBiG), phylogenomics, genome-scale metabolic modeling, functional annotation (Pfam, GO, CAZymes, HMMER/pyhmmer)</p>
+						<div class="pskill-group">
+							<h3 class="pskill-title">Laboratory</h3>
+							<ul class="pskill-list">
+								<li>Media design</li>
+								<li>Cultivation and isolation<span>slow-growing and marine bacteria</span></li>
+								<li>Colony PCR and (q)PCR</li>
+								<li>16S Sanger sequencing</li>
+								<li>DNA extraction</li>
+								<li>Cryopreservation</li>
+								<li>DNA cloning</li>
+								<li>Heterologous expression<span><em>E. coli</em>, <em>Streptomyces</em></span></li>
+							</ul>
 						</div>
-						<div class="skill-category">
-							<h3 class="skill-category-title">Statistics & ML</h3>
-							<p class="skill-items">Statistical analysis in R and Python, random forests, clustering, enrichment testing, data cleaning and exploration</p>
-						</div>
-						<div class="skill-category">
-							<h3 class="skill-category-title">Laboratory</h3>
-							<p class="skill-items">Media design, cultivation and isolation of slow-growing and marine bacteria, colony PCR and (q)PCR, 16S Sanger sequencing, DNA extraction, cryopreservation, DNA cloning, <em>E. coli</em> and <em>Streptomyces</em> work, heterologous expression</p>
-						</div>
-						<div class="skill-category">
-							<h3 class="skill-category-title">Communication and management</h3>
-							<p class="skill-items">Partner and stakeholder communication, mentoring and supervision, teaching and training, presenting across disciplines, project management and reporting, science communication</p>
+						<div class="pskill-group">
+							<h3 class="pskill-title">Communication and management</h3>
+							<ul class="pskill-list">
+								<li>Partner and stakeholder communication</li>
+								<li>Mentoring and supervision</li>
+								<li>Teaching and training</li>
+								<li>Presenting across disciplines</li>
+								<li>Project management and reporting</li>
+								<li>Science communication</li>
+							</ul>
 						</div>
 					</div>
 				</section>
@@ -1059,6 +1084,53 @@ function relatedFor(key: string) {
 
 	.consortium-link.combo:hover {
 		background-color: var(--paper-2);
+	}
+
+	/* Professional skills: one item per line, tools in grey, as in the PDF CV */
+	.pskills {
+		display: grid;
+		gap: 2.25rem;
+	}
+	.pskill-group {
+		border-top: 2px solid var(--blue);
+		padding-top: 0.75rem;
+	}
+	.pskill-title {
+		font-size: 1.375rem;
+		letter-spacing: -0.01em;
+		color: var(--blue);
+		margin-bottom: 1rem;
+	}
+	.pskill-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		columns: 3;
+		column-gap: 1.75rem;
+	}
+	.pskill-list li {
+		position: relative;
+		padding-left: 1rem;
+		margin-bottom: 0.55rem;
+		line-height: 1.4;
+		break-inside: avoid;
+	}
+	.pskill-list li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.5em;
+		width: 6px;
+		height: 6px;
+		background: var(--blue);
+	}
+	.pskill-list li span {
+		display: block;
+		font-size: var(--fs-small);
+		color: var(--mute);
+	}
+	@media (max-width: 50em) {
+		.pskill-list { columns: 1; }
 	}
 
 	.skills-grid {
