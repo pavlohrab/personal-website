@@ -100,7 +100,7 @@ check(!/Fira Code/.test(allCss), 'Fira Code still referenced in CSS');
 	const acido = page('projects/acido_biosynhtetic_potential');
 	check(/class="btn btn-primary"[^>]*href="https:\/\/doi.org\/10.1099\/mgen.0.001877"|href="https:\/\/doi.org\/10.1099\/mgen.0.001877"[^>]*class="btn btn-primary"/.test(acido), 'Acidobacteriota page: paper link is not the primary button');
 	check(/19,720/.test(acido) && !/<h2[^>]*>The problem<\/h2>/.test(acido), 'Acidobacteriota page prose missing or template headings back');
-	for (const slug of ['bgcviz', 'rrnadif', 'masters-thesis', 'undergraduate-research']) {
+	for (const slug of ['bgcviz', 'rrnadif']) {
 		const d = page(`projects/${slug}`);
 		if (d) check(!/<figure class="fig/.test(d), `/projects/${slug}/ has an empty figure`);
 	}
@@ -126,7 +126,6 @@ check(!/(^|[},\s])li a\s*[,{]/.test(css), 'global "li a" prose rule leaks into n
 
 // --- Final review fixes --------------------------------------------------
 {
-	check(!/salinity gradient/.test(page('projects/masters-thesis')), "master's thesis page still shows placeholder research");
 	check(!/Coming soon/.test(page('beyond')), 'Beyond ships empty "Coming soon" boxes');
 	check(!html.some((p) => /←/.test(read(p))), 'Unicode arrow used as an icon');
 	check(/<ul class="contact-list/.test(page('contact')) && !/contact-card/.test(page('contact')), 'contact still a grid of icon cards');
@@ -243,6 +242,49 @@ check(/contact\[at\]/.test(page('contact')), 'contact page does not show the [at
 		if (/\.(webp|jpe?g|png)$/i.test(f)) check(!buf.includes(Buffer.from('Exif\0\0')), `${f} still has EXIF metadata`);
 		if (/\.(mp4|webm)$/i.test(f)) check(!/location|xiaomi|com\.android/i.test(buf.toString('latin1')), `${f} still has location or device metadata`);
 	}
+}
+
+// --- SEO ------------------------------------------------------------------
+{
+	const SITE = 'https://pavlohrab.com';
+	// Indexable pages: not redirect stubs, not the 404 page.
+	const indexable = html.filter((p) => !p.endsWith('404.html') && !read(p).includes('http-equiv="refresh"'));
+	for (const p of indexable) {
+		const h = read(p);
+		const route = '/' + p.slice(DIST.length + 1).replace(/index\.html$/, '');
+		const canon = h.match(/<link rel="canonical" href="([^"]+)"/);
+		check(canon && canon[1] === SITE + route, `${route}: canonical missing or not ${SITE + route}`);
+		const desc = h.match(/<meta name="description" content="([^"]*)"/);
+		const len = desc ? desc[1].replace(/&[a-z#0-9]+;/g, 'x').length : 0;
+		check(len >= 50 && len <= 160, `${route}: meta description is ${len} characters, want 50-160`);
+		check(/<meta property="og:image" content="https:\/\//.test(h), `${route}: og:image missing`);
+		check(/<meta property="og:site_name" content="Pavlo Hrab"/.test(h), `${route}: og:site_name missing`);
+		for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+			try {
+				JSON.parse(m[1]);
+			} catch {
+				failures.push(`${route}: JSON-LD does not parse`);
+			}
+		}
+	}
+	// A falsy JSX guard such as `{0 && ...}` prints a stray 0 before the nav.
+	check(!html.some((p) => /<meta name="twitter:card"[^>]*>\s*0/.test(read(p))), 'a stray 0 renders at the top of a page');
+	const ld = (route) => [...page(route).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+	check(/"@type":"WebSite"/.test(ld('')) && /"@type":"ProfilePage"/.test(ld('')), 'homepage lacks WebSite or ProfilePage JSON-LD');
+	check(/"@type":"ScholarlyArticle"/.test(ld('publications')), '/publications/ lacks ScholarlyArticle JSON-LD');
+	check(/"@type":"SoftwareSourceCode"/.test(ld('tools')), '/tools/ lacks SoftwareSourceCode JSON-LD');
+	check(/"@type":"BlogPosting"/.test(ld('news/2026-phd-defense')), 'news posts lack BlogPosting JSON-LD');
+	check(existsSync(join(DIST, 'sitemap-index.xml')), 'sitemap-index.xml missing');
+	const sitemap = walk(DIST, '.xml').filter((p) => p.includes('sitemap-')).map(read).join('\n');
+	check(sitemap.includes(SITE + '/projects/inflatella/'), 'earlier-work projects are not in the sitemap');
+	check(!sitemap.includes('/projects/masters-thesis/'), 'removed thesis pages are still in the sitemap');
+	check(!sitemap.includes('/projects/software/') && !sitemap.includes('404'), 'sitemap lists redirect stubs or the 404 page');
+	check(/Sitemap: https:\/\/pavlohrab\.com\/sitemap-index\.xml/.test(read(join(DIST, 'robots.txt'))), 'robots.txt missing or without sitemap');
+	check(existsSync(join(DIST, 'llms.txt')), 'llms.txt missing');
+	check(existsSync(join(DIST, 'og-card.png')), 'og-card.png missing');
+	check(/<title>News<\/title>/.test(page('news')) && /<title>Curriculum Vitae<\/title>/.test(page('cv')), '/news/ and /cv/ titles do not match their H1');
+	const trips = page('beyond/adventures');
+	check(!/<h1[\s\S]*?<h3/.test(trips.replace(/<h2[\s\S]*$/, '')), '/beyond/adventures/ skips from H1 to H3');
 }
 
 if (failures.length) {

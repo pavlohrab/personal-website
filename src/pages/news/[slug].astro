@@ -2,6 +2,7 @@
 import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, personRef, plain } from '../../lib/seo';
 
 export async function getStaticPaths() {
 	const allNews = await getCollection('news');
@@ -16,9 +17,18 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const jsonLd = {
+	'@type': 'BlogPosting',
+	headline: plain(entry.data.title),
+	description: plain(entry.data.seoDescription ?? entry.data.description),
+	datePublished: entry.data.publishedDate.toISOString().slice(0, 10),
+	url: `${SITE}/news/${entry.id}/`,
+	image: `${SITE}/og-card.png`,
+	author: personRef,
+};
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout title={entry.data.title} description={entry.data.seoDescription ?? entry.data.description} type="article" jsonLd={jsonLd}>
 	<main class="post">
 		<header class="post-head">
 			<a href={`${import.meta.env.BASE_URL}news/`} class="back-link"><Icon icon="arrow-left" size="0.95em" /> News</a>

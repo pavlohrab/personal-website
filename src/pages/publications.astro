@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { parseAuthors, plain } from '../lib/seo';
 
 const all = (await getCollection('publications'))
 	.filter((p) => !p.data.draft)
@@ -11,9 +12,19 @@ const groups = [
 	{ title: 'Conference papers', items: all.filter((p) => p.data.type === 'conference') },
 	{ title: 'Preprints', items: all.filter((p) => p.data.type === 'preprint') },
 ].filter((g) => g.items.length > 0);
+
+const jsonLd = all.map((p) => ({
+	'@type': 'ScholarlyArticle',
+	headline: plain(p.data.title),
+	author: parseAuthors(p.data.authors).map((name) => ({ '@type': 'Person', name })),
+	isPartOf: { '@type': 'Periodical', name: p.data.venue.replace(/,.*$/, '') },
+	datePublished: p.data.publishedDate.toISOString().slice(0, 10),
+	...(p.data.doi && { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.data.doi }, sameAs: `https://doi.org/${p.data.doi}` }),
+	...(p.data.url && { url: p.data.url }),
+}));
 ---
 
-<BaseLayout title="Publications" description="Research publications and academic papers">
+<BaseLayout title="Publications" description="Peer-reviewed papers on marine Acidobacteriota, genome mining of natural products, MIBiG and Streptomyces genomics." jsonLd={jsonLd}>
 	<div class="wrapper">
 		<header class="page-header">
 			<h1 class="page-title">Publications</h1>

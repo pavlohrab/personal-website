@@ -3,6 +3,7 @@ title: "Targeted bacteria isolation from the deep-sea sponge <i class='taxon'>Ge
 status: preparation
 meta: "2022 - 2025"
 description: "We used the genomes of the sponge bacteria and the metabolites common in sponges to design media for host-associated bacteria. Twelve months of cultivation gave 263 isolates, including nine new species."
+seoDescription: "We designed media from genomes and sponge metabolites to grow bacteria from the deep-sea sponge Geodia barretti, and got 263 isolates with nine new species."
 focus: "<i class='taxon'>Geodia barretti</i> microbiome"
 source: "deep-sea sponge, metagenomes + metatranscriptomes"
 stack: "functional annotation · media design · bench cultivation"

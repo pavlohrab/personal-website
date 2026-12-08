@@ -1,0 +1,37 @@
+---
+/** Two-ink scheme. Overlaps blend (multiply in light, screen in dark). */
+interface Props {
+	letter?: string;
+	/** Inside a link the card text names it; hide the drawing from assistive tech. */
+	decorative?: boolean;
+}
+const { letter, decorative = false } = Astro.props;
+---
+
+<svg class="scheme" viewBox="0 0 360 230" role={decorative ? undefined : "img"} aria-label={decorative ? undefined : "The deep-sea sponge Inflatella pellicula at 2,900 m, and a BiG-SCAPE network of its 17 gene clusters, in which only the terpene and phosphonate clusters form families"} aria-hidden={decorative ? "true" : undefined}>
+	{letter && <text class="plabel" x="2" y="14">{letter}</text>}
+
+	<path class="bs" d="M20 30q8-6 16 0t16 0t16 0t16 0t16 0"/>
+	<path class="bs" d="M30 38V196M30 70h6M30 102h6M30 134h6M30 166h6" style="stroke-width:1.5"/>
+	<text x="40" y="58">0 m</text>
+	<text x="40" y="146">2,900 m</text>
+	<path class="bs" d="M20 204H120" style="stroke-width:1.5"/>
+	<path class="b" opacity=".9" d="M58 204C50 182 54 160 74 154C92 149 108 162 107 180C106 192 102 200 100 204Z"/>
+
+	<path class="bs" d="M132 124h24"/><path class="bs" d="M150 117l8 7-8 7"/>
+
+	<g class="o">
+		<circle cx="186" cy="44" r="6"/><circle cx="222" cy="36" r="6"/><circle cx="258" cy="48" r="6"/><circle cx="296" cy="38" r="6"/><circle cx="332" cy="50" r="6"/>
+		<circle cx="200" cy="80" r="6"/><circle cx="240" cy="86" r="6"/><circle cx="318" cy="88" r="6"/>
+		<circle cx="186" cy="196" r="6"/><circle cx="226" cy="200" r="6"/><circle cx="300" cy="196" r="6"/><circle cx="336" cy="186" r="6"/>
+	</g>
+	<path class="os" d="M196 140L226 126L236 160Z" style="stroke-width:1.8"/>
+	<g class="o"><circle cx="196" cy="140" r="7"/><circle cx="226" cy="126" r="7"/><circle cx="236" cy="160" r="7"/></g>
+	<path class="os" d="M284 136L322 148" style="stroke-width:1.8"/>
+	<g class="o"><circle cx="284" cy="136" r="7"/><circle cx="322" cy="148" r="7"/></g>
+	<rect x="180" y="110" width="72" height="66" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
+	<rect x="270" y="122" width="66" height="40" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
+	<text x="186" y="104">terpenes</text>
+	<text x="268" y="116">phosphonates</text>
+	<text x="20" y="224" style="font-style:italic">Inflatella pellicula</text>
+</svg>

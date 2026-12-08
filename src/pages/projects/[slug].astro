@@ -3,6 +3,7 @@ import { tagValue, isTaxon } from '../../tags';
 import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, personRef, plain } from '../../lib/seo';
 import Scheme from '../../components/schemes/Scheme.astro';
 import StatusMark from '../../components/StatusMark.astro';
 
@@ -19,9 +20,19 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, meta, status, statusLabel, tags, links, scheme, legend } = entry.data;
 const backLabel = 'Projects';
+const jsonLd = {
+	'@type': 'Article',
+	headline: plain(title),
+	description: plain(entry.data.seoDescription ?? description),
+	url: `${SITE}/projects/${entry.id}/`,
+	image: `${SITE}/og-card.png`,
+	author: personRef,
+	...(entry.data.publishedDate && { datePublished: entry.data.publishedDate.toISOString().slice(0, 10) }),
+	keywords: tags.map(tagValue).join(', '),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={entry.data.seoDescription ?? description} type="article" jsonLd={jsonLd}>
 	<main class="project">
 		<header class="proj-head">
 			<a class="back" href={`${import.meta.env.BASE_URL}projects/`}><Icon icon="arrow-left" size="0.95em" /> {backLabel}</a>

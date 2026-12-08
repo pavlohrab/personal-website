@@ -23,6 +23,8 @@ export const collections = {
 			status: z.enum(['ongoing', 'complete', 'released', 'preparation']),
 			meta: z.string(),
 			description: z.string(),
+			// Shorter text for search results (meta description), 50-160 characters. Falls back to the card text.
+			seoDescription: z.string().optional(),
 			// Provenance — the four facts a reader of a project card actually
 			// wants: what organism, what data, what was run, what came out.
 			// All optional so a project can omit any of them.
@@ -43,7 +45,7 @@ export const collections = {
 			order: z.number().default(999),
 			publishedDate: z.coerce.date().optional(),
 			// Two-ink scheme (src/components/schemes). Optional: no scheme, no figure.
-			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota']).optional(),
+			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota', 'inflatella']).optional(),
 			// Figure legend under the scheme, journal style.
 			legend: z.string().optional(),
 			// Text next to the status dot; defaults to the status name.
@@ -81,7 +83,7 @@ export const collections = {
 			// Main tools: shown in full at the top of /tools/, in `order`.
 			featured: z.boolean().default(false),
 			// Two-ink scheme to show when there is no screenshot.
-			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota']).optional(),
+			scheme: z.enum(['geodia', 'acido', 'host', 'dedenne', 'airpcr', 'vuurtoren', 'dictyota', 'inflatella']).optional(),
 			draft: z.boolean().default(false),
 		}),
 	}),
@@ -91,6 +93,8 @@ export const collections = {
 			title: z.string(),
 			date: z.string(), // e.g., "October 2024"
 			excerpt: z.string(),
+			// Shorter text for search results (meta description), 50-160 characters. Falls back to the card text.
+			seoDescription: z.string().optional(),
 			publishedDate: z.coerce.date().optional(),
 			tags: z.array(z.string()).optional(),
 			draft: z.boolean().default(false),
@@ -102,6 +106,8 @@ export const collections = {
 			title: z.string(),
 			location: z.string(),
 			description: z.string(),
+			// Shorter text for search results (meta description), 50-160 characters. Falls back to the card text.
+			seoDescription: z.string().optional(),
 			category: z.enum(['field-work', 'hiking', 'travel', 'personal']).default('travel'),
 			date: z.string().optional(), // e.g., "Summer 2023"
 			publishedDate: z.coerce.date().optional(),
@@ -117,6 +123,8 @@ export const collections = {
 			title: z.string(),
 			date: z.string(), // Human-readable date (e.g., "October 2024")
 			description: z.string(),
+			// Shorter text for search results (meta description), 50-160 characters. Falls back to the card text.
+			seoDescription: z.string().optional(),
 			publishedDate: z.coerce.date(), // For sorting
 			draft: z.boolean().default(false),
 		}),

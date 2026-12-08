@@ -2,27 +2,60 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { ViewTransitions } from 'astro:transitions';
+import { person } from '../lib/seo';
 
 interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
+	/** Image for link previews, as a site path. Defaults to the card with the portrait. */
+	image?: { src: string; alt: string; width: number; height: number } | undefined;
+	/** 'article' for news posts and project pages, 'website' otherwise. */
+	type?: 'website' | 'article';
+	/** Structured data for this page, one JSON-LD object or several. */
+	jsonLd?: object | object[] | undefined;
 }
 
 const {
 	title: rawTitle = 'Pavlo Hrab',
 	description: rawDescription = 'Microbiome scientist (PhD) working on marine microbiomes and natural products. I build pipelines and open-source tools in Nextflow, Python and R.',
+	image = { src: '/og-card.png', alt: 'Pavlo Hrab, microbiome scientist', width: 1200, height: 630 },
+	type = 'website',
+	jsonLd,
 } = Astro.props;
 // Content may carry markup such as <i class='taxon'>; head tags take plain text.
 const plain = (s: string) => s.replace(/<[^>]+>/g, '');
 const title = plain(rawTitle);
 const description = plain(rawDescription);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image.src, Astro.site).href;
+// "</" inside a JSON string would end the script tag early.
+// Nodes point at the person by id; the person node itself goes on every page
+// that has structured data, so the reference always resolves.
+const nodes = jsonLd ? [jsonLd].flat() : [];
+if (nodes.length && !nodes.some((n) => (n as { '@id'?: string })['@id'] === person['@id'])) nodes.push(person);
+const graph = nodes.length > 0 && { '@context': 'https://schema.org', '@graph': nodes };
+const ld = graph && JSON.stringify(graph).replace(/<\//g, '<\\/');
 ---
 
 <meta charset="UTF-8" />
-<meta name="description" property="og:description" content={description} />
+<meta name="description" content={description} />
 <meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:site_name" content="Pavlo Hrab" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image:alt" content={image.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+{ld && <script type="application/ld+json" set:html={ld} />}
 
 <!-- OPTIONAL: View Transitions - Comment out to disable smooth page transitions -->
 <ViewTransitions />

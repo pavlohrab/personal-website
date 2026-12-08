@@ -2,6 +2,7 @@
 title: "Kungsleden from Abisko"
 location: "Swedish Lapland"
 description: "Abisko to Vakkotavare."
+seoDescription: "Ten days on the Kungsleden in Swedish Lapland in July 2024, from Abisko to Vakkotavare, with the huts I stayed in and the ones I skipped."
 category: hiking
 cover: "kungsleden-2024/second-hut.webp"
 date: "July 16–26, 2024"

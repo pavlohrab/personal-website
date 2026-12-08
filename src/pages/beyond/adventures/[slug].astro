@@ -14,7 +14,7 @@ const { title, location, description, date, images = [] } = entry.data;
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={entry.data.seoDescription ?? description}>
 	<main class="trip">
 		<header class="trip-head">
 			<a class="back" href={`${base}beyond/`}><Icon icon="arrow-left" size="0.95em" /> Beyond the lab</a>

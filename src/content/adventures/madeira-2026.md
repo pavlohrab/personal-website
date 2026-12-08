@@ -2,6 +2,7 @@
 title: "Madeira"
 location: "Portugal"
 description: "Day hikes in stormy weather."
+seoDescription: "Day hikes on Madeira in stormy weather in 2026, along levadas, PR 8 and a route from Porto Moniz that is not really mapped."
 category: hiking
 cover: "madeira-2026/north-coast.webp"
 date: "February 28 – March 6, 2026"

@@ -10,6 +10,7 @@ const allProjects = await getCollection('projects');
 const groups = [
 	{ title: 'Research', items: allProjects.filter((p) => p.data.category === 'research') },
 	{ title: 'Side projects', items: allProjects.filter((p) => p.data.category === 'side') },
+	{ title: 'Earlier work', items: allProjects.filter((p) => p.data.category === 'archive') },
 ].map((g) => ({ ...g, items: g.items.sort((a, b) => a.data.order - b.data.order) }));
 ---
 

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ProjectCard from '../components/cards/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, person, personRef, website } from '../lib/seo';
 
 const base = import.meta.env.BASE_URL;
 const projects = await getCollection('projects');
@@ -30,9 +31,15 @@ const news = (await getCollection('news'))
 	.filter((n) => !n.data.draft)
 	.sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
 	.slice(0, 3);
+
+const jsonLd = [
+	website,
+	person,
+	{ '@type': 'ProfilePage', '@id': `${SITE}/#profile`, url: `${SITE}/`, name: 'Pavlo Hrab', isPartOf: { '@id': website['@id'] }, mainEntity: personRef },
+];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
 	<main class="home">
 		<section class="hero">
 			<div>

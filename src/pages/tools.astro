@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, personRef, plain } from '../lib/seo';
 import Scheme from '../components/schemes/Scheme.astro';
 
 const all = (await getCollection('tools')).filter((t) => !t.data.draft);
@@ -19,10 +20,25 @@ for (const tool of all) {
 	const project = await getEntry('projects', tool.data.project);
 	if (project) projectTitles.set(tool.data.project, project.data.title);
 }
+
+const jsonLd = all.map((t) => {
+	const repo = t.data.links.find((l) => /github\.com|gitlab|bitbucket/.test(l.href));
+	return {
+		'@type': 'SoftwareSourceCode',
+		name: t.data.title,
+		description: plain(t.data.description),
+		url: `${SITE}/tools/#${t.id}`,
+		...(repo && { codeRepository: repo.href }),
+		programmingLanguage: t.data.stack,
+		dateCreated: t.data.year,
+		[t.data.role === 'author' ? 'author' : 'contributor']: personRef,
+	};
+});
 ---
 <BaseLayout
 	title="Tools"
 	description="Open-source tools and pipelines for microbial genomics: Nextflow pipelines, Python packages, and R/Shiny apps."
+	jsonLd={jsonLd}
 >
 	<div>
 		<div class="wrapper">

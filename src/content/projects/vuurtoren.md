@@ -3,6 +3,7 @@ title: "Vuurtoren"
 status: ongoing
 meta: "Beta · 2026 - Present"
 description: "An open-source app for learning Dutch by reading, for desktop, mobile and the browser, with spaced-repetition flashcards and grammar notes. I made it because apps either teach words or give you texts, and I wanted both in one place."
+seoDescription: "Vuurtoren is a free, open-source app for learning Dutch by reading, with spaced-repetition flashcards and grammar notes from A1 to C1."
 tags: ["App", "Open source"]
 links:
   - label: "vuurtoren.app"

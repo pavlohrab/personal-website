@@ -2,6 +2,7 @@
 title: "Website is up!"
 date: "November 2025"
 description: "Launched a personal website!"
+seoDescription: "In November 2025 I launched this website, to show my research and a bit of who I am outside the CV."
 publishedDate: 2025-11-15
 draft: false
 ---

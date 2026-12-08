@@ -3,6 +3,7 @@ title: "Global biosynthetic potential of <i class='taxon'>Acidobacteriota</i>"
 status: complete
 meta: "2023 - 2026"
 description: "I collected 19,720 public <i class='taxon'>Acidobacteriota</i> genomes and looked for the genes that make natural products. Some families, such as <i class='taxon'>Acanthopleuribacteraceae</i>, are as rich in these genes as well-known producers. Soil <i class='taxon'>Acidobacteriota</i> carry the most clusters, and those living in sponges and corals carry more clusters for halogenated compounds."
+seoDescription: "Genome mining of 19,720 Acidobacteriota genomes for natural product genes. Some families are as rich in biosynthetic gene clusters as well-known producers."
 focus: "<i class='taxon'>Acidobacteriota</i> · 19,720 MAGs"
 source: "public metagenomes, all biomes"
 stack: "Nextflow · CheckM2 · GUNC · dRep · GTDB-Tk · antiSMASH · BiG-SCAPE"
@@ -15,9 +16,9 @@ links:
     href: "https://github.com/pavlohrab/Mag_cleaning_pipeline"
   - label: "bigscape-pfam-explorer"
     href: "https://github.com/pavlohrab/bigscape_pfam_explorer"
-featured: true
-category: research
-order: 3
+featured: false
+category: archive
+order: 0
 scheme: acido
 legend: "We collected public genomes of <i class='taxon'>Acidobacteriota</i> and looked for the genes that make natural products."
 statusLabel: "Published in Microbial Genomics, 2026"

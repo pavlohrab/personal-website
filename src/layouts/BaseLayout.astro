@@ -11,17 +11,16 @@ import SearchPalette from '../components/SearchPalette.astro';
 // Import shared component styles
 import '../styles/components.css';
 
-interface Props {
-	title?: string | undefined;
-	description?: string | undefined;
-}
+import type { ComponentProps } from 'astro/types';
 
-const { title, description} = Astro.props;
+type Props = ComponentProps<typeof MainHead>;
+
+const props = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<MainHead title={title} description={description} />
+		<MainHead {...props} />
 	</head>
 	<body>
 		<span class="reg tl" aria-hidden="true"><i></i></span><span class="reg tr" aria-hidden="true"><i></i></span><span class="reg bl" aria-hidden="true"><i></i></span><span class="reg br" aria-hidden="true"><i></i></span>
