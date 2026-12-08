@@ -192,14 +192,20 @@ function relatedFor(key: string) {
 								<a href="https://marblesproject.eu/" target="_blank" rel="noopener noreferrer" class="consortium-link marbles">MARBLES</a>
 							</div>
 							<p class="entry-description">Thesis: Treasures of the deep: biosynthetic profiling and cultivation of marine host-associated <i class="taxon">Acidobacteriota</i></p>
-							<ul class="entry-list">
-								<li>Planned and led a year-long isolation study of sponge bacteria, with media designed from metagenomic, metatranscriptomic and metabolic-model predictions (manuscript in preparation)</li>
-								<li>Built and released a Nextflow pipeline that reduced 19,720 public <i class="taxon">Acidobacteriota</i> genomes to a clean species-level set (first author, <em>Microbial Genomics</em> 2026)</li>
-								<li>Separated host adaptation from shared ancestry in 488 marine genomes with phylogenomics, Pfam features and random forests (manuscript in preparation)</li>
-								<li>Supervised 2 MSc students and 1 BSc student across bioinformatics and experimental microbiology</li>
-								<li>Worked with academic and industry partners in the EU consortium MARBLES</li>
-								<li>Developed and taught the bioinformatics part of the MSc course Research Methods in Microbiology, covering <em>Akkermansia muciniphila</em> and other gut microbes</li>
-							</ul>
+							<div class="entry-list entry-groups">
+								<p class="entry-group-label">Research</p>
+								<ul class="entry-list-inner">
+									<li>Planned and led a year-long isolation study of sponge bacteria, with media designed from metagenomic, metatranscriptomic and metabolic-model predictions <span class="entry-note">(manuscript in preparation)</span></li>
+									<li>Built and released a Nextflow pipeline that reduced 19,720 public <i class="taxon">Acidobacteriota</i> genomes to a clean species-level set <span class="entry-note">(first author, <em>Microbial Genomics</em> 2026)</span></li>
+									<li>Separated host adaptation from shared ancestry in 488 marine genomes with phylogenomics, Pfam features and random forests <span class="entry-note">(manuscript in preparation)</span></li>
+								</ul>
+								<p class="entry-group-label">Teaching and collaboration</p>
+								<ul class="entry-list-inner">
+									<li>Supervised 2 MSc students and 1 BSc student across bioinformatics and experimental microbiology</li>
+									<li>Worked with academic and industry partners in the EU consortium MARBLES</li>
+									<li>Developed and taught the bioinformatics part of the MSc course Research Methods in Microbiology, covering <em>Akkermansia muciniphila</em> and other gut microbes</li>
+								</ul>
+							</div>
 						{relatedFor('phd').length > 0 && (
 							<p class="entry-related">
 								<span class="related-label">Related</span>
@@ -1002,6 +1008,24 @@ function relatedFor(key: string) {
 
 	.entry-list li {
 		margin-bottom: 0.5rem;
+	}
+
+	/* the PhD entry, split into two labeled groups */
+	.entry-list.entry-groups {
+		margin-left: 0;
+	}
+	.entry-group-label {
+		margin: 0.75rem 0 0.25rem;
+		font-size: var(--fs-small);
+		font-weight: 700;
+		color: var(--blue);
+	}
+	.entry-list-inner {
+		margin-left: 1.25rem;
+	}
+	.entry-note {
+		font-size: var(--fs-small);
+		color: var(--mute);
 	}
 
 	/* Consortium Badge Styles */
